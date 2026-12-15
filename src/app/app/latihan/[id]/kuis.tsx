@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
-import { btnPrimary, btnSecondary, card, ErrorNote, Icon } from "@/components/ui";
+import { btnPrimary, btnSecondary, card, ErrorNote, Icon, Konfeti } from "@/components/ui";
 import SoalView, { type Terjemahan } from "./soal-view";
 import { jawab, mulaiLatihan, selesaiLatihan, type Hasil } from "../actions";
 
@@ -77,8 +77,9 @@ export default function Kuis({ packageId, attemptId, kembali = "/app/paket", jud
   if (skor !== null)
     return (
       <div className={`${shell} justify-center`}>
-        <section className={`${card} flex flex-col items-center gap-gutter-md text-center`}>
-          <Icon name="emoji_events" className="text-[40px] text-warning-amber" />
+        <section className={`${card} relative flex flex-col items-center gap-gutter-md text-center`}>
+          <Konfeti />
+          <Icon name="emoji_events" className="animate-tumbuh text-[40px] text-warning-amber" />
           <p className="font-label text-label-md">Latihan selesai</p>
           <p className="font-headline text-headline-lg tabular-nums">{skor} / {soal.length}</p>
           <p className={`text-body-md ${redup}`}>{judul}</p>
@@ -139,7 +140,7 @@ export default function Kuis({ packageId, attemptId, kembali = "/app/paket", jud
         {error && <ErrorNote>{error}</ErrorNote>}
 
         {hasil?.penjelasan && (
-          <aside aria-label="Penjelasan singkat" className="flex flex-col gap-gutter-xs rounded-md border-2 border-light-outline-variant bg-light-surface-container-low p-gutter-md dark:border-dark-outline-variant dark:bg-dark-surface-container-low">
+          <aside aria-label="Penjelasan singkat" className="animate-muncul flex flex-col gap-gutter-xs rounded-md border-2 border-light-outline-variant bg-light-surface-container-low p-gutter-md dark:border-dark-outline-variant dark:bg-dark-surface-container-low">
             <span className="inline-flex items-center gap-gutter-xs font-label text-label-sm">
               <Icon name="info" className="text-[16px] text-light-primary dark:text-dark-primary" /> Catatan ringkas
             </span>

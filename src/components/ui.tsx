@@ -88,3 +88,25 @@ export function Sawah({ className = "" }: { className?: string }) {
     </svg>
   );
 }
+
+// Konfeti perayaan (hanya hiasan): 14 kepingan jatuh sekali, transform/opacity saja.
+const KONFETI = ["#F5B82E", "#7BC96F", "#2F7A4A", "#F28B82", "#74C0FC"];
+export function Konfeti() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-0">
+      {Array.from({ length: 14 }, (_, n) => (
+        <span
+          key={n}
+          className="absolute top-0 block h-2.5 w-1.5 animate-konfeti rounded-[1px]"
+          style={{
+            left: `${6 + n * 6.6}%`,
+            background: KONFETI[n % KONFETI.length],
+            animationDelay: `${(n % 5) * 70}ms`,
+            ["--dx" as string]: `${(n % 2 ? 1 : -1) * (8 + (n % 4) * 7)}px`,
+            ["--rot" as string]: `${(n % 2 ? 1 : -1) * (180 + n * 25)}deg`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}

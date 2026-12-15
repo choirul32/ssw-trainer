@@ -86,6 +86,7 @@
   --animate-pantul: pantul 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) both;
   --animate-getar: getar 0.4s ease-in-out both;
   --animate-denyut: denyut 1.8s ease-in-out infinite;
+  --animate-konfeti: konfeti 1.6s cubic-bezier(0.2, 0.6, 0.4, 1) both;
   --animate-isi: isi 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 
   --radius-sm: 8px;
@@ -141,6 +142,7 @@ rt { font-size: 11px; line-height: 14px; font-weight: 500; }
 @keyframes pantul { 0% { transform: scale(1); } 45% { transform: scale(1.06); } 100% { transform: scale(1); } }
 @keyframes getar { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
 @keyframes denyut { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+@keyframes konfeti { 0% { transform: translate(0, -10px) rotate(0); opacity: 1; } 100% { transform: translate(var(--dx), 150px) rotate(var(--rot)); opacity: 0; } }
 @keyframes isi { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 .tunas-daun { transform-box: fill-box; transform-origin: 50% 100%; }

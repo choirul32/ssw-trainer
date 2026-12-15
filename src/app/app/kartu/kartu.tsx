@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
-import { btnPrimary, btnSecondary, card, ErrorNote, Icon } from "@/components/ui";
+import { btnPrimary, btnSecondary, card, ErrorNote, Icon, Konfeti } from "@/components/ui";
 import { jawabKartu, type HasilKartu, type Kartu } from "./actions";
 
 const redup = "text-light-on-surface-variant dark:text-dark-on-surface-variant";
@@ -38,8 +38,9 @@ export default function KartuView({ awal, error: errAwal }: { awal: Kartu[]; err
   if (i >= awal.length)
     return (
       <div className={`${shell} justify-center`}>
-        <section className={`${card} flex flex-col items-center gap-gutter-md text-center`}>
-          <Icon name="emoji_events" className="text-[40px] text-warning-amber" />
+        <section className={`${card} relative flex flex-col items-center gap-gutter-md text-center`}>
+          <Konfeti />
+          <Icon name="emoji_events" className="animate-tumbuh text-[40px] text-warning-amber" />
           <p className="font-label text-label-md">Kartu hari ini selesai</p>
           <p className="font-headline text-headline-lg tabular-nums">{benarTotal} / {awal.length}</p>
         </section>

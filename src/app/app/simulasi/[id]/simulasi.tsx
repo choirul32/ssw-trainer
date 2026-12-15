@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
-import { btnPrimary, btnSecondary, card, ErrorNote, Icon } from "@/components/ui";
+import { btnPrimary, btnSecondary, card, ErrorNote, Icon, Konfeti } from "@/components/ui";
 import SoalView, { type Terjemahan } from "../../latihan/[id]/soal-view";
 import { jawab, selesaiLatihan } from "../../latihan/actions";
 import { mulaiSimulasi } from "../actions";
@@ -87,8 +87,9 @@ export default function Simulasi({
   if (skor !== null)
     return (
       <div className={`${shell} justify-center`}>
-        <section className={`${card} flex flex-col items-center gap-gutter-md text-center`}>
-          <Icon name="emoji_events" className="text-[40px] text-warning-amber" />
+        <section className={`${card} relative flex flex-col items-center gap-gutter-md text-center`}>
+          <Konfeti />
+          <Icon name="emoji_events" className="animate-tumbuh text-[40px] text-warning-amber" />
           <p className="font-label text-label-md">Simulasi selesai</p>
           <p className="font-headline text-headline-lg tabular-nums">{skor} / {soal.length}</p>
           <p className={`text-body-md ${redup}`}>{judul}</p>
