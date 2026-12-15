@@ -1,85 +1,109 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { btnPrimary, card, Icon, Tunas } from "@/components/ui";
+import ThemeToggle from "@/components/theme-toggle";
+
+type Ringkas = { kartu: number; soal: number; target_kartu: number; target_soal: number; streak: number; hari_ini_tercapai: boolean };
+
+const muted = "text-light-on-surface-variant dark:text-dark-on-surface-variant";
+
+// Cincin progres (r=34 -> keliling 213,63), mengisi pelan dari 0.
+function Cincin({ n, t }: { n: number; t: number }) {
+  const C = 213.63;
+  const frac = t ? Math.min(1, n / t) : 1;
+  return (
+    <div className="relative flex size-20 shrink-0 items-center justify-center" role="img" aria-label={`Progres sesi hari ini: ${n} dari ${t} selesai`}>
+      <svg className="size-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
+        <circle cx="40" cy="40" r="34" fill="none" stroke="currentColor" strokeWidth="8" className="text-light-surface-container dark:text-dark-surface-container" />
+        <circle
+          cx="40" cy="40" r="34" fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="round"
+          strokeDasharray={C} strokeDashoffset={C * (1 - frac)}
+          className="text-light-primary transition-[stroke-dashoffset] duration-700 dark:text-dark-primary"
+        />
+      </svg>
+      <span className="absolute font-title text-title-md tabular-nums">{n}/{t}</span>
+    </div>
+  );
+}
 
 export default async function HariIni() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   const { data: profil } = await supabase.from("profiles").select("nama").eq("id", user!.id).single();
   const { data: rs } = await supabase.rpc("ringkasan_hari");
-  const h = (Array.isArray(rs) ? rs[0] : rs) as { kartu: number; soal: number; target_kartu: number; target_soal: number; streak: number; hari_ini_tercapai: boolean } | null;
-  const bar = (label: string, n: number, t: number) => (
-    <div className="flex flex-col gap-gutter-xs">
-      <div className="flex justify-between font-label text-label-md">
-        <span>{label}</span>
-        <span className="tabular-nums">{Math.min(n, t)} / {t}</span>
-      </div>
-      <div
-        className="h-3.5 w-full overflow-hidden rounded-full bg-light-surface-container dark:bg-dark-surface-container"
-        role="progressbar" aria-label={label} aria-valuenow={Math.min(n, t)} aria-valuemin={0} aria-valuemax={t}
-      >
-        <div className="h-full origin-left animate-isi rounded-full bg-leaf" style={{ width: `${t ? Math.min(100, Math.round((n / t) * 100)) : 100}%` }} />
-      </div>
-    </div>
-  );
+  const h = (Array.isArray(rs) ? rs[0] : rs) as Ringkas | null;
+  const nKartu = h ? Math.min(h.kartu, h.target_kartu) : 0;
+  const nSoal = h ? Math.min(h.soal, h.target_soal) : 0;
+  const total = h ? h.target_kartu + h.target_soal : 0;
+  const selesai = nKartu + nSoal;
+  const sisa = total - selesai;
+  const sapa = !h ? "Siap latihan hari ini?" : h.hari_ini_tercapai ? "Target hari ini tercapai. Mantap!" : `Tinggal ${sisa} lagi untuk target hari ini.`;
   return (
     <>
-      <header className="flex items-center gap-gutter-md">
-        <Tunas className="shrink-0 text-[56px]" />
-        <div className="flex flex-col gap-gutter-xs">
+      <header className="flex flex-col gap-gutter-sm">
+        <div className="flex items-center justify-between gap-gutter-sm">
           <h1 className="font-headline text-headline-lg">Halo, {profil?.nama}</h1>
-          <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Siap latihan hari ini?</p>
+          <ThemeToggle />
         </div>
+        {h && (
+          <span className="inline-flex w-fit items-center gap-gutter-xs rounded-full border-2 border-light-outline-variant bg-light-warning-container px-gutter-md py-gutter-xs font-label text-label-sm tabular-nums text-light-on-warning-container dark:border-dark-outline-variant dark:bg-dark-warning-container dark:text-dark-on-warning-container">
+            <Icon name="local_fire" className={`text-[16px] ${h.streak > 0 ? "animate-denyut" : ""}`} /> {h.streak} hari
+          </span>
+        )}
       </header>
+
+      <div className="flex animate-muncul items-center gap-gutter-md">
+        <Tunas className="shrink-0 text-[56px]" />
+        <p className="flex-1 rounded-md border-2 border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm text-body-md dark:border-dark-outline-variant dark:bg-dark-surface-container-lowest">
+          {sapa}
+        </p>
+      </div>
+
       {h && (
-        <section aria-label="Target hari ini" className={`${card} flex animate-muncul flex-col gap-gutter-md`}>
-          <div className="flex items-center justify-between">
-            <h2 className="font-title text-title-md">Target hari ini</h2>
-            <span className="inline-flex items-center gap-gutter-xs rounded-full border-2 border-b-4 border-sun-shade bg-sun px-gutter-md py-gutter-xs font-label text-label-md tabular-nums text-on-sun">
-              <Icon name="local_fire" className={`text-[18px] ${h.streak > 0 ? "animate-denyut" : ""}`} /> {h.streak} hari
-            </span>
+        <section aria-labelledby="sesi-title" className={`${card} flex animate-muncul flex-col gap-gutter-lg`} style={{ animationDelay: "80ms" }}>
+          <div className="flex items-center justify-between gap-gutter-lg">
+            <div className="flex min-w-0 flex-col gap-gutter-xs">
+              <h2 id="sesi-title" className="font-headline text-headline-md">Sesi hari ini</h2>
+              <p className={`text-body-md tabular-nums ${muted}`}>{h.target_kartu - nKartu} kartu · {h.target_soal - nSoal} soal tersisa</p>
+            </div>
+            <Cincin n={selesai} t={total} />
           </div>
-          {bar("Kartu", h.kartu, h.target_kartu)}
-          {bar("Soal", h.soal, h.target_soal)}
-          {h.hari_ini_tercapai && <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Target hari ini tercapai.</p>}
+          <Link href="/app/harian" className={btnPrimary}>
+            <Icon name="play_arrow" className="text-[20px]" /> Mulai sesi
+          </Link>
         </section>
       )}
-      <section className={`${card} flex animate-muncul flex-col gap-gutter-md`} style={{ animationDelay: "120ms" }}>
-        <div className="flex items-center gap-gutter-md">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-light-primary-container text-light-primary dark:bg-dark-primary-container dark:text-dark-primary">
-            <Icon name="today" className="text-[24px]" />
+
+      {h && (
+        <section aria-label="Ringkasan hari ini" className="grid animate-muncul grid-cols-2 items-stretch gap-gutter-md" style={{ animationDelay: "160ms" }}>
+          <article className={`${card} flex flex-col justify-between gap-gutter-xs`}>
+            <span className={`font-label text-label-sm ${muted}`}>Kartu hari ini</span>
+            <p className="font-headline text-headline-md tabular-nums">{nKartu}/{h.target_kartu}</p>
+          </article>
+          <article className={`${card} flex flex-col justify-between gap-gutter-xs`}>
+            <span className={`font-label text-label-sm ${muted}`}>Soal hari ini</span>
+            <p className="font-headline text-headline-md tabular-nums">{nSoal}/{h.target_soal}</p>
+          </article>
+        </section>
+      )}
+
+      {([
+        { href: "/app/paket", judul: "Latihan soal", teks: "Pilih paket dan kerjakan soalnya satu per satu.", icon: "menu_book" },
+        { href: "/app/kartu", judul: "Kartu istilah", teks: "Hafalkan istilah dari soal, jadwalnya diatur otomatis.", icon: "translate" },
+      ] as const).map((m, i) => (
+        <Link
+          key={m.href}
+          href={m.href}
+          className={`${card} flex min-h-touch-min animate-muncul items-center justify-between gap-gutter-md border-b-4 border-b-light-outline-shade transition-all duration-150 hover:bg-light-surface-container-low active:translate-y-[2px] active:border-b-2 dark:border-b-dark-outline-shade dark:hover:bg-dark-surface-container-low`}
+          style={{ animationDelay: `${240 + i * 80}ms` }}
+        >
+          <span className="flex min-w-0 flex-col gap-gutter-xs">
+            <span className="font-title text-title-md">{m.judul}</span>
+            <span className={`text-body-md ${muted}`}>{m.teks}</span>
           </span>
-          <h2 className="font-title text-title-md">Sesi harian</h2>
-        </div>
-        <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">10 soal campuran, termasuk yang sering kamu salah.</p>
-        <Link href="/app/harian" className={btnPrimary}>
-          <Icon name="play_arrow" className="text-[20px]" /> Mulai sesi
+          <Icon name="arrow_forward" className={`text-[24px] ${muted}`} />
         </Link>
-      </section>
-      <section className={`${card} flex animate-muncul flex-col gap-gutter-md`} style={{ animationDelay: "200ms" }}>
-        <div className="flex items-center gap-gutter-md">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-light-primary-container text-light-primary dark:bg-dark-primary-container dark:text-dark-primary">
-            <Icon name="menu_book" className="text-[24px]" />
-          </span>
-          <h2 className="font-title text-title-md">Latihan soal</h2>
-        </div>
-        <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Pilih paket dan kerjakan soalnya satu per satu.</p>
-        <Link href="/app/paket" className={btnPrimary}>
-          <Icon name="play_arrow" className="text-[20px]" /> Pilih paket
-        </Link>
-      </section>
-      <section className={`${card} flex animate-muncul flex-col gap-gutter-md`} style={{ animationDelay: "280ms" }}>
-        <div className="flex items-center gap-gutter-md">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-light-primary-container text-light-primary dark:bg-dark-primary-container dark:text-dark-primary">
-            <Icon name="translate" className="text-[24px]" />
-          </span>
-          <h2 className="font-title text-title-md">Kartu istilah</h2>
-        </div>
-        <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Hafalkan istilah dari soal, jadwalnya diatur otomatis.</p>
-        <Link href="/app/kartu" className={btnPrimary}>
-          <Icon name="play_arrow" className="text-[20px]" /> Mulai kartu
-        </Link>
-      </section>
+      ))}
     </>
   );
 }

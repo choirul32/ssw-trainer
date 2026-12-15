@@ -11,9 +11,15 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
+// Pasang tema sebelum render pertama (hindari kedip): pilihan tersimpan, kalau belum ada ikut perangkat.
+const THEME_INIT = `try{var t=localStorage.getItem("ssw-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id">
+    <html lang="id" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+      </head>
       <body className={`${nunito.variable} ${notoJp.variable} bg-light-background font-body text-light-on-surface antialiased dark:bg-dark-background dark:text-dark-on-surface`}>
         {children}
       </body>
