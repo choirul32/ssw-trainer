@@ -20,5 +20,5 @@ export async function imporSoal(_: StateImpor, form: FormData): Promise<StateImp
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("admin_impor_soal", { p_sektor: sektor, p_paket: paket, p_soal: soal });
   if (error) return { ok: false, pesan: error.message.includes("khusus admin") ? "Akses ditolak." : "Gagal menyimpan. Tidak ada yang berubah.", galat: [] };
-  return { ok: true, pesan: `${data} soal diimpor ke "${paket}" sebagai draft. Paket belum terbit.`, galat: [] };
+  return { ok: true, pesan: `${data} soal diimpor ke "${paket}" sebagai draft. Soal draft lama di paket ini diganti; soal terbit tetap.`, galat: [] };
 }

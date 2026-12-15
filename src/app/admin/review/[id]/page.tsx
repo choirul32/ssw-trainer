@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { btnPrimary, btnSecondary, card, Screen } from "@/components/ui";
 import { Furigana } from "@/lib/furigana";
-import { setStatusSoal, terbitPaket } from "../actions";
+import { gratisPaket, setStatusSoal, terbitPaket } from "../actions";
 
 type Soal = {
   id: string; urutan: number; teks_ja: string; opsi: string[]; status: string;
@@ -16,7 +16,7 @@ export default async function ReviewPaket({ params }: { params: Promise<{ id: st
   const { data: { user } } = await supabase.auth.getUser();
   const { data: me } = await supabase.from("profiles").select("role").eq("id", user!.id).single();
   if (me?.role !== "admin") redirect("/app");
-  const { data: pk } = await supabase.from("packages").select("id, judul, published").eq("id", id).maybeSingle();
+  const { data: pk } = await supabase.from("packages").select("id, judul, published, gratis").eq("id", id).maybeSingle();
   if (!pk) notFound();
   const { data } = await supabase.rpc("admin_soal_paket", { p_paket: id });
   const soal = (data ?? []) as Soal[];
@@ -38,6 +38,14 @@ export default async function ReviewPaket({ params }: { params: Promise<{ id: st
         <input type="hidden" name="paket" value={id} />
         <input type="hidden" name="terbit" value={pk.published ? "0" : "1"} />
         <button className={btnSecondary}>{pk.published ? "Tarik paket dari siswa" : "Terbitkan paket"}</button>
+      </form>
+      <form action={gratisPaket} className="flex flex-col gap-gutter-sm">
+        <input type="hidden" name="paket" value={id} />
+        <input type="hidden" name="gratis" value={pk.gratis ? "0" : "1"} />
+        <p className="text-body-md">
+          {pk.gratis ? "Paket ini dipakai untuk coba gratis (20 soal terbit pertama)." : "Paket biasa. Coba gratis memakai paket bertanda gratis."}
+        </p>
+        <button className={btnSecondary}>{pk.gratis ? "Hapus tanda gratis" : "Tandai paket gratis"}</button>
       </form>
       {soal.map((s) => (
         <section key={s.id} className={`${card} flex flex-col gap-gutter-sm text-body-md`}>

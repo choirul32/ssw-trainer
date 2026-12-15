@@ -17,3 +17,9 @@ export async function terbitPaket(form: FormData) {
   await supabase.rpc("admin_terbit_paket", { p_paket: String(form.get("paket")), p_terbit: form.get("terbit") === "1" });
   revalidatePath("/admin/review", "layout");
 }
+
+export async function gratisPaket(form: FormData) {
+  const supabase = await createClient();
+  await supabase.rpc("admin_gratis_paket", { p_paket: String(form.get("paket")), p_gratis: form.get("gratis") === "1" });
+  revalidatePath("/admin/review", "layout");
+}
