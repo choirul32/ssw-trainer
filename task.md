@@ -1,0 +1,37 @@
+# Task — catatan kerja antar sesi
+
+Baca file ini PERTAMA setelah `/clear`. Detail item ada di `checklist.md` (sumber kebenaran, pakai ID-nya). File ini hanya penunjuk: sedang apa, berikutnya apa, apa yang sudah diaudit.
+Perbarui di akhir tiap task (status + 1 baris catatan), lalu commit + push.
+
+Aturan kerja: satu task per sesi; selesai → tsc + eslint → commit + push → sarankan `/clear`. Aturan skill: `docs/rules/tokens.md`.
+
+## Posisi sekarang (2026-12-15)
+
+Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti password awal, RLS siswa, alur attempt via fungsi server, halaman latihan (daftar paket, kuis, skor), design system Stitch, furigana, tombol terjemahan, audit 360 px.
+
+## Berikutnya (urut usulan)
+
+1. [ ] A06.05 + A15.05 + A06.10 — masa aktif akun dicek di server/RLS, sesi macet kedaluwarsa (fondasi sebelum konten berbayar).
+2. [ ] X.13 + FTX.02 + FTX.03 — 20 soal gratis tanpa login (dibatasi server), tombol di landing, ringkasan + WA admin.
+3. [ ] X.08 + X.09 — Mode Simulasi dengan timer di server.
+4. [ ] X.02 + X.03 — impor soal dari file + pipeline terjemahan AI (butuh A18.03 glosarium).
+5. [ ] X.21–X.28 — flashcard, jadwal kotak, sesi harian, beranda, streak.
+6. [ ] A19.01–A19.03 — panel admin (akun, masa aktif, reset perangkat).
+7. [ ] A23.02 + A23.09 — unit test penilaian, timer, kedaluwarsa, jadwal kartu, streak WIB.
+
+Urutan boleh diubah; tanya user bila ragu.
+
+## Audit skill (belum dikerjakan, belum ada catatan sebelumnya)
+
+| Skill | Kapan | Status |
+| --- | --- | --- |
+| `accessibility` | akhir task UI, sebagai audit | [ ] belum. Ada `aria-`/`focus-visible` di 5 file; `prefers-reduced-motion` belum ada |
+| `design-taste-frontend`, `frontend-design` | awal task yang membangun/redesign UI | [ ] belum tercatat dipakai (design system Stitch sudah diterapkan, commit defb697) |
+| `animation-vocabulary`, `animation-performance` | awal task yang menambah animasi | [ ] belum ada animasi |
+| `clean-architecture` | hanya saat memutuskan batas modul | — sesuai kebutuhan |
+| `ponytail-review` | review sebelum commit besar | — opsional |
+
+## Catatan
+
+- `.mcp.json` untracked: jangan di-commit kecuali diminta.
+- Lintas sesi: tandai item di `checklist.md` (DONE/WIP) saat selesai, bukan di sini.
