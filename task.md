@@ -34,7 +34,13 @@ Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti 
     - [x] L2 SELESAI 2026-12-15 (migrasi 0016 diterapkan, uji penjaga_signup.sql lolos, regresi sesi_terbaru lolos). SISA USER: matikan "Allow new users to sign up" di Supabase Auth settings. Penjaga sign-up: akun tanpa profil buatan admin tidak bisa baca apa pun (user matikan "Allow new users to sign up" di dashboard). Hapus kolom profiles.catatan.
     - [x] L3 SELESAI 2026-12-15 (migrasi 0017 diterapkan, uji impor_ganti_draft.sql + regresi impor_soal.sql lolos, tsc lolos; tombol belum dicoba di browser). Draft yang pernah dijawab siswa tidak dihapus (FK answers). Impor ulang ke paket yang sama = ganti semua soal DRAFT (yang terbit tidak disentuh). Tombol tandai paket "gratis" di review paket (coba gratis = paket khusus 20 soal pilihan).
     - [x] L4 SELESAI 2026-12-16 (public/template-soal.csv + link di /admin/impor; route /admin/impor-istilah/kandidat + link; tsc+eslint lolos; belum dicoba di browser). Template CSV soal (header impor + 2 contoh, furigana 漢字[かんじ], terjemahan). Tombol admin unduh CSV kandidat istilah (kanji+furigana unik dari soal, arti/kategori kosong) untuk diisi di Sheets lalu /admin/impor-istilah.
-    - [ ] L5 Daftar langkah rilis: akun admin sungguhan, hapus data [CONTOH] + akun *.uji, isi NEXT_PUBLIC_ADMIN_WA (.env.local + Vercel). Dijalankan tepat sebelum paket pertama terbit.
+    - [~] L5 Daftar langkah rilis DITULIS 2026-12-16 (belum dijalankan; jalankan tepat sebelum paket pertama terbit, urut):
+        1. Supabase Auth settings: matikan "Allow new users to sign up" (sisa L2).
+        2. Buat akun admin sungguhan (email + password kuat) di dashboard Supabase, set profiles.role = admin; login dan cek /admin.
+        3. Isi NEXT_PUBLIC_ADMIN_WA (format 62812...) di .env.local DAN Vercel env, lalu redeploy.
+        4. Cek dulu (SELECT) lalu hapus data [CONTOH] (paket/soal/istilah contoh) dan akun *.uji (admin.uji, dll.). Konfirmasi user sebelum DELETE; draft yang sudah dijawab tidak bisa dihapus (FK answers).
+        5. Impor paket pertama lewat /admin/impor, review di /admin/review, tandai paket gratis, terbitkan.
+        6. Uji di browser: login 2 perangkat, /coba, 360 px (beranda, /admin, /admin/review, /app/harian, /app/simulasi).
     Data soal (693) masih disusun user; rilis BERTAHAP per paket. Ditunda setelah rilis: audit 5 (pemisah CSV + tes parser), 6 (script check/CI), 7 (middleware 3 panggilan), 9 (README/SVG bawaan), 10 (streak per hari), 11 (start_daily dobel).
 
 Urutan boleh diubah; tanya user bila ragu.
