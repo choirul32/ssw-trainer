@@ -1,0 +1,120 @@
+<title>SSW Trainer Readiness</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Zen+Kaku+Gothic+New:wght@700&display=swap">
+<style>
+/* Layout: lembar inspeksi — ringkasan angka di atas, bar milestone, lalu daftar kategori yang bisa dilipat */
+:root{
+  --bg:#f6f7f4;--panel:#ffffff;--fg:#1c2420;--muted:#5d6a63;--line:#dde3dd;--accent:#2f7a4a;
+  --done:#2f7a4a;--review:#3c6fb4;--wip:#c48a1a;--blocked:#c0392b;--todo:#b8c2bb;--na:#9aa49e;
+  --f-body:"IBM Plex Sans",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace;--f-disp:"Zen Kaku Gothic New","IBM Plex Sans",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121815;--panel:#1a221e;--fg:#e4ebe6;--muted:#97a49c;--line:#2b3631;--accent:#5fb47e;
+  --done:#5fb47e;--review:#6f9ee0;--wip:#e0ad4a;--blocked:#e46a5c;--todo:#3d4a43;--na:#5e6a63;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121815;--panel:#1a221e;--fg:#e4ebe6;--muted:#97a49c;--line:#2b3631;--accent:#5fb47e;
+  --done:#5fb47e;--review:#6f9ee0;--wip:#e0ad4a;--blocked:#e46a5c;--todo:#3d4a43;--na:#5e6a63;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--f-body)}
+.wrap{max-width:1100px;margin:0 auto;padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+h1{font:700 clamp(22px,4vw,30px)/1.2 var(--f-disp);margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:13px;margin-top:4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
+.kpi b{display:block;font:600 26px/1.1 var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.kpi.main{border-color:var(--accent)}
+.kpi.main b{color:var(--accent)}
+section h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px}
+.ms{display:grid;gap:8px}
+.msrow{display:grid;grid-template-columns:150px 1fr 64px;gap:10px;align-items:center;font-size:13px}
+.bar{display:flex;height:12px;border-radius:3px;overflow:hidden;background:var(--todo)}
+.bar i{display:block;height:100%}
+.msrow .n{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters select,.filters input{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg)}
+.filters input{flex:1 1 200px;min-width:0}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px}
+details+details{margin-top:8px}
+summary{cursor:pointer;padding:11px 14px;display:flex;gap:10px;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+summary .cid{font-family:var(--f-mono);font-size:12px;color:var(--muted);min-width:40px}
+summary .cn{font-weight:600;flex:1;min-width:0}
+summary .cc{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+details.na{opacity:.6}
+details.na summary .cn::after{content:attr(data-note);display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.tbl{overflow-x:auto;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:500}
+td.id,td.ms{font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+td.note{color:var(--muted);font-size:12.5px}
+.pill{display:inline-block;font:600 11px/1 var(--f-mono);padding:4px 7px;border-radius:999px;color:var(--bg);background:var(--todo);white-space:nowrap}
+.pill.TODO{color:var(--fg)}
+.pill.DONE{background:var(--done)}.pill.REVIEW{background:var(--review)}.pill.WIP{background:var(--wip)}.pill.BLOCKED{background:var(--blocked)}.pill.NA{background:var(--na)}
+.prio{font:600 12px var(--f-mono)}
+.prio.P0{color:var(--blocked)}.prio.P1{color:var(--wip)}
+.empty{padding:14px;color:var(--muted);font-size:13px}
+@media (max-width:640px){th.note,td.note{display:none}.msrow{grid-template-columns:96px 1fr 52px}}
+</style>
+<div class="wrap">
+  <header><h1 id="t"></h1><div class="sub" id="s"></div></header>
+  <div class="kpis" id="kpis"></div>
+  <section><h2>Progres per milestone</h2><div class="ms" id="ms"></div>
+    <div class="legend"><span><i style="background:var(--done)"></i>DONE</span><span><i style="background:var(--review)"></i>REVIEW</span><span><i style="background:var(--wip)"></i>WIP</span><span><i style="background:var(--blocked)"></i>BLOCKED</span><span><i style="background:var(--todo)"></i>TODO</span></div>
+  </section>
+  <section><h2>Checklist</h2>
+    <div class="filters">
+      <select id="fs" aria-label="Status"><option value="">Semua status</option><option>TODO</option><option>WIP</option><option>REVIEW</option><option>DONE</option><option>BLOCKED</option><option>N/A</option></select>
+      <select id="fm" aria-label="Milestone"><option value="">Semua milestone</option></select>
+      <select id="fp" aria-label="Prioritas"><option value="">Semua prioritas</option><option>P0</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select>
+      <input id="fq" type="search" placeholder="Cari item atau catatan" aria-label="Cari">
+    </div>
+    <div id="cats" style="margin-top:12px"></div>
+  </section>
+</div>
+<script>
+const DATA = /*__DATA__*/null;
+const MS = {M0:"M0 Riset & rencana",M1:"M1 Fondasi",M2:"M2 Fitur inti",M3:"M3 Beta",M4:"M4 Uji & aman",M5:"M5 Rilis",M6:"M6 Pasca rilis"};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const all = DATA.cats.flatMap(c => c.items);
+const live = all.filter(i => i.status !== "N/A");
+const pct = (a, b) => b ? Math.round(a / b * 100) + "%" : "–";
+const cnt = (arr, s) => arr.filter(i => i.status === s).length;
+document.getElementById("t").textContent = DATA.title;
+document.getElementById("s").textContent = DATA.sub;
+const p01 = live.filter(i => i.prio === "P0" || i.prio === "P1");
+const naCount = all.filter(i => i.status === "N/A").length + DATA.cats.filter(c => c.na).length;
+document.getElementById("kpis").innerHTML = [
+  ["main", pct(cnt(live, "DONE"), live.length), "Siap rilis"],
+  ["", pct(cnt(p01, "DONE"), p01.length), "P0 + P1 selesai"],
+  ["", cnt(live, "WIP"), "WIP"], ["", cnt(live, "REVIEW"), "Review"],
+  ["", cnt(live, "BLOCKED"), "Blocked"], ["", naCount, "N/A"]
+].map(([c, v, l]) => `<div class="kpi ${c}"><b>${v}</b><span>${l}</span></div>`).join("");
+const colors = {DONE:"var(--done)",REVIEW:"var(--review)",WIP:"var(--wip)",BLOCKED:"var(--blocked)"};
+document.getElementById("ms").innerHTML = Object.keys(MS).map(m => {
+  const its = live.filter(i => i.ms === m); if (!its.length) return "";
+  const segs = Object.keys(colors).map(s => { const n = cnt(its, s); return n ? `<i style="width:${n / its.length * 100}%;background:${colors[s]}" title="${s}: ${n}"></i>` : ""; }).join("");
+  return `<div class="msrow"><span>${MS[m]}</span><div class="bar">${segs}</div><span class="n">${cnt(its, "DONE")}/${its.length}</span></div>`;
+}).join("");
+const fm = document.getElementById("fm");
+Object.keys(MS).forEach(m => fm.insertAdjacentHTML("beforeend", `<option value="${m}">${MS[m]}</option>`));
+const open = new Set();
+function render() {
+  const fs = document.getElementById("fs").value, fmv = fm.value, fp = document.getElementById("fp").value, q = document.getElementById("fq").value.toLowerCase();
+  const filtering = fs || fmv || fp || q;
+  document.getElementById("cats").innerHTML = DATA.cats.map(c => {
+    const its = c.items.filter(i => (!fs || i.status === fs) && (!fmv || i.ms === fmv) && (!fp || i.prio === fp) && (!q || (i.id + i.item + i.note).toLowerCase().includes(q)));
+    if (filtering && !its.length) return "";
+    const lv = c.items.filter(i => i.status !== "N/A");
+    const rows = its.map(i => `<tr><td class="id">${esc(i.id)}</td><td>${esc(i.item)}</td><td><span class="prio ${esc(i.prio)}">${esc(i.prio)}</span></td><td><span class="pill ${i.status === "N/A" ? "NA" : esc(i.status)}">${esc(i.status)}</span></td><td class="ms">${esc(i.ms)}</td><td class="note">${esc(i.note)}</td></tr>`).join("");
+    const body = c.na ? "" : `<div class="tbl"><table><thead><tr><th>ID</th><th>Item</th><th>Prio</th><th>Status</th><th>MS</th><th class="note">Catatan</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    return `<details class="${c.na ? "na" : ""}" data-id="${esc(c.id)}" ${(filtering || open.has(c.id)) && !c.na ? "open" : ""}><summary><span class="cid">${esc(c.id)}</span><span class="cn" data-note="${esc(c.note)}">${esc(c.name)}</span><span class="cc">${c.na ? "N/A" : cnt(lv, "DONE") + "/" + lv.length}</span></summary>${body}</details>`;
+  }).join("") || `<div class="empty">Tidak ada item yang cocok dengan filter.</div>`;
+  document.querySelectorAll("#cats details").forEach(d => d.addEventListener("toggle", () => { d.open ? open.add(d.dataset.id) : open.delete(d.dataset.id); }));
+}
+["fs", "fm", "fp", "fq"].forEach(id => document.getElementById(id).addEventListener("input", render));
+render();
+</script>
