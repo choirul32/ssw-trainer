@@ -73,6 +73,21 @@
   --color-dark-warning-container: #593B02;
   --color-dark-on-warning-container: #FDF3DF;
 
+  /* Aksen "sawah": matahari (streak, perayaan) dan daun muda (progres). */
+  --color-sun: #F5B82E;
+  --color-sun-shade: #C48A1A;
+  --color-on-sun: #4A3200;
+  --color-leaf: #7BC96F;
+
+  --animate-tumbuh: tumbuh 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+  --animate-goyang: goyang 3.6s ease-in-out infinite;
+  --animate-terbit: terbit 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-muncul: muncul 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pantul: pantul 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-getar: getar 0.4s ease-in-out both;
+  --animate-denyut: denyut 1.8s ease-in-out infinite;
+  --animate-isi: isi 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
@@ -119,3 +134,25 @@ body {
 
 ruby { ruby-align: center; }
 rt { font-size: 11px; line-height: 14px; font-weight: 500; }
+
+/* Animasi hanya memakai transform/opacity (ringan di HP kecil). */
+@keyframes tumbuh { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes goyang { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes terbit { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes muncul { from { transform: translateY(14px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes pantul { 0% { transform: scale(1); } 45% { transform: scale(1.06); } 100% { transform: scale(1); } }
+@keyframes getar { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+@keyframes denyut { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+@keyframes isi { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.tunas-daun { transform-box: fill-box; transform-origin: 50% 100%; }
+
+/* Hormati pengaturan "kurangi gerakan": tanpa animasi, hasil akhirnya tetap tampil. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

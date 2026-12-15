@@ -11,6 +11,7 @@ const ICON_PATH = {
   error: "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z",
   info: "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z",
   timer: "M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61 1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.96 8.96 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z",
+  local_fire: "M12 2c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.2 1.5 1 2.5 2 2.5 0-3-1-5.5 1-8z",
   lock: "M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z",
   login: "M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z",
   logout: "M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z",
@@ -30,16 +31,16 @@ export const Icon = ({ name, className = "" }: { name: IconName; className?: str
 
 // Tombol utama: lip bawah 4px (design system "Elevation & Depth").
 export const btnPrimary =
-  "w-full min-h-touch-min px-gutter-lg py-gutter-md rounded-md bg-light-primary dark:bg-dark-primary border-2 border-b-4 border-light-primary-shade dark:border-dark-primary-shade text-light-on-primary dark:text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-all duration-150 hover:opacity-95 active:border-b-2 active:translate-y-[2px] disabled:opacity-60";
+  "w-full min-h-touch-min px-gutter-lg py-gutter-md rounded-md bg-light-primary dark:bg-dark-primary border-2 border-b-4 border-light-primary-shade dark:border-dark-primary-shade text-light-on-primary dark:text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-all duration-150 hover:-translate-y-px hover:brightness-110 active:border-b-2 active:translate-y-[2px] disabled:opacity-60 disabled:hover:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary";
 
 export const btnSecondary =
-  "w-full min-h-touch-min px-gutter-lg py-gutter-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-2 border-b-4 border-light-outline-variant dark:border-dark-outline-variant border-b-light-outline-shade dark:border-b-dark-outline-shade text-light-on-surface dark:text-dark-on-surface font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-all duration-150 hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low active:border-b-2 active:translate-y-[2px] disabled:opacity-60";
+  "w-full min-h-touch-min px-gutter-lg py-gutter-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-2 border-b-4 border-light-outline-variant dark:border-dark-outline-variant border-b-light-outline-shade dark:border-b-dark-outline-shade text-light-on-surface dark:text-dark-on-surface font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-all duration-150 hover:-translate-y-px hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low active:border-b-2 active:translate-y-[2px] disabled:opacity-60 disabled:hover:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary";
 
 export const card =
   "bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-2 border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg";
 
 export const inputCls =
-  "w-full min-h-touch-min px-gutter-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-2 border-light-outline-variant dark:border-dark-outline-variant text-body-lg font-body focus:border-light-primary dark:focus:border-dark-primary outline-none";
+  "w-full min-h-touch-min px-gutter-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-2 border-light-outline-variant dark:border-dark-outline-variant text-body-lg font-body transition-shadow focus:border-light-primary dark:focus:border-dark-primary focus:shadow-[0_0_0_4px_rgba(123,201,111,0.35)] outline-none";
 
 export function Screen({ children, nav = false }: { children: ReactNode; nav?: boolean }) {
   return (
@@ -55,5 +56,34 @@ export function ErrorNote({ children }: { children: ReactNode }) {
       <Icon name="error" className="text-[18px]" />
       {children}
     </p>
+  );
+}
+
+// Tunas padi: ikon merek. Daun bergoyang pelan; wajah di gundukan tanah.
+export function Tunas({ className = "", goyang = true }: { className?: string; goyang?: boolean }) {
+  return (
+    <svg viewBox="0 0 96 96" width="1em" height="1em" aria-hidden="true" focusable="false" className={className}>
+      <path d="M18 90c4-12 16-17 30-17s26 5 30 17z" fill="#8A5A3C" />
+      <circle cx="40" cy="82" r="2.6" fill="#2B1A10" />
+      <circle cx="56" cy="82" r="2.6" fill="#2B1A10" />
+      <path d="M43 86c3 3 7 3 10 0" stroke="#2B1A10" strokeWidth="2" strokeLinecap="round" fill="none" />
+      <g className={`tunas-daun ${goyang ? "animate-goyang" : ""}`}>
+        <path d="M48 74V46" stroke="#2F7A4A" strokeWidth="6" strokeLinecap="round" />
+        <path d="M48 52C28 52 16 40 16 24c18 0 32 8 32 28z" fill="#7BC96F" />
+        <path d="M48 44C48 26 60 14 80 14c0 18-12 30-32 30z" fill="#4FA85A" />
+      </g>
+    </svg>
+  );
+}
+
+// Latar sawah bertingkat dengan matahari terbit (hanya hiasan).
+export function Sawah({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" className={className}>
+      <circle cx="318" cy="52" r="26" fill="#F5B82E" className="animate-terbit" />
+      <path d="M0 96c60-18 120-18 200-4s140 6 200-8v76H0z" fill="#C9E7BE" />
+      <path d="M0 116c70-16 130-14 210 0s130 4 190-8v52H0z" fill="#9BD28D" />
+      <path d="M0 138c80-12 140-10 220 2s120 2 180-6v26H0z" fill="#6DBB66" />
+    </svg>
   );
 }
