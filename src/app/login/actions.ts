@@ -24,16 +24,17 @@ export async function login(_: string | null, form: FormData): Promise<string | 
     await supabase.rpc("login_fail", { p_id: key });
     return "Username atau password salah.";
   }
-  await supabase.rpc("login_ok", { p_id: key });
 
-  // 1 akun 1 sesi aktif (ADR-03): tolak bila perangkat lain masih aktif.
+  // 1 akun 1 sesi aktif (ADR-03, grill 2026-12-15): perangkat terbaru menang, perangkat lama keluar.
   const sessionId = randomUUID();
-  const { data: ok } = await supabase.rpc("claim_session", { p_session: sessionId });
-  if (!ok) {
-    await supabase.auth.signOut();
-    return "Akun ini sedang dipakai di perangkat lain. Keluar dari sana dulu, atau hubungi admin.";
+  const { error: claimErr } = await supabase.rpc("claim_session", { p_session: sessionId });
+  if (claimErr) {
+    await supabase.auth.signOut({ scope: "local" });
+    return "Gagal masuk. Coba lagi.";
   }
-  (await cookies()).set("ssw_sid", sessionId, { httpOnly: true, sameSite: "lax", secure: true, path: "/" });
+  (await cookies()).set("ssw_sid", sessionId, {
+    httpOnly: true, sameSite: "lax", secure: true, path: "/", maxAge: 60 * 60 * 24 * 30,
+  });
   redirect("/app");
 }
 
@@ -43,6 +44,6 @@ export async function logout() {
   const sid = jar.get("ssw_sid")?.value;
   if (sid) await supabase.rpc("release_session", { p_session: sid });
   jar.delete("ssw_sid");
-  await supabase.auth.signOut();
+  await supabase.auth.signOut({ scope: "local" });
   redirect("/login");
 }

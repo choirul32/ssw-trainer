@@ -30,7 +30,7 @@ export async function middleware(req: NextRequest) {
     const sid = req.cookies.get("ssw_sid")?.value;
     const { data: valid } = sid ? await supabase.rpc("touch_session", { p_session: sid }) : { data: false };
     if (!valid) {
-      await supabase.auth.signOut();
+      await supabase.auth.signOut({ scope: "local" });
       const out = NextResponse.redirect(new URL("/login?pesan=sesi", req.url));
       res.cookies.getAll().forEach((c) => out.cookies.set(c));
       out.cookies.delete("ssw_sid");

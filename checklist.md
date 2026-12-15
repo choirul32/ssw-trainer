@@ -98,9 +98,9 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | A06.05 | Masa aktif akun; kedaluwarsa menutup konten berbayar | P0 | DONE | M2 | RLS has_paid_access + start_attempt sejak 0001; UI paket berbayar terkunci; uji supabase/tests/akses_kedaluwarsa.sql (2026-12-15) |
 | A06.06 | 2FA untuk akun admin | P1 | TODO | M3 | Naik dari P2/M4 (2026-12-15): admin bisa ubah masa aktif = kontrol akses berbayar |
 | A06.07 | Hapus akun atas permintaan | P0 | TODO | M5 | UU PDP; Play wajib jalur hapus akun di app + tautan web di Data safety, termasuk akun buatan admin (answer/13327111) |
-| A06.08 | Rate limit percobaan login | P0 | DONE | M1 | Maju dari M4 (2026-12-15): dibangun bersama auth, bukan ditambal belakangan |
+| A06.08 | Rate limit percobaan login | P0 | DONE | M1 | Maju dari M4 (2026-12-15): dibangun bersama auth, bukan ditambal belakangan. 0015: login_ok dihapus (bisa dipanggil anonim untuk mereset hitungan) |
 | A06.09 | 1 akun 1 perangkat: perilaku login di HP kedua diputuskan (tolak vs keluarkan yang lama) | P0 | DONE | M0 | Keputusan user 2026-12-15 (diluruskan): TIDAK BOLEH login ganda saat satu sesi masih aktif; login kedua ditolak selagi sesi pertama hidup. BUKAN kunci permanen ke satu HP (ganti HP setelah sesi berakhir/logout boleh, dikonfirmasi user 2026-12-15). Konsekuensi: sesi macet (HP mati/lupa logout) harus kedaluwarsa otomatis (heartbeat/timeout) + admin bisa putuskan sesi. ADR-03 |
-| A06.10 | 1 akun 1 sesi aktif diimplementasi (sesi macet kedaluwarsa otomatis) + admin bisa putuskan sesi | P0 | DONE | M2 | Migrasi 0005 touch_session + cek di middleware; admin_kill_session langsung mengeluarkan; UI admin menunggu A19.03 |
+| A06.10 | 1 akun 1 sesi aktif diimplementasi (sesi macet kedaluwarsa otomatis) + admin bisa putuskan sesi | P0 | DONE | M2 | Migrasi 0005 touch_session + cek di middleware; admin_kill_session langsung mengeluarkan. 0015 (grill): perangkat terbaru menang, cookie 30 hari, signOut scope local, ganti perangkat dicatat dan tampil di /admin |
 | A06.11 | OAuth/SSO | N/A | N/A | - | N/A (G-AUTH: akun dibuat admin) |
 
 ## A07 Peran & Multi-tenant

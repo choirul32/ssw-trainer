@@ -5,7 +5,7 @@ import { btnSecondary, card, inputCls, Screen } from "@/components/ui";
 import { aturMasaAktif, resetPassword, resetPerangkat } from "./actions";
 import { BuatAkun } from "./buat-akun";
 
-type Siswa = { id: string; username: string; nama: string; no_wa: string | null; aktif_sampai: string | null; sesi_aktif: boolean };
+type Siswa = { id: string; username: string; nama: string; no_wa: string | null; aktif_sampai: string | null; sesi_aktif: boolean; ganti_7h: number };
 const tgl = (d: string) => new Date(d).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
 
 export default async function Admin() {
@@ -38,6 +38,7 @@ export default async function Admin() {
               </p>
               <p className="text-body-md">
                 {aktif ? `Aktif sampai ${tgl(s.aktif_sampai!)}` : "Tidak aktif"} · {s.sesi_aktif ? "sedang login" : "tidak login"}
+                {s.ganti_7h > 0 ? ` · ganti perangkat ${s.ganti_7h}× / 7 hari` : ""}
               </p>
             </div>
             <form action={aturMasaAktif} className="flex gap-gutter-sm">
