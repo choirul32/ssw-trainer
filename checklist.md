@@ -109,7 +109,7 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | --- | --- | --- | --- | --- | --- |
 | A07.01 | Peran: admin, siswa (editor ditunda) | P0 | DONE | M0 | Disetujui user 2026-12-15: rilis 1 hanya admin + siswa; editor menyusul bila ada orang kedua |
 | A07.02 | Izin dicek di backend / RLS, bukan hanya UI | P0 | DONE | M1 | |
-| A07.03 | Log audit aksi admin (buat akun, reset perangkat, ubah masa aktif) | P1 | TODO | M3 | |
+| A07.03 | Log audit aksi admin (buat akun, reset perangkat, ubah masa aktif) | P1 | WIP | M3 | Tercatat di admin_audit oleh fungsi 0008; belum ada halaman melihat log |
 | A07.04 | Organisasi/tenant, undang anggota, isolasi tenant | N/A | N/A | - | N/A (G-MULTI: satu organisasi, asumsi) |
 
 ## A08 Data & Database
@@ -257,9 +257,9 @@ N/A (G-REALTIME dan G-OFFLINE: tidak)
 
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
-| A19.01 | Panel admin terlindungi | P0 | TODO | M2 | |
-| A19.02 | Buat/nonaktifkan akun, atur masa aktif | P0 | TODO | M2 | |
-| A19.03 | Reset perangkat siswa | P0 | TODO | M2 | |
+| A19.01 | Panel admin terlindungi | P0 | DONE | M2 | /admin: middleware + cek role di halaman; fungsi SQL menolak non-admin |
+| A19.02 | Buat/nonaktifkan akun, atur masa aktif | P0 | DONE | M2 | Migrasi 0008; tanpa service-role key. Reset password ikut ada |
+| A19.03 | Reset perangkat siswa | P0 | DONE | M2 | Tombol memanggil admin_kill_session |
 | A19.04 | Reset password siswa | P1 | TODO | M3 | |
 | A19.05 | Kelola paket, soal, terjemahan, video | P0 | TODO | M3 | |
 | A19.06 | Lihat progres siswa | P2 | TODO | M3 | Berguna untuk LPK |

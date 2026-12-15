@@ -20,11 +20,12 @@ export async function middleware(req: NextRequest) {
   );
   const { data } = await supabase.auth.getUser();
   const path = req.nextUrl.pathname;
-  const dilindungi = path.startsWith("/app") || path.startsWith("/ganti-password");
+  const dalamApp = path.startsWith("/app") || path.startsWith("/admin");
+  const dilindungi = dalamApp || path.startsWith("/ganti-password");
   if (!data.user && dilindungi) {
     return NextResponse.redirect(new URL("/login", req.url));
   }
-  if (data.user && path.startsWith("/app")) {
+  if (data.user && dalamApp) {
     // A06.10: sesi harus cocok dengan yang tercatat; dicabut admin / diambil perangkat lain -> keluar.
     const sid = req.cookies.get("ssw_sid")?.value;
     const { data: valid } = sid ? await supabase.rpc("touch_session", { p_session: sid }) : { data: false };

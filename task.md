@@ -16,7 +16,7 @@ Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti 
 3. [x] X.08 + X.09 — SELESAI 2026-12-15 (migrasi 0007, /app/simulasi/[id], uji simulasi.sql). Sisa: jawaban terkunci (tidak bisa diubah), belum ada review kunci setelah selesai, simulasi belum ada di beranda; uji visual 360 px belum.
 4. [ ] X.02 + X.03 — impor soal dari file + pipeline terjemahan AI (butuh A18.03 glosarium).
 5. [ ] X.21–X.28 — flashcard, jadwal kotak, sesi harian, beranda, streak.
-6. [ ] A19.01–A19.03 — panel admin (akun, masa aktif, reset perangkat).
+6. [x] A19.01–A19.03 — SELESAI 2026-12-15 (migrasi 0008, /admin). Sisa: uji visual 360 px, tes SQL admin_panel.sql, halaman log audit, akun admin sungguhan (admin.uji punya password acak; reset lewat dashboard Supabase).
 7. [ ] A23.02 + A23.09 — unit test penilaian, timer, kedaluwarsa, jadwal kartu, streak WIB.
 
 Urutan boleh diubah; tanya user bila ragu.
