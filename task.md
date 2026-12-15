@@ -25,6 +25,8 @@ Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti 
 
 10. [x] X.05 + X.30 — SELESAI 2026-12-15 (halaman paket: skor terakhir, saran paket berikutnya; tanpa migrasi). Video (A04.08) DITAHAN sampai keputusan user.
 
+11. KEPUTUSAN 2026-12-15: terjemahan TANPA AI. Data yang sudah diterjemahkan dimasukkan lewat /admin/impor (kolom terjemahan). X.03, A18.02–A18.04 jadi N/A. X.21 (ekstraksi istilah) masih perlu diputuskan: tanpa AI, istilah juga diimpor dari file?
+
 Urutan boleh diubah; tanya user bila ragu.
 
 ## Audit skill (belum dikerjakan, belum ada catatan sebelumnya)
