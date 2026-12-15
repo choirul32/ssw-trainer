@@ -14,8 +14,17 @@ export async function login(_: string | null, form: FormData): Promise<string | 
   if (!id || !password) return "Isi username dan password.";
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword({ email: toEmail(id), password });
-  if (error) return "Username atau password salah.";
+  const key = toEmail(id);
+  // Rate limit (A06.08): 5 gagal / 15 menit per username.
+  const { data: blocked } = await supabase.rpc("login_blocked", { p_id: key });
+  if (blocked) return "Terlalu banyak percobaan. Coba lagi 15 menit lagi atau hubungi admin.";
+
+  const { error } = await supabase.auth.signInWithPassword({ email: key, password });
+  if (error) {
+    await supabase.rpc("login_fail", { p_id: key });
+    return "Username atau password salah.";
+  }
+  await supabase.rpc("login_ok", { p_id: key });
 
   // 1 akun 1 sesi aktif (ADR-03): tolak bila perangkat lain masih aktif.
   const sessionId = randomUUID();
