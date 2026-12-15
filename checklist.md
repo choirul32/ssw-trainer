@@ -69,7 +69,7 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | A04.02 | Stack frontend, backend, DB dipilih dengan alasan | P0 | DONE | M0 | Disetujui user 2026-12-15: Next.js + Supabase (hosting Vercel). Detail di docs/tech/README.md |
 | A04.03 | Diagram arsitektur | P2 | TODO | M0 | |
 | A04.04 | Monolit modular | P1 | TODO | M1 | |
-| A04.05 | Penilaian jawaban di server; kunci tidak dikirim sebelum dijawab | P0 | TODO | M1 | ADR-02 |
+| A04.05 | Penilaian jawaban di server; kunci tidak dikirim sebelum dijawab | P0 | DONE | M1 | ADR-02 |
 | A04.06 | Konfigurasi dan secret (env) | P0 | TODO | M1 | |
 | A04.07 | Estimasi biaya server, video, AI per bulan | P1 | TODO | M0 | Cek harga resmi saat memilih |
 | A04.08 | Hosting video dipilih (Bunny Stream / YouTube unlisted / lain) | P1 | TODO | M0 | [KEPUTUSAN DIBUTUHKAN] |
@@ -108,7 +108,7 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
 | A07.01 | Peran: admin, siswa (editor ditunda) | P0 | DONE | M0 | Disetujui user 2026-12-15: rilis 1 hanya admin + siswa; editor menyusul bila ada orang kedua |
-| A07.02 | Izin dicek di backend / RLS, bukan hanya UI | P0 | TODO | M1 | |
+| A07.02 | Izin dicek di backend / RLS, bukan hanya UI | P0 | DONE | M1 | |
 | A07.03 | Log audit aksi admin (buat akun, reset perangkat, ubah masa aktif) | P1 | TODO | M3 | |
 | A07.04 | Organisasi/tenant, undang anggota, isolasi tenant | N/A | N/A | - | N/A (G-MULTI: satu organisasi, asumsi) |
 
