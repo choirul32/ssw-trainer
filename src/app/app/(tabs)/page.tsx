@@ -40,6 +40,13 @@ export default async function HariIni() {
         </section>
       )}
       <section className={`${card} flex flex-col gap-gutter-md`}>
+        <h2 className="font-title text-title-md">Sesi harian</h2>
+        <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">10 soal campuran, termasuk yang sering kamu salah.</p>
+        <Link href="/app/harian" className={btnPrimary}>
+          <Icon name="play_arrow" className="text-[20px]" /> Mulai sesi
+        </Link>
+      </section>
+      <section className={`${card} flex flex-col gap-gutter-md`}>
         <h2 className="font-title text-title-md">Latihan soal</h2>
         <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Pilih paket dan kerjakan soalnya satu per satu.</p>
         <Link href="/app/paket" className={btnPrimary}>

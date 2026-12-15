@@ -164,8 +164,8 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | X.22 | Flashcard pilihan ganda, dinilai sistem, pengecoh dari kategori yang sama | P0 | DONE | M2 | Migrasi 0010, /app/kartu, uji flashcard.sql. Arah kanji→arti saja; belum diuji di browser; tabel terms masih kosong (X.21) |
 | X.23 | Arah latihan kartu: kanji→arti, arti→kanji, kanji→furigana | P1 | TODO | M2 | Usulan, terinspirasi rs-nihongo |
 | X.24 | Jadwal ulang kotak bertingkat (0,1,3,7,12,19 hari), angka bisa diatur admin | P0 | DONE | M2 | Tabel srs_interval (admin ubah lewat SQL/dashboard; UI admin belum) |
-| X.25 | Sesi harian: kartu jatuh tempo + 10 soal, ±1/4 dari yang paling sering salah | P0 | TODO | M2 | |
-| X.26 | Beranda = sesi hari ini + progres target | P0 | WIP | M2 | US-08. Migrasi 0011: progres kartu/soal + streak tampil; sesi gabungan (X.25) belum |
+| X.25 | Sesi harian: kartu jatuh tempo + 10 soal, ±1/4 dari yang paling sering salah | P0 | DONE | M2 | Migrasi 0012, /app/harian, uji sesi_harian.sql (hanya 3 soal terbit, uji soal di luar sesi belum bisa) |
+| X.26 | Beranda = sesi hari ini + progres target | P0 | DONE | M2 | US-08. Migrasi 0011: progres kartu/soal + streak tampil; sesi gabungan (X.25) belum |
 | X.27 | Target harian dalam jumlah kartu/soal | P1 | DONE | M2 | Keputusan user 2026-12-12; default disetujui 2026-12-15: 20 kartu + 10 soal per hari, siswa bisa mengubah sendiri |
 | X.28 | Streak dengan 1 hari libur per 7 hari, batas hari WIB | P1 | DONE | M2 | Migrasi 0011 ringkasan_hari(), uji beranda_streak.sql; hari tercapai = kartu≥target dan soal≥target.  Keputusan user 2026-12-12; ADR-07, ADR-09 |
 | X.29 | Ringkasan harian siswa: akurasi, kalender 30 hari, 3 istilah terlemah | P1 | TODO | M3 | |

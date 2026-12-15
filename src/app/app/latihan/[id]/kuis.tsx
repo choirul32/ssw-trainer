@@ -10,8 +10,8 @@ type Soal = { id: string; teks_ja: string; opsi: string[] };
 
 const redup = "text-light-on-surface-variant dark:text-dark-on-surface-variant";
 
-export default function Kuis({ packageId, judul, soal, terjemahan }: { packageId: string; judul: string; soal: Soal[]; terjemahan: Record<string, Terjemahan> }) {
-  const [attempt, setAttempt] = useState<string | null>(null);
+export default function Kuis({ packageId, attemptId, kembali = "/app/paket", judul, soal, terjemahan }: { packageId: string | null; attemptId?: string; kembali?: string; judul: string; soal: Soal[]; terjemahan: Record<string, Terjemahan> }) {
+  const [attempt, setAttempt] = useState<string | null>(attemptId ?? null);
   const [i, setI] = useState(0);
   const [hasil, setHasil] = useState<Hasil | null>(null);
   const [pilih, setPilih] = useState<number | null>(null);
@@ -23,7 +23,7 @@ export default function Kuis({ packageId, judul, soal, terjemahan }: { packageId
   const mulai = () =>
     start(async () => {
       setError(null);
-      const r = await mulaiLatihan(packageId);
+      const r = await mulaiLatihan(packageId!);
       if (r.id) setAttempt(r.id);
       else setError(r.error ?? "Gagal.");
     });
@@ -58,7 +58,7 @@ export default function Kuis({ packageId, judul, soal, terjemahan }: { packageId
   const shell = "mx-auto flex min-h-screen w-full max-w-md flex-col gap-gutter-lg px-page-margin py-gutter-lg";
   const back = (
     <Link
-      href="/app/paket"
+      href={kembali}
       aria-label="Kembali ke Paket"
       className="inline-flex min-h-touch-min min-w-touch-min items-center justify-center rounded-md border-2 border-b-4 border-light-outline-variant border-b-light-outline-shade bg-light-surface-container-lowest dark:border-dark-outline-variant dark:border-b-dark-outline-shade dark:bg-dark-surface-container-lowest"
     >
@@ -83,7 +83,7 @@ export default function Kuis({ packageId, judul, soal, terjemahan }: { packageId
           <p className="font-headline text-headline-lg tabular-nums">{skor} / {soal.length}</p>
           <p className={`text-body-md ${redup}`}>{judul}</p>
         </section>
-        <Link href="/app/paket" className={btnPrimary}>Kembali ke paket</Link>
+        <Link href={kembali} className={btnPrimary}>{kembali === "/app" ? "Kembali ke beranda" : "Kembali ke paket"}</Link>
       </div>
     );
 

@@ -19,6 +19,8 @@ Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti 
 6. [x] A19.01–A19.03 — SELESAI 2026-12-15 (migrasi 0008, /admin). Sisa: uji visual 360 px, tes SQL admin_panel.sql, halaman log audit, akun admin sungguhan (admin.uji punya password acak; reset lewat dashboard Supabase).
 7. [x] A23.02 + A23.09 — SELESAI 2026-12-15 (supabase/tests/logika_inti.sql: skor, interval kotak, streak lintas minggu, batas WIB; timer/kedaluwarsa/gratis sudah di simulasi.sql, akses_kedaluwarsa.sql, coba_gratis.sql). Tes berupa skrip SQL manual, belum otomatis di CI.
 
+8. [x] X.25 — SELESAI 2026-12-15 (migrasi 0012, /app/harian, uji sesi_harian.sql; tombol di beranda; belum uji visual 360 px, uji soal-di-luar-sesi butuh >10 soal terbit). X.26 ikut DONE.
+
 Urutan boleh diubah; tanya user bila ragu.
 
 ## Audit skill (belum dikerjakan, belum ada catatan sebelumnya)
