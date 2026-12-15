@@ -91,7 +91,7 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
-| A06.01 | Login (username/no WA + password) | P0 | TODO | M1 | Tanpa daftar mandiri |
+| A06.01 | Login (username/no WA + password) | P0 | DONE | M1 | Tanpa daftar mandiri |
 | A06.02 | Akun dibuat admin, password awal wajib diganti | P1 | TODO | M1 | |
 | A06.03 | Lupa password = reset oleh admin | P1 | TODO | M3 | Tanpa email/SMS di rilis 1 |
 | A06.04 | Sesi dan refresh token | P0 | TODO | M1 | |
