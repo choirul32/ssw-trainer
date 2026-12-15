@@ -13,10 +13,5 @@ export default async function LatihanPage({ params }: { params: Promise<{ id: st
     .select("id, teks_ja, opsi")
     .eq("package_id", id)
     .order("urutan");
-  return (
-    <main className="mx-auto max-w-sm p-6">
-      <h1 className="mb-4 text-xl font-bold">{paket.judul}</h1>
-      <Kuis packageId={paket.id} soal={(soal ?? []) as { id: string; teks_ja: string; opsi: string[] }[]} />
-    </main>
-  );
+  return <Kuis packageId={paket.id} judul={paket.judul} soal={(soal ?? []) as { id: string; teks_ja: string; opsi: string[] }[]} />;
 }

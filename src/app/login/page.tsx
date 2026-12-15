@@ -1,25 +1,29 @@
 "use client";
 
 import { useActionState } from "react";
+import { btnPrimary, ErrorNote, inputCls, Icon } from "@/components/ui";
 import { login } from "./actions";
 
 export default function LoginPage() {
   const [error, action, pending] = useActionState(login, null);
   return (
-    <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-6 p-6">
-      <h1 className="text-2xl font-bold">Masuk</h1>
-      <form action={action} className="flex flex-col gap-4">
-        <label className="flex flex-col gap-1 text-sm">
+    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center gap-gutter-xl px-page-margin py-gutter-lg">
+      <header className="flex flex-col gap-gutter-xs">
+        <h1 className="font-headline text-headline-lg">SSW Trainer</h1>
+        <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Masuk dengan akun dari admin.</p>
+      </header>
+      <form action={action} className="flex flex-col gap-gutter-lg">
+        <label className="flex flex-col gap-gutter-xs font-label text-label-md">
           Username / No WA
-          <input name="id" autoComplete="username" required className="h-12 rounded border px-3 text-base" />
+          <input name="id" autoComplete="username" required className={inputCls} />
         </label>
-        <label className="flex flex-col gap-1 text-sm">
+        <label className="flex flex-col gap-gutter-xs font-label text-label-md">
           Password
-          <input name="password" type="password" autoComplete="current-password" required className="h-12 rounded border px-3 text-base" />
+          <input name="password" type="password" autoComplete="current-password" required className={inputCls} />
         </label>
-        {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
-        <button disabled={pending} className="h-12 rounded bg-foreground text-background font-medium disabled:opacity-60">
-          {pending ? "Memproses…" : "Masuk"}
+        {error && <ErrorNote>{error}</ErrorNote>}
+        <button disabled={pending} className={btnPrimary}>
+          <Icon name="login" className="text-[20px]" /> {pending ? "Memproses…" : "Masuk"}
         </button>
       </form>
     </main>
