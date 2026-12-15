@@ -22,6 +22,12 @@ export async function middleware(req: NextRequest) {
   const path = req.nextUrl.pathname;
   const dalamApp = path.startsWith("/app") || path.startsWith("/admin");
   const dilindungi = dalamApp || path.startsWith("/ganti-password");
+  if (data.user && path === "/") {
+    // Siswa yang sudah login langsung ke beranda latihan.
+    const out = NextResponse.redirect(new URL("/app", req.url));
+    res.cookies.getAll().forEach((c) => out.cookies.set(c));
+    return out;
+  }
   if (!data.user && dilindungi) {
     return NextResponse.redirect(new URL("/login", req.url));
   }
