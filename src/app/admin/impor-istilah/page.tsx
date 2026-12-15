@@ -17,6 +17,7 @@ export default async function ImporIstilah() {
         <p><b>CSV</b> (baris pertama header): <code>kanji, furigana, arti, kategori</code></p>
         <p><b>JSON:</b> <code>{`[{"kanji":"収穫","furigana":"しゅうかく","arti":"panen","kategori":"pertanian"}]`}</code></p>
         <p>Kanji dan arti wajib. Pengecoh kartu diambil dari kategori yang sama, jadi isi <code>kategori</code>. Istilah langsung terbit; duplikat (kanji + arti sama) dilewati. Maksimal 2000 per impor.</p>
+        <p><a href="/admin/impor-istilah/kandidat" download className="underline">Unduh CSV kandidat istilah</a> (kanji + furigana unik dari semua soal; isi kolom arti dan kategori di Sheets, simpan sebagai CSV, lalu impor di sini).</p>
       </section>
       <FormIstilah />
     </Screen>

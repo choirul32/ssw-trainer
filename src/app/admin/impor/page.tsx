@@ -17,6 +17,7 @@ export default async function Impor() {
         <p><b>JSON:</b> daftar soal <code>{`{"teks","opsi":[...],"kunci":2,"penjelasan","terjemahan":{"teks","opsi":[...]}}`}</code></p>
         <p><b>CSV</b> (baris pertama header): <code>teks, opsi1..opsi6, kunci, penjelasan, terjemahan_teks, terjemahan_opsi1..6</code></p>
         <p><code>kunci</code> = nomor pilihan benar mulai 1 (atau huruf A, B, …). Furigana pakai format <code>漢字[かんじ]</code>. Soal masuk sebagai draft, maksimal 500 per impor. Impor ulang ke paket yang sama mengganti semua soal draft paket itu; soal yang sudah terbit tidak disentuh.</p>
+        <p><a href="/template-soal.csv" download className="underline">Unduh template CSV soal</a> (header + 2 contoh; buka di Sheets/Excel, hapus contoh, isi soal).</p>
       </section>
       <FormImpor />
     </Screen>
