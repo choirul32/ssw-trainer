@@ -24,4 +24,11 @@ begin
     values (pk,i,'[CONTOH] 問題 '||i,'["A","B","C","D"]','published') returning id into q;
     insert into question_keys (question_id,kunci,penjelasan) values (q,i-1,'Contoh penjelasan '||i);
   end loop;
+  -- Soal 1: contoh furigana (ADR-01) + terjemahan (X.10).
+  update questions set teks_ja='[CONTOH] 農薬[のうやく]を使[つか]う前[まえ]に、何[なに]をしますか。',
+    opsi='["ラベルを確認[かくにん]する","量[りょう]を増[ふ]やす","何[なに]もしない","隣[となり]の人[ひと]に聞[き]く"]'
+   where package_id=pk and urutan=1 returning id into q;
+  insert into translations (question_id,lang,teks,opsi,sumber)
+  values (q,'id','[CONTOH] Apa yang Anda lakukan sebelum memakai pestisida?',
+    '["Memeriksa label","Menambah takaran","Tidak melakukan apa-apa","Bertanya pada orang sebelah"]','manusia');
 end $$;

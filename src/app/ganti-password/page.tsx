@@ -23,7 +23,7 @@ export default function GantiPasswordPage() {
         </label>
         {error && <ErrorNote>{error}</ErrorNote>}
         <button disabled={pending} className={btnPrimary}>
-          <Icon name="lock_reset" className="text-[20px]" /> {pending ? "Menyimpan…" : "Simpan"}
+          <Icon name="lock" className="text-[20px]" /> {pending ? "Menyimpan…" : "Simpan"}
         </button>
       </form>
     </main>

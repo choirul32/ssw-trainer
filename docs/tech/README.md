@@ -26,7 +26,7 @@ Status: stack DISETUJUI user 2026-12-15 (Next.js + Supabase + Vercel). Hosting v
 - `daily_stats` (user_id, tanggal WIB, kartu, soal, benar, target_tercapai) — diisi saat jawaban masuk; dasar streak dan kalender
 
 ## Keputusan penting (ADR singkat)
-- **ADR-01 Furigana**: simpan teks dengan markup ruby (`<ruby>漢字<rt>かんじ</rt></ruby>` atau format `漢字[かんじ]`) [KEPUTUSAN DIBUTUHKAN: format data user sekarang].
+- **ADR-01 Furigana** (diputuskan 2026-12-15): simpan sebagai `漢字[かんじ]` di `teks_ja` dan `opsi`; klien merender ke `<ruby>` lewat `src/lib/furigana.tsx`. Tidak ada HTML mentah dari data (aman dari injeksi). Hanya kanji yang diberi kurung; kana tidak.
 - **ADR-02 Kunci jawaban tidak dikirim ke klien sebelum dijawab**: penilaian di server, supaya kunci tidak bisa dibaca dari DevTools.
 - **ADR-03 1 akun 1 sesi aktif (diputuskan user 2026-12-15)**: login kedua ditolak selama sesi pertama masih aktif; setelah logout/sesi berakhir boleh login dari HP lain. Sesi macet kedaluwarsa otomatis (heartbeat/timeout, angka ditentukan saat build) dan admin bisa memutus sesi dari panel. Bukan kunci permanen ke satu HP.
 - **ADR-04 Terjemahan AI saat impor, bukan saat diklik**.

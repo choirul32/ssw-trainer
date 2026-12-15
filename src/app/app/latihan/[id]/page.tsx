@@ -13,5 +13,13 @@ export default async function LatihanPage({ params }: { params: Promise<{ id: st
     .select("id, teks_ja, opsi")
     .eq("package_id", id)
     .order("urutan");
-  return <Kuis packageId={paket.id} judul={paket.judul} soal={(soal ?? []) as { id: string; teks_ja: string; opsi: string[] }[]} />;
+  const daftar = (soal ?? []) as { id: string; teks_ja: string; opsi: string[] }[];
+  // Terjemahan dibuat saat impor (ADR-04), bukan saat diklik; RLS mengikuti akses soal.
+  const { data: terj } = daftar.length
+    ? await supabase.from("translations").select("question_id, teks, opsi").eq("lang", "id").in("question_id", daftar.map((q) => q.id))
+    : { data: [] };
+  const terjemahan = Object.fromEntries(
+    (terj ?? []).map((t) => [t.question_id, { teks: t.teks, opsi: t.opsi as string[] | null }]),
+  );
+  return <Kuis packageId={paket.id} judul={paket.judul} soal={daftar} terjemahan={terjemahan} />;
 }

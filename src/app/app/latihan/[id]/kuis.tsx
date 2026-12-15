@@ -3,19 +3,20 @@
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { btnPrimary, btnSecondary, card, ErrorNote, Icon } from "@/components/ui";
+import SoalView, { type Terjemahan } from "./soal-view";
 import { jawab, mulaiLatihan, selesaiLatihan, type Hasil } from "../actions";
 
 type Soal = { id: string; teks_ja: string; opsi: string[] };
 
 const redup = "text-light-on-surface-variant dark:text-dark-on-surface-variant";
-const huruf = (n: number) => String.fromCharCode(65 + n);
 
-export default function Kuis({ packageId, judul, soal }: { packageId: string; judul: string; soal: Soal[] }) {
+export default function Kuis({ packageId, judul, soal, terjemahan }: { packageId: string; judul: string; soal: Soal[]; terjemahan: Record<string, Terjemahan> }) {
   const [attempt, setAttempt] = useState<string | null>(null);
   const [i, setI] = useState(0);
   const [hasil, setHasil] = useState<Hasil | null>(null);
   const [pilih, setPilih] = useState<number | null>(null);
   const [skor, setSkor] = useState<number | null>(null);
+  const [tampilTerj, setTampilTerj] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
 
@@ -46,6 +47,7 @@ export default function Kuis({ packageId, judul, soal }: { packageId: string; ju
         setI(i + 1);
         setHasil(null);
         setPilih(null);
+        setTampilTerj(false);
         return;
       }
       const r = await selesaiLatihan(attempt!);
@@ -122,37 +124,17 @@ export default function Kuis({ packageId, judul, soal }: { packageId: string; ju
       </header>
 
       <main className="flex flex-1 flex-col gap-gutter-md">
-        <section aria-label="Pertanyaan ujian" className={card}>
-          <p className="font-jp text-jp-question">{s.teks_ja}</p>
-        </section>
-
-        <div className="flex flex-col gap-gutter-sm" role="group" aria-label="Pilihan jawaban">
-          {s.opsi.map((o, n) => {
-            const benar = hasil && n === hasil.kunci;
-            const salah = hasil && n === pilih && !hasil.benar;
-            const base = "flex min-h-touch-min w-full items-center justify-between gap-gutter-md rounded-md border-2 border-b-4 px-gutter-lg py-gutter-md text-left text-body-md";
-            const warna = benar
-              ? "border-light-success bg-light-success-container text-light-on-success-container dark:border-dark-success dark:bg-dark-success-container dark:text-dark-on-success-container"
-              : salah
-                ? "border-light-error bg-light-error-container text-light-on-error-container dark:border-dark-error dark:bg-dark-error-container dark:text-dark-on-error-container"
-                : "border-light-outline-variant border-b-light-outline-shade bg-light-surface-container-lowest transition-all duration-150 hover:bg-light-surface-container-low active:translate-y-[2px] active:border-b-2 dark:border-dark-outline-variant dark:border-b-dark-outline-shade dark:bg-dark-surface-container-lowest dark:hover:bg-dark-surface-container-low";
-            return (
-              <button key={n} onClick={() => pilihJawaban(n)} disabled={pending || !!hasil} className={`${base} ${warna}`}>
-                <span>{huruf(n)}. {o}</span>
-                {benar && (
-                  <span className="inline-flex shrink-0 items-center gap-gutter-xs font-label text-label-sm">
-                    <Icon name="check_circle" className="text-[18px]" /> Benar
-                  </span>
-                )}
-                {salah && (
-                  <span className="inline-flex shrink-0 items-center gap-gutter-xs font-label text-label-sm">
-                    <Icon name="cancel" className="text-[18px]" /> Kurang tepat
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
+        <SoalView
+          teks={s.teks_ja}
+          opsi={s.opsi}
+          terjemahan={terjemahan[s.id]}
+          tampilTerjemahan={tampilTerj}
+          onToggleTerjemahan={() => setTampilTerj((v) => !v)}
+          hasil={hasil}
+          pilih={pilih}
+          disabled={pending}
+          onPilih={pilihJawaban}
+        />
 
         {error && <ErrorNote>{error}</ErrorNote>}
 

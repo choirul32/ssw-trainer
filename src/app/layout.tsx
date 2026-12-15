@@ -14,13 +14,6 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="id">
-      <head>
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
-        />
-      </head>
       <body className={`${nunito.variable} ${notoJp.variable} bg-light-background font-body text-light-on-surface antialiased dark:bg-dark-background dark:text-dark-on-surface`}>
         {children}
       </body>

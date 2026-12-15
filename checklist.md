@@ -45,9 +45,9 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | A03.04 | Design system (token, komponen kartu soal, tombol pilihan, timer) | P1 | TODO | M1 | |
 | A03.05 | Desain detail semua layar | P1 | TODO | M2 | |
 | A03.06 | Keadaan kosong, loading, error, sesi habis, akun kedaluwarsa | P1 | TODO | M2 | |
-| A03.07 | Responsif sampai 360 px, tombol min. 48 px | P0 | TODO | M2 | |
+| A03.07 | Responsif sampai 360 px, tombol min. 48 px | P0 | DONE | M2 | Audit 360 px 2026-12-15 (login, kuis, nav) |
 | A03.08 | Aksesibilitas WCAG AA; benar/salah tidak hanya warna | P1 | TODO | M4 | |
-| A03.09 | Furigana terbaca di HP kecil | P0 | TODO | M2 | Uji di layar 360 px |
+| A03.09 | Furigana terbaca di HP kecil | P0 | DONE | M2 | Furigana 11 px terbaca di 360 px; ADR-01 diputuskan |
 | A03.10 | UX writing Bahasa Indonesia | P2 | TODO | M3 | |
 | A03.11 | Uji ke 5 calon pekerja migran | P1 | TODO | M3 | Rekrut dari LPK |
 
@@ -145,11 +145,11 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | X.03 | Pipeline terjemahan AI ke Bahasa Indonesia (batch) | P0 | TODO | M2 | Lihat A18 |
 | X.04 | Review terjemahan oleh manusia; hanya status published tampil | P0 | TODO | M3 | |
 | X.05 | Daftar paket dengan status terkunci/terbuka/skor terakhir | P0 | TODO | M2 | |
-| X.06 | Tampilan soal Jepang + furigana | P0 | TODO | M2 | |
+| X.06 | Tampilan soal Jepang + furigana | P0 | DONE | M2 | Parser 漢字[かんじ] → ruby; seed contoh soal 1 |
 | X.07 | Mode Latihan: jawab, kunci langsung, skor Benar/Salah berjalan | P0 | TODO | M2 | |
 | X.08 | Mode Simulasi: timer sesuai A01.07, nomor soal, hasil di akhir | P0 | TODO | M2 | |
 | X.09 | Timer tahan refresh/tutup tab (waktu mulai di server) | P1 | TODO | M2 | |
-| X.10 | Tombol terjemahan Indonesia untuk soal dan pilihan | P0 | TODO | M2 | |
+| X.10 | Tombol terjemahan Indonesia untuk soal dan pilihan | P0 | DONE | M2 | Tombol per soal; semua terjemahan baris translations tampil, filter review manusia menunggu X.04 |
 | X.11 | Lanjutkan paket yang belum selesai | P1 | TODO | M3 | |
 | X.12 | Riwayat skor per paket | P1 | TODO | M3 | |
 | X.13 | 20 soal gratis tanpa login, dibatasi di server | P0 | TODO | M2 | ADR-05 |

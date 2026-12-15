@@ -101,7 +101,7 @@
   --text-label-lg: 15px;     --text-label-lg--line-height: 20px;    --text-label-lg--font-weight: 700;
   --text-label-md: 13px;     --text-label-md--line-height: 18px;    --text-label-md--font-weight: 700;
   --text-label-sm: 12px;     --text-label-sm--line-height: 16px;    --text-label-sm--font-weight: 700;
-  --text-jp-question: 22px;  --text-jp-question--line-height: 36px; --text-jp-question--font-weight: 500;
+  --text-jp-question: 22px;  --text-jp-question--line-height: 44px; --text-jp-question--font-weight: 500;
   --text-jp-term: 20px;      --text-jp-term--line-height: 32px;     --text-jp-term--font-weight: 600;
   --text-jp-furigana: 11px;  --text-jp-furigana--line-height: 14px; --text-jp-furigana--font-weight: 500;
 }
@@ -117,15 +117,5 @@ body {
   }
 }
 
-.material-symbols-outlined {
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  line-height: 1;
-  overflow: hidden;
-  white-space: nowrap;
-  direction: ltr;
-  vertical-align: middle;
-}
-ruby { ruby-align: start; }
+ruby { ruby-align: center; }
 rt { font-size: 11px; line-height: 14px; font-weight: 500; }
