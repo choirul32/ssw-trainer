@@ -165,9 +165,9 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | X.23 | Arah latihan kartu: kanji→arti, arti→kanji, kanji→furigana | P1 | TODO | M2 | Usulan, terinspirasi rs-nihongo |
 | X.24 | Jadwal ulang kotak bertingkat (0,1,3,7,12,19 hari), angka bisa diatur admin | P0 | DONE | M2 | Tabel srs_interval (admin ubah lewat SQL/dashboard; UI admin belum) |
 | X.25 | Sesi harian: kartu jatuh tempo + 10 soal, ±1/4 dari yang paling sering salah | P0 | TODO | M2 | |
-| X.26 | Beranda = sesi hari ini + progres target | P0 | TODO | M2 | US-08 |
+| X.26 | Beranda = sesi hari ini + progres target | P0 | WIP | M2 | US-08. Migrasi 0011: progres kartu/soal + streak tampil; sesi gabungan (X.25) belum |
 | X.27 | Target harian dalam jumlah kartu/soal | P1 | DONE | M2 | Keputusan user 2026-12-12; default disetujui 2026-12-15: 20 kartu + 10 soal per hari, siswa bisa mengubah sendiri |
-| X.28 | Streak dengan 1 hari libur per 7 hari, batas hari WIB | P1 | TODO | M2 | Keputusan user 2026-12-12; ADR-07, ADR-09 |
+| X.28 | Streak dengan 1 hari libur per 7 hari, batas hari WIB | P1 | DONE | M2 | Migrasi 0011 ringkasan_hari(), uji beranda_streak.sql; hari tercapai = kartu≥target dan soal≥target.  Keputusan user 2026-12-12; ADR-07, ADR-09 |
 | X.29 | Ringkasan harian siswa: akurasi, kalender 30 hari, 3 istilah terlemah | P1 | TODO | M3 | |
 | X.30 | Semua paket terbuka + saran paket berikutnya | P1 | TODO | M2 | Keputusan user 2026-12-12 (tanpa kunci nilai lulus) |
 | X.31 | Flashcard termasuk dalam 20 soal gratis? | P1 | DONE | M0 | Disetujui user 2026-12-15: TIDAK; gratis hanya 20 soal, flashcard untuk pelanggan |
