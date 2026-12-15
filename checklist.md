@@ -141,7 +141,7 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
 | X.01 | Data soal user diterima dan dicek (jumlah, format, kunci, hak cipta) | P0 | TODO | M0 | Minta contoh 1 paket (user: belum siap, dikirim nanti, 2026-12-15). Keputusan user 2026-12-15: data dari user dipakai sebagai bahan; soal DIOLAH ulang (bukan salinan), fungsi/kompetensi uji sama |
-| X.02 | Impor soal dari file (CSV/Excel/JSON) | P0 | TODO | M2 | |
+| X.02 | Impor soal dari file (CSV/Excel/JSON) | P0 | DONE | M2 | /admin/impor: JSON + CSV (Excel belum; simpan sebagai CSV). Periksa dulu, lalu impor sebagai draft. Migrasi 0009, uji impor_soal.sql |
 | X.03 | Pipeline terjemahan AI ke Bahasa Indonesia (batch) | P0 | TODO | M2 | Lihat A18 |
 | X.04 | Review terjemahan oleh manusia; hanya status published tampil | P0 | TODO | M3 | |
 | X.05 | Daftar paket dengan status terkunci/terbuka/skor terakhir | P0 | TODO | M2 | |
