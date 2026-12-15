@@ -15,7 +15,7 @@ Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti 
 2. [x] X.13 + FTX.02 + FTX.03 — SELESAI 2026-12-15 (migrasi 0006, /coba, landing). Sisa: isi NEXT_PUBLIC_ADMIN_WA (nomor WA admin, format 62812...) di .env.local + Vercel; event A22.01 menyusul.
 3. [x] X.08 + X.09 — SELESAI 2026-12-15 (migrasi 0007, /app/simulasi/[id], uji simulasi.sql). Sisa: jawaban terkunci (tidak bisa diubah), belum ada review kunci setelah selesai, simulasi belum ada di beranda; uji visual 360 px belum.
 4. [~] X.02 SELESAI 2026-12-15 (/admin/impor, migrasi 0009; JSON+CSV, Excel belum, belum uji di browser). X.03 BELUM: pipeline terjemahan AI, butuh keputusan user: model + biaya (A18.02) dan glosarium (A18.03). Soal impor berstatus draft; halaman review/terbit (X.04) belum ada.
-5. [ ] X.21–X.28 — flashcard, jadwal kotak, sesi harian, beranda, streak.
+5. [~] X.22 + X.24 SELESAI 2026-12-15 (migrasi 0010, /app/kartu, uji flashcard.sql; tombol di beranda). Sisa: X.21 ekstraksi istilah (tabel terms kosong, butuh keputusan AI), X.23 arah lain, X.25–X.28 sesi harian/beranda/streak.
 6. [x] A19.01–A19.03 — SELESAI 2026-12-15 (migrasi 0008, /admin). Sisa: uji visual 360 px, tes SQL admin_panel.sql, halaman log audit, akun admin sungguhan (admin.uji punya password acak; reset lewat dashboard Supabase).
 7. [ ] A23.02 + A23.09 — unit test penilaian, timer, kedaluwarsa, jadwal kartu, streak WIB.
 

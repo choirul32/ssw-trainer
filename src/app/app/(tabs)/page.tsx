@@ -19,6 +19,13 @@ export default async function HariIni() {
           <Icon name="play_arrow" className="text-[20px]" /> Pilih paket
         </Link>
       </section>
+      <section className={`${card} flex flex-col gap-gutter-md`}>
+        <h2 className="font-title text-title-md">Kartu istilah</h2>
+        <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Hafalkan istilah dari soal, jadwalnya diatur otomatis.</p>
+        <Link href="/app/kartu" className={btnPrimary}>
+          <Icon name="play_arrow" className="text-[20px]" /> Mulai kartu
+        </Link>
+      </section>
     </>
   );
 }

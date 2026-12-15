@@ -161,9 +161,9 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | X.19 | Sektor SSW kedua | P4 | TODO | M6 | |
 | X.20 | Flashcard: isi dari istilah di soal | P1 | DONE | M0 | Keputusan user 2026-12-12 |
 | X.21 | Ekstraksi istilah dari soal (AI usul, editor setujui) jadi kartu kanji + furigana + arti ID | P0 | TODO | M2 | Tabel terms; perkiraan jumlah kartu dari 693 soal belum diketahui |
-| X.22 | Flashcard pilihan ganda, dinilai sistem, pengecoh dari kategori yang sama | P0 | TODO | M2 | Keputusan user 2026-12-12; ADR-08 |
+| X.22 | Flashcard pilihan ganda, dinilai sistem, pengecoh dari kategori yang sama | P0 | DONE | M2 | Migrasi 0010, /app/kartu, uji flashcard.sql. Arah kanji→arti saja; belum diuji di browser; tabel terms masih kosong (X.21) |
 | X.23 | Arah latihan kartu: kanji→arti, arti→kanji, kanji→furigana | P1 | TODO | M2 | Usulan, terinspirasi rs-nihongo |
-| X.24 | Jadwal ulang kotak bertingkat (0,1,3,7,12,19 hari), angka bisa diatur admin | P0 | TODO | M2 | ADR-06 |
+| X.24 | Jadwal ulang kotak bertingkat (0,1,3,7,12,19 hari), angka bisa diatur admin | P0 | DONE | M2 | Tabel srs_interval (admin ubah lewat SQL/dashboard; UI admin belum) |
 | X.25 | Sesi harian: kartu jatuh tempo + 10 soal, ±1/4 dari yang paling sering salah | P0 | TODO | M2 | |
 | X.26 | Beranda = sesi hari ini + progres target | P0 | TODO | M2 | US-08 |
 | X.27 | Target harian dalam jumlah kartu/soal | P1 | DONE | M2 | Keputusan user 2026-12-12; default disetujui 2026-12-15: 20 kartu + 10 soal per hari, siswa bisa mengubah sendiri |
