@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
 // Username / no WA dipetakan ke email sintetis (tanpa daftar mandiri, A06.01).
-const toEmail = (id: string) => `${id.trim().toLowerCase().replace(/\s+/g, "")}@ssw.invalid`;
+const toEmail = (id: string) => `${id.trim().toLowerCase().replace(/\s+/g, "").replace(/@ssw\.invalid$/, "")}@ssw.invalid`;
 
 export async function login(_: string | null, form: FormData): Promise<string | null> {
   const id = String(form.get("id") ?? "");

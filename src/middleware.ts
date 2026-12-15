@@ -37,7 +37,8 @@ export async function middleware(req: NextRequest) {
     const { data: valid } = sid ? await supabase.rpc("touch_session", { p_session: sid }) : { data: false };
     if (!valid) {
       await supabase.auth.signOut({ scope: "local" });
-      const out = NextResponse.redirect(new URL("/login?pesan=sesi", req.url));
+      // Pesan "sesi berakhir" hanya bila memang pernah punya sesi (ada cookie ssw_sid); sisa login lama tanpa itu keluar diam-diam.
+      const out = NextResponse.redirect(new URL(sid ? "/login?pesan=sesi" : "/login", req.url));
       res.cookies.getAll().forEach((c) => out.cookies.set(c));
       out.cookies.delete("ssw_sid");
       return out;

@@ -20,7 +20,7 @@ export default function Coba({ soal, terjemahan, wa }: { soal: Soal[]; terjemaha
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
 
-  const shell = "mx-auto flex min-h-screen w-full max-w-md flex-col gap-gutter-lg px-page-margin py-gutter-lg";
+  const shell = "mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-lg px-page-margin py-gutter-lg";
   const back = (
     <Link href="/" aria-label="Kembali ke beranda" className="inline-flex min-h-touch-min min-w-touch-min items-center justify-center rounded-md border-2 border-b-4 border-light-outline-variant border-b-light-outline-shade bg-light-surface-container-lowest dark:border-dark-outline-variant dark:border-b-dark-outline-shade dark:bg-dark-surface-container-lowest">
       <Icon name="arrow_back" className="text-[20px]" />

@@ -6,7 +6,7 @@ import { btnPrimary, btnSecondary, card, ErrorNote, Icon } from "@/components/ui
 import { jawabKartu, type HasilKartu, type Kartu } from "./actions";
 
 const redup = "text-light-on-surface-variant dark:text-dark-on-surface-variant";
-const shell = "mx-auto flex min-h-screen w-full max-w-md flex-col gap-gutter-lg px-page-margin py-gutter-lg";
+const shell = "mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-lg px-page-margin py-gutter-lg";
 
 export default function KartuView({ awal, error: errAwal }: { awal: Kartu[]; error: string | null }) {
   const [i, setI] = useState(0);

@@ -43,7 +43,7 @@ export const inputCls =
 
 export function Screen({ children, nav = false }: { children: ReactNode; nav?: boolean }) {
   return (
-    <div className={`mx-auto flex min-h-screen w-full max-w-md flex-col gap-gutter-lg px-page-margin py-gutter-lg ${nav ? "pb-24" : ""}`}>
+    <div className={`mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-lg px-page-margin py-gutter-lg ${nav ? "pb-24" : ""}`}>
       {children}
     </div>
   );

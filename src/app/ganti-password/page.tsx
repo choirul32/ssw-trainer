@@ -7,7 +7,7 @@ import { gantiPassword } from "./actions";
 export default function GantiPasswordPage() {
   const [error, action, pending] = useActionState(gantiPassword, null);
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center gap-gutter-xl px-page-margin py-gutter-lg">
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-gutter-xl px-page-margin py-gutter-lg">
       <header className="flex flex-col gap-gutter-xs">
         <h1 className="font-headline text-headline-lg">Ganti password</h1>
         <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Password awal dari admin harus diganti sebelum lanjut.</p>

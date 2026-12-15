@@ -7,7 +7,7 @@ import { login } from "./actions";
 export function LoginForm({ sesiBerakhir }: { sesiBerakhir: boolean }) {
   const [error, action, pending] = useActionState(login, null);
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center gap-gutter-xl px-page-margin py-gutter-lg">
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-gutter-xl px-page-margin py-gutter-lg">
       <header className="flex flex-col gap-gutter-xs">
         <h1 className="font-headline text-headline-lg">SSW Trainer</h1>
         <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Masuk dengan akun dari admin.</p>

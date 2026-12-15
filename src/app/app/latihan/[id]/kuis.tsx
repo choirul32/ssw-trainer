@@ -55,7 +55,7 @@ export default function Kuis({ packageId, attemptId, kembali = "/app/paket", jud
       else setError(r.error ?? "Gagal.");
     });
 
-  const shell = "mx-auto flex min-h-screen w-full max-w-md flex-col gap-gutter-lg px-page-margin py-gutter-lg";
+  const shell = "mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-lg px-page-margin py-gutter-lg";
   const back = (
     <Link
       href={kembali}

@@ -74,7 +74,7 @@ export default function Simulasi({
     setTampilTerj(false);
   };
 
-  const shell = "mx-auto flex min-h-screen w-full max-w-md flex-col gap-gutter-lg px-page-margin py-gutter-lg";
+  const shell = "mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-lg px-page-margin py-gutter-lg";
 
   if (soal.length === 0)
     return (

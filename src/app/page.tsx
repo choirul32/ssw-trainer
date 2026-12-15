@@ -4,7 +4,7 @@ import { btnPrimary, btnSecondary, Icon } from "@/components/ui";
 export default function Home() {
   const wa = process.env.NEXT_PUBLIC_ADMIN_WA ?? "";
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center gap-gutter-lg px-page-margin py-gutter-lg">
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-gutter-lg px-page-margin py-gutter-lg">
       <div className="flex flex-col gap-gutter-sm">
         <h1 className="font-headline text-headline-lg">Latihan soal ujian SSW</h1>
         <p className="text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
