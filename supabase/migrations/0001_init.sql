@@ -1,4 +1,4 @@
--- SSW Trainer: skema awal + RLS. Draf 2026-12-15, BELUM dijalankan di Supabase.
+-- SSW Trainer: skema awal + RLS. Diterapkan ke Supabase 2026-12-15 (migrasi "init_schema_rls").
 -- Prinsip: kunci jawaban tidak pernah terbaca klien (ADR-02); akses berbayar dicek
 -- di database (A15.05); soal gratis dibatasi di server (ADR-05); hari = WIB (ADR-07).
 
