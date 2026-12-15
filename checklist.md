@@ -160,7 +160,7 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | X.18 | Penjelasan jawaban (mengapa benar) | P3 | TODO | M6 | |
 | X.19 | Sektor SSW kedua | P4 | TODO | M6 | |
 | X.20 | Flashcard: isi dari istilah di soal | P1 | DONE | M0 | Keputusan user 2026-12-12 |
-| X.21 | Ekstraksi istilah dari soal (AI usul, editor setujui) jadi kartu kanji + furigana + arti ID | P0 | TODO | M2 | Tabel terms; perkiraan jumlah kartu dari 693 soal belum diketahui |
+| X.21 | Istilah kartu kanji + furigana + arti ID diimpor dari file (tanpa AI) | P0 | DONE | M2 | /admin/impor-istilah, migrasi 0014, uji impor_istilah.sql. CSV: kanji,furigana,arti,kategori. Langsung terbit; belum uji di browser; butuh file istilah dari user |
 | X.22 | Flashcard pilihan ganda, dinilai sistem, pengecoh dari kategori yang sama | P0 | DONE | M2 | Migrasi 0010, /app/kartu, uji flashcard.sql. Arah kanji→arti saja; belum diuji di browser; tabel terms masih kosong (X.21) |
 | X.23 | Arah latihan kartu: kanji→arti, arti→kanji, kanji→furigana | P1 | TODO | M2 | Usulan, terinspirasi rs-nihongo |
 | X.24 | Jadwal ulang kotak bertingkat (0,1,3,7,12,19 hari), angka bisa diatur admin | P0 | DONE | M2 | Tabel srs_interval (admin ubah lewat SQL/dashboard; UI admin belum) |

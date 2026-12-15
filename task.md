@@ -27,6 +27,8 @@ Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti 
 
 11. KEPUTUSAN 2026-12-15: terjemahan TANPA AI. Data yang sudah diterjemahkan dimasukkan lewat /admin/impor (kolom terjemahan). X.03, A18.02–A18.04 jadi N/A. X.21 (ekstraksi istilah) masih perlu diputuskan: tanpa AI, istilah juga diimpor dari file?
 
+12. [x] X.21 — SELESAI 2026-12-15 (impor istilah dari file, /admin/impor-istilah, migrasi 0014 sudah diterapkan, uji impor_istilah.sql lolos). Sisa: user menyiapkan file istilah (kategori wajib diisi agar pengecoh kartu masuk akal); belum uji di browser/360 px.
+
 Urutan boleh diubah; tanya user bila ragu.
 
 ## Audit skill (belum dikerjakan, belum ada catatan sebelumnya)
