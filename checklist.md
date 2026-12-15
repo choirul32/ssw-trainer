@@ -56,8 +56,8 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
 | FTX.01 | Target time-to-value: soal pertama terjawab < 30 detik dari landing | P1 | TODO | M0 | Usulan |
-| FTX.02 | Tombol "Coba 20 soal gratis" di atas layar landing | P0 | TODO | M2 | |
-| FTX.03 | Setelah soal 20: ringkasan skor + tombol hubungi admin (WA) | P0 | TODO | M2 | Lihat A15/X.15 soal aturan Play Store |
+| FTX.02 | Tombol "Coba 20 soal gratis" di atas layar landing | P0 | DONE | M2 | |
+| FTX.03 | Setelah soal 20: ringkasan skor + tombol hubungi admin (WA) | P0 | DONE | M2 | Lihat A15/X.15 soal aturan Play Store. Tombol WA muncul bila NEXT_PUBLIC_ADMIN_WA terisi |
 | FTX.04 | Login pertama: penjelasan singkat mode Latihan vs Simulasi | P2 | TODO | M3 | |
 | FTX.05 | Uji pengamat-diam 5 pengguna baru | P1 | TODO | M3 | |
 
@@ -152,7 +152,7 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | X.10 | Tombol terjemahan Indonesia untuk soal dan pilihan | P0 | DONE | M2 | Tombol per soal; semua terjemahan baris translations tampil, filter review manusia menunggu X.04 |
 | X.11 | Lanjutkan paket yang belum selesai | P1 | TODO | M3 | |
 | X.12 | Riwayat skor per paket | P1 | TODO | M3 | |
-| X.13 | 20 soal gratis tanpa login, dibatasi di server | P0 | TODO | M2 | ADR-05 |
+| X.13 | 20 soal gratis tanpa login, dibatasi di server | P0 | DONE | M2 | ADR-05; migrasi 0006 (trial_questions/trial_answer, anon), uji coba_gratis.sql, halaman /coba. Nomor WA admin: env NEXT_PUBLIC_ADMIN_WA (belum diisi) |
 | X.14 | Halaman video pembelajaran (khusus akun) | P1 | TODO | M3 | |
 | X.15 | Ajakan membeli tidak tampil di versi Play Store bila dilarang kebijakan | P0 | TODO | M3 | Terbuka (A24.09 selesai): ajakan beli/harga/WA hanya di versi web; versi Play Store login-only |
 | X.16 | Bank soal salah + ulang | P2 | TODO | M6 | Fitur pembeda |
