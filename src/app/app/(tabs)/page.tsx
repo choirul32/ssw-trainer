@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import { btnPrimary, card, Icon, Tunas } from "@/components/ui";
+import { btnPrimary, btnSecondary, card, Icon, Tunas } from "@/components/ui";
 import ThemeToggle from "@/components/theme-toggle";
 
 type Ringkas = { kartu: number; soal: number; target_kartu: number; target_soal: number; streak: number; hari_ini_tercapai: boolean };
@@ -37,6 +37,24 @@ export default async function HariIni() {
   const total = h ? h.target_kartu + h.target_soal : 0;
   const selesai = nKartu + nSoal;
   const sisa = total - selesai;
+
+  // Statistik tambahan dari daily_stats (hari WIB), tanpa RPC baru.
+  const wib = (selisih: number) => new Date(Date.now() + 7 * 3600e3 - selisih * 864e5).toISOString().slice(0, 10);
+  const { data: stats } = await supabase.from("daily_stats").select("tanggal, kartu, soal, benar").gte("tanggal", wib(6));
+  const kemarin = stats?.find((r) => r.tanggal === wib(1));
+  const akurasi = kemarin && kemarin.soal > 0 ? Math.round((kemarin.benar / kemarin.soal) * 100) : null;
+  const tercapai = h ? (stats ?? []).filter((r) => r.kartu >= h.target_kartu && r.soal >= h.target_soal).length : 0;
+
+  // Lanjutkan: latihan yang belum selesai. Saran: paket terbuka yang belum pernah selesai.
+  const { data: berjalan } = await supabase
+    .from("attempts").select("package_id, packages(judul), answers(count)")
+    .eq("mode", "latihan").is("selesai", null).order("mulai", { ascending: false }).limit(1);
+  const lanjut = berjalan?.[0] as unknown as { package_id: string; packages: { judul: string } | null; answers: { count: number }[] } | undefined;
+  const { data: selesaiRows } = await supabase.from("attempts").select("package_id").not("selesai", "is", null);
+  const sudah = new Set((selesaiRows ?? []).map((r) => r.package_id));
+  const { data: paket } = await supabase.from("packages").select("id, judul, questions(count)").order("urutan");
+  const saran = (paket ?? []).find((p) => !sudah.has(p.id) && p.id !== lanjut?.package_id && ((p.questions as unknown as { count: number }[])?.[0]?.count ?? 0) > 0);
+
   const sapa = !h ? "Siap latihan hari ini?" : h.hari_ini_tercapai ? "Target hari ini tercapai. Mantap!" : `Tinggal ${sisa} lagi untuk target hari ini.`;
   return (
     <>
@@ -85,6 +103,34 @@ export default async function HariIni() {
             <p className="font-headline text-headline-md tabular-nums">{nSoal}/{h.target_soal}</p>
           </article>
         </section>
+      )}
+
+      {h && (
+        <section aria-label="Statistik" className="grid animate-muncul grid-cols-2 items-stretch gap-gutter-md" style={{ animationDelay: "200ms" }}>
+          <article className={`${card} flex flex-col justify-between gap-gutter-xs`}>
+            <span className={`font-label text-label-sm ${muted}`}>Akurasi kemarin</span>
+            <p className="font-headline text-headline-md tabular-nums">{akurasi === null ? "–" : `${akurasi}%`}</p>
+          </article>
+          <article className={`${card} flex flex-col justify-between gap-gutter-xs`}>
+            <span className={`font-label text-label-sm ${muted}`}>Target tercapai</span>
+            <p className="font-headline text-headline-md tabular-nums">{tercapai} dari 7 hari</p>
+          </article>
+        </section>
+      )}
+
+      {lanjut && (
+        <section className={`${card} flex animate-muncul flex-col gap-gutter-sm`} style={{ animationDelay: "220ms" }}>
+          <span className={`font-label text-label-sm ${muted}`}>Lanjutkan</span>
+          <h2 className="font-title text-title-md">{lanjut.packages?.judul} · {lanjut.answers?.[0]?.count ?? 0} soal terjawab</h2>
+          <Link href={`/app/latihan/${lanjut.package_id}`} className={btnSecondary}>Lanjutkan</Link>
+        </section>
+      )}
+
+      {saran && (
+        <Link href={`/app/latihan/${saran.id}`} className={`${card} flex min-h-touch-min animate-muncul flex-col gap-gutter-xs border-b-4 border-b-light-outline-shade active:translate-y-[2px] active:border-b-2 dark:border-b-dark-outline-shade`} style={{ animationDelay: "240ms" }}>
+          <span className={`font-label text-label-sm ${muted}`}>Saran berikutnya</span>
+          <span className="font-title text-title-md">{saran.judul}</span>
+        </Link>
       )}
 
       {([
