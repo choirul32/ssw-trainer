@@ -19,8 +19,15 @@ export async function middleware(req: NextRequest) {
     },
   );
   const { data } = await supabase.auth.getUser();
-  if (!data.user && req.nextUrl.pathname.startsWith("/app")) {
+  const path = req.nextUrl.pathname;
+  const dilindungi = path.startsWith("/app") || path.startsWith("/ganti-password");
+  if (!data.user && dilindungi) {
     return NextResponse.redirect(new URL("/login", req.url));
+  }
+  // A06.02: password awal dari admin wajib diganti sebelum masuk /app.
+  if (data.user && path.startsWith("/app")) {
+    const { data: p } = await supabase.from("profiles").select("must_change_password").eq("id", data.user.id).single();
+    if (p?.must_change_password) return NextResponse.redirect(new URL("/ganti-password", req.url));
   }
   return res;
 }
