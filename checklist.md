@@ -91,7 +91,7 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
-| A06.01 | Login (username/no WA + password) | P0 | DONE | M1 | Tanpa daftar mandiri |
+| A06.01 | Login (username/no WA + password) | P0 | DONE | M1 | Tanpa daftar mandiri. 0016 (L2): akun auth tanpa profil tidak bisa baca apa pun + claim_session ditolak; uji penjaga_signup.sql. User wajib matikan "Allow new users to sign up" di dashboard Supabase |
 | A06.02 | Akun dibuat admin, password awal wajib diganti | P1 | DONE | M1 | |
 | A06.03 | Lupa password = reset oleh admin | P1 | TODO | M3 | Tanpa email/SMS di rilis 1 |
 | A06.04 | Sesi dan refresh token | P0 | DONE | M1 | |
