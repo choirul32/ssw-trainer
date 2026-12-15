@@ -21,6 +21,8 @@ Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti 
 
 8. [x] X.25 — SELESAI 2026-12-15 (migrasi 0012, /app/harian, uji sesi_harian.sql; tombol di beranda; belum uji visual 360 px, uji soal-di-luar-sesi butuh >10 soal terbit). X.26 ikut DONE.
 
+9. [x] X.04 + A18.05 — SELESAI 2026-12-15 (migrasi 0013, /admin/review, uji review_soal.sql; setujui per soal/semua, terbit/tarik paket; belum uji visual 360 px). Berikutnya butuh keputusan user: X.03 (model AI + biaya + glosarium), X.21, A04.08 (hosting video).
+
 Urutan boleh diubah; tanya user bila ragu.
 
 ## Audit skill (belum dikerjakan, belum ada catatan sebelumnya)

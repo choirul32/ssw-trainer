@@ -20,6 +20,7 @@ export default async function Admin() {
     <Screen>
       <h1 className="font-headline text-headline-lg">Admin</h1>
       <Link href="/admin/impor" className={btnSecondary}>Impor soal</Link>
+      <Link href="/admin/review" className={btnSecondary}>Review &amp; terbit soal</Link>
       <section className={card}>
         <h2 className="mb-gutter-md font-title text-title-lg">Akun baru</h2>
         <BuatAkun />

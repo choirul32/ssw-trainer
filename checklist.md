@@ -143,7 +143,7 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | X.01 | Data soal user diterima dan dicek (jumlah, format, kunci, hak cipta) | P0 | TODO | M0 | Minta contoh 1 paket (user: belum siap, dikirim nanti, 2026-12-15). Keputusan user 2026-12-15: data dari user dipakai sebagai bahan; soal DIOLAH ulang (bukan salinan), fungsi/kompetensi uji sama |
 | X.02 | Impor soal dari file (CSV/Excel/JSON) | P0 | DONE | M2 | /admin/impor: JSON + CSV (Excel belum; simpan sebagai CSV). Periksa dulu, lalu impor sebagai draft. Migrasi 0009, uji impor_soal.sql |
 | X.03 | Pipeline terjemahan AI ke Bahasa Indonesia (batch) | P0 | TODO | M2 | Lihat A18 |
-| X.04 | Review terjemahan oleh manusia; hanya status published tampil | P0 | TODO | M3 | |
+| X.04 | Review terjemahan oleh manusia; hanya status published tampil | P0 | DONE | M3 | /admin/review, migrasi 0013; terjemahan AI belum ada jadi filter reviewed_by belum dipakai siswa |
 | X.05 | Daftar paket dengan status terkunci/terbuka/skor terakhir | P0 | TODO | M2 | |
 | X.06 | Tampilan soal Jepang + furigana | P0 | DONE | M2 | Parser 漢字[かんじ] → ruby; seed contoh soal 1 |
 | X.07 | Mode Latihan: jawab, kunci langsung, skor Benar/Salah berjalan | P0 | TODO | M2 | |
@@ -249,7 +249,7 @@ N/A (G-REALTIME dan G-OFFLINE: tidak)
 | A18.02 | Pilihan model dan biaya per 1.000 soal | P1 | TODO | M0 | |
 | A18.03 | Prompt berversi + glosarium istilah pertanian JP-ID | P0 | TODO | M2 | Konsistensi istilah |
 | A18.04 | Set evaluasi: 50 soal diterjemahkan manusia sebagai pembanding | P1 | TODO | M2 | |
-| A18.05 | Review manusia wajib sebelum terbit | P0 | TODO | M3 | Sama dengan X.04 |
+| A18.05 | Review manusia wajib sebelum terbit | P0 | DONE | M3 | Sama dengan X.04 |
 | A18.06 | Label "terjemahan dibantu AI" di UI | P2 | TODO | M3 | |
 | A18.07 | Terjemahan tidak membocorkan kunci (mis. pilihan benar diterjemahkan lebih jelas) | P1 | TODO | M3 | |
 
