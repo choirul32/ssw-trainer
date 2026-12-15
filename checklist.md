@@ -95,12 +95,12 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | A06.02 | Akun dibuat admin, password awal wajib diganti | P1 | DONE | M1 | |
 | A06.03 | Lupa password = reset oleh admin | P1 | TODO | M3 | Tanpa email/SMS di rilis 1 |
 | A06.04 | Sesi dan refresh token | P0 | DONE | M1 | |
-| A06.05 | Masa aktif akun; kedaluwarsa menutup konten berbayar | P0 | TODO | M2 | |
+| A06.05 | Masa aktif akun; kedaluwarsa menutup konten berbayar | P0 | DONE | M2 | RLS has_paid_access + start_attempt sejak 0001; UI paket berbayar terkunci; uji supabase/tests/akses_kedaluwarsa.sql (2026-12-15) |
 | A06.06 | 2FA untuk akun admin | P1 | TODO | M3 | Naik dari P2/M4 (2026-12-15): admin bisa ubah masa aktif = kontrol akses berbayar |
 | A06.07 | Hapus akun atas permintaan | P0 | TODO | M5 | UU PDP; Play wajib jalur hapus akun di app + tautan web di Data safety, termasuk akun buatan admin (answer/13327111) |
 | A06.08 | Rate limit percobaan login | P0 | DONE | M1 | Maju dari M4 (2026-12-15): dibangun bersama auth, bukan ditambal belakangan |
 | A06.09 | 1 akun 1 perangkat: perilaku login di HP kedua diputuskan (tolak vs keluarkan yang lama) | P0 | DONE | M0 | Keputusan user 2026-12-15 (diluruskan): TIDAK BOLEH login ganda saat satu sesi masih aktif; login kedua ditolak selagi sesi pertama hidup. BUKAN kunci permanen ke satu HP (ganti HP setelah sesi berakhir/logout boleh, dikonfirmasi user 2026-12-15). Konsekuensi: sesi macet (HP mati/lupa logout) harus kedaluwarsa otomatis (heartbeat/timeout) + admin bisa putuskan sesi. ADR-03 |
-| A06.10 | 1 akun 1 sesi aktif diimplementasi (sesi macet kedaluwarsa otomatis) + admin bisa putuskan sesi | P0 | TODO | M2 | |
+| A06.10 | 1 akun 1 sesi aktif diimplementasi (sesi macet kedaluwarsa otomatis) + admin bisa putuskan sesi | P0 | DONE | M2 | Migrasi 0005 touch_session + cek di middleware; admin_kill_session langsung mengeluarkan; UI admin menunggu A19.03 |
 | A06.11 | OAuth/SSO | N/A | N/A | - | N/A (G-AUTH: akun dibuat admin) |
 
 ## A07 Peran & Multi-tenant
@@ -226,7 +226,7 @@ N/A (G-NOTIF: tanpa notifikasi otomatis di rilis 1, admin kontak manual via WA, 
 | A15.02 | Pencatatan pembayaran (tanggal, nominal, akun) di panel admin | P2 | TODO | M3 | |
 | A15.03 | Gateway, checkout, webhook, invoice otomatis | N/A | N/A | - | N/A (G-PAY: transfer manual) |
 | A15.04 | Threat model akses berbayar (ditambah 2026-12-15): akun dibagi/dijual, bypass masa aktif, konten berbayar bocor lewat API/URL video | P0 | TODO | M0 | Kontrol: A06.05, A06.10, A04.05, A07.02, signed URL video (A04.08) |
-| A15.05 | Masa aktif dicek di server/RLS pada tiap request konten berbayar, bukan di klien; uji akun kedaluwarsa tidak bisa ambil soal/video | P0 | TODO | M2 | Lihat A06.05 |
+| A15.05 | Masa aktif dicek di server/RLS pada tiap request konten berbayar, bukan di klien; uji akun kedaluwarsa tidak bisa ambil soal/video | P0 | DONE | M2 | Uji akun kedaluwarsa: soal paket berbayar 0 baris, start_attempt ditolak. Video (A04.08) belum ada, uji ulang saat dibuat |
 | A15.06 | Bukti transfer dan refund: SOP verifikasi (cek mutasi rekening, bukan hanya screenshot) + kebijakan refund tertulis | P1 | TODO | M3 | Lihat A15.01 |
 | A15.07 | Jika QRIS/gateway masuk (M6): grill ulang webhook (signature, idempotency, rekonsiliasi) | P1 | TODO | M6 | |
 

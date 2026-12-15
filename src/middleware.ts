@@ -24,8 +24,18 @@ export async function middleware(req: NextRequest) {
   if (!data.user && dilindungi) {
     return NextResponse.redirect(new URL("/login", req.url));
   }
-  // A06.02: password awal dari admin wajib diganti sebelum masuk /app.
   if (data.user && path.startsWith("/app")) {
+    // A06.10: sesi harus cocok dengan yang tercatat; dicabut admin / diambil perangkat lain -> keluar.
+    const sid = req.cookies.get("ssw_sid")?.value;
+    const { data: valid } = sid ? await supabase.rpc("touch_session", { p_session: sid }) : { data: false };
+    if (!valid) {
+      await supabase.auth.signOut();
+      const out = NextResponse.redirect(new URL("/login?pesan=sesi", req.url));
+      res.cookies.getAll().forEach((c) => out.cookies.set(c));
+      out.cookies.delete("ssw_sid");
+      return out;
+    }
+    // A06.02: password awal dari admin wajib diganti sebelum masuk /app.
     const { data: p } = await supabase.from("profiles").select("must_change_password").eq("id", data.user.id).single();
     if (p?.must_change_password) return NextResponse.redirect(new URL("/ganti-password", req.url));
   }

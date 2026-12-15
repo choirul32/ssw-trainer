@@ -11,7 +11,7 @@ Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti 
 
 ## Berikutnya (urut usulan)
 
-1. [ ] A06.05 + A15.05 + A06.10 — masa aktif akun dicek di server/RLS, sesi macet kedaluwarsa (fondasi sebelum konten berbayar).
+1. [x] A06.05 + A15.05 + A06.10 — SELESAI 2026-12-15 (migrasi 0005, middleware, uji akses_kedaluwarsa.sql). Sisa: tombol admin putuskan sesi ikut A19.03; uji video saat A04.08.
 2. [ ] X.13 + FTX.02 + FTX.03 — 20 soal gratis tanpa login (dibatasi server), tombol di landing, ringkasan + WA admin.
 3. [ ] X.08 + X.09 — Mode Simulasi dengan timer di server.
 4. [ ] X.02 + X.03 — impor soal dari file + pipeline terjemahan AI (butuh A18.03 glosarium).

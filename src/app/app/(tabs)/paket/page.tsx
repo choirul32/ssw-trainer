@@ -9,6 +9,11 @@ export default async function PaketPage() {
     .select("id, judul, gratis, questions(count)")
     .order("urutan");
 
+  // A06.05: paket berbayar terkunci bila masa aktif habis. Penjaga sebenarnya di RLS/start_attempt.
+  const { data: { user } } = await supabase.auth.getUser();
+  const { data: profil } = await supabase.from("profiles").select("role, aktif_sampai").eq("id", user!.id).single();
+  const berbayarOk = profil?.role === "admin" || (!!profil?.aktif_sampai && new Date(profil.aktif_sampai) > new Date());
+
   return (
     <>
       <header className="flex flex-col gap-gutter-xs">
@@ -19,6 +24,17 @@ export default async function PaketPage() {
         {paket?.length ? (
           paket.map((p) => {
             const n = (p.questions as unknown as { count: number }[])?.[0]?.count ?? 0;
+            if (!p.gratis && !berbayarOk) {
+              return (
+                <div key={p.id} aria-disabled="true" className="flex flex-col gap-gutter-sm rounded-lg border-2 border-light-outline-variant bg-light-surface-container-low p-gutter-lg opacity-80 dark:border-dark-outline-variant dark:bg-dark-surface-container-low">
+                  <span className="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">{n} soal</span>
+                  <h2 className="font-title text-title-md">{p.judul}</h2>
+                  <span className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <Icon name="lock" className="text-[20px]" /> Terkunci · hubungi admin untuk mengaktifkan akun
+                  </span>
+                </div>
+              );
+            }
             return (
               <Link
                 key={p.id}
