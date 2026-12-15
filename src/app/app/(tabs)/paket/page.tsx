@@ -6,7 +6,7 @@ export default async function PaketPage() {
   const supabase = await createClient();
   const { data: paket } = await supabase
     .from("packages")
-    .select("id, judul, gratis, questions(count)")
+    .select("id, judul, gratis, durasi_menit, questions(count)")
     .order("urutan");
 
   // A06.05: paket berbayar terkunci bila masa aktif habis. Penjaga sebenarnya di RLS/start_attempt.
@@ -36,8 +36,8 @@ export default async function PaketPage() {
               );
             }
             return (
+              <div key={p.id} className="flex flex-col gap-gutter-xs">
               <Link
-                key={p.id}
                 href={`/app/latihan/${p.id}`}
                 className="flex flex-col gap-gutter-sm rounded-lg border-2 border-b-4 border-light-outline-variant border-b-light-outline-shade bg-light-surface-container-lowest p-gutter-lg transition-all duration-150 hover:bg-light-surface-container-low active:translate-y-[2px] active:border-b-2 dark:border-dark-outline-variant dark:border-b-dark-outline-shade dark:bg-dark-surface-container-lowest dark:hover:bg-dark-surface-container-low"
               >
@@ -49,6 +49,10 @@ export default async function PaketPage() {
                   <Icon name="play_arrow" className="text-[20px]" /> Mulai latihan
                 </span>
               </Link>
+              <Link href={`/app/simulasi/${p.id}`} className="inline-flex min-h-touch-min items-center gap-gutter-xs px-gutter-sm font-label text-label-md text-light-primary dark:text-dark-primary">
+                <Icon name="timer" className="text-[20px]" /> Simulasi ujian · {p.durasi_menit} menit
+              </Link>
+              </div>
             );
           })
         ) : (

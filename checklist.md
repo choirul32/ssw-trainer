@@ -147,8 +147,8 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | X.05 | Daftar paket dengan status terkunci/terbuka/skor terakhir | P0 | TODO | M2 | |
 | X.06 | Tampilan soal Jepang + furigana | P0 | DONE | M2 | Parser 漢字[かんじ] → ruby; seed contoh soal 1 |
 | X.07 | Mode Latihan: jawab, kunci langsung, skor Benar/Salah berjalan | P0 | TODO | M2 | |
-| X.08 | Mode Simulasi: timer sesuai A01.07, nomor soal, hasil di akhir | P0 | TODO | M2 | |
-| X.09 | Timer tahan refresh/tutup tab (waktu mulai di server) | P1 | TODO | M2 | |
+| X.08 | Mode Simulasi: timer sesuai A01.07, nomor soal, hasil di akhir | P0 | DONE | M2 | |
+| X.09 | Timer tahan refresh/tutup tab (waktu mulai di server) | P1 | DONE | M2 | |
 | X.10 | Tombol terjemahan Indonesia untuk soal dan pilihan | P0 | DONE | M2 | Tombol per soal; semua terjemahan baris translations tampil, filter review manusia menunggu X.04 |
 | X.11 | Lanjutkan paket yang belum selesai | P1 | TODO | M3 | |
 | X.12 | Riwayat skor per paket | P1 | TODO | M3 | |

@@ -13,7 +13,7 @@ Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti 
 
 1. [x] A06.05 + A15.05 + A06.10 — SELESAI 2026-12-15 (migrasi 0005, middleware, uji akses_kedaluwarsa.sql). Sisa: tombol admin putuskan sesi ikut A19.03; uji video saat A04.08.
 2. [x] X.13 + FTX.02 + FTX.03 — SELESAI 2026-12-15 (migrasi 0006, /coba, landing). Sisa: isi NEXT_PUBLIC_ADMIN_WA (nomor WA admin, format 62812...) di .env.local + Vercel; event A22.01 menyusul.
-3. [ ] X.08 + X.09 — Mode Simulasi dengan timer di server.
+3. [x] X.08 + X.09 — SELESAI 2026-12-15 (migrasi 0007, /app/simulasi/[id], uji simulasi.sql). Sisa: jawaban terkunci (tidak bisa diubah), belum ada review kunci setelah selesai, simulasi belum ada di beranda; uji visual 360 px belum.
 4. [ ] X.02 + X.03 — impor soal dari file + pipeline terjemahan AI (butuh A18.03 glosarium).
 5. [ ] X.21–X.28 — flashcard, jadwal kotak, sesi harian, beranda, streak.
 6. [ ] A19.01–A19.03 — panel admin (akun, masa aktif, reset perangkat).

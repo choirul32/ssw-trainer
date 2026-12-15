@@ -58,7 +58,10 @@ export default function SoalView({
           const benar = hasil && n === hasil.kunci;
           const salah = hasil && n === pilih && !hasil.benar;
           const base = "flex min-h-touch-min w-full items-center justify-between gap-gutter-md rounded-md border-2 border-b-4 px-gutter-lg py-gutter-md text-left text-body-md";
-          const warna = benar
+          const terpilih = !hasil && n === pilih;
+          const warna = terpilih
+            ? "border-light-primary border-b-light-primary bg-light-surface-container-low dark:border-dark-primary dark:border-b-dark-primary dark:bg-dark-surface-container-low"
+            : benar
             ? "border-light-success bg-light-success-container text-light-on-success-container dark:border-dark-success dark:bg-dark-success-container dark:text-dark-on-success-container"
             : salah
               ? "border-light-error bg-light-error-container text-light-on-error-container dark:border-dark-error dark:bg-dark-error-container dark:text-dark-on-error-container"
