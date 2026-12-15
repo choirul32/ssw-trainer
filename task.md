@@ -23,6 +23,8 @@ Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti 
 
 9. [x] X.04 + A18.05 — SELESAI 2026-12-15 (migrasi 0013, /admin/review, uji review_soal.sql; setujui per soal/semua, terbit/tarik paket; belum uji visual 360 px). Berikutnya butuh keputusan user: X.03 (model AI + biaya + glosarium), X.21, A04.08 (hosting video).
 
+10. [x] X.05 + X.30 — SELESAI 2026-12-15 (halaman paket: skor terakhir, saran paket berikutnya; tanpa migrasi). Video (A04.08) DITAHAN sampai keputusan user.
+
 Urutan boleh diubah; tanya user bila ragu.
 
 ## Audit skill (belum dikerjakan, belum ada catatan sebelumnya)

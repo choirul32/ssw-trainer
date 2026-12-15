@@ -144,7 +144,7 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | X.02 | Impor soal dari file (CSV/Excel/JSON) | P0 | DONE | M2 | /admin/impor: JSON + CSV (Excel belum; simpan sebagai CSV). Periksa dulu, lalu impor sebagai draft. Migrasi 0009, uji impor_soal.sql |
 | X.03 | Pipeline terjemahan AI ke Bahasa Indonesia (batch) | P0 | TODO | M2 | Lihat A18 |
 | X.04 | Review terjemahan oleh manusia; hanya status published tampil | P0 | DONE | M3 | /admin/review, migrasi 0013; terjemahan AI belum ada jadi filter reviewed_by belum dipakai siswa |
-| X.05 | Daftar paket dengan status terkunci/terbuka/skor terakhir | P0 | TODO | M2 | |
+| X.05 | Daftar paket dengan status terkunci/terbuka/skor terakhir | P0 | DONE | M2 | Skor terakhir + label belum dicoba (2026-12-15); belum uji visual 360 px |
 | X.06 | Tampilan soal Jepang + furigana | P0 | DONE | M2 | Parser 漢字[かんじ] → ruby; seed contoh soal 1 |
 | X.07 | Mode Latihan: jawab, kunci langsung, skor Benar/Salah berjalan | P0 | TODO | M2 | |
 | X.08 | Mode Simulasi: timer sesuai A01.07, nomor soal, hasil di akhir | P0 | DONE | M2 | |
@@ -169,7 +169,7 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | X.27 | Target harian dalam jumlah kartu/soal | P1 | DONE | M2 | Keputusan user 2026-12-12; default disetujui 2026-12-15: 20 kartu + 10 soal per hari, siswa bisa mengubah sendiri |
 | X.28 | Streak dengan 1 hari libur per 7 hari, batas hari WIB | P1 | DONE | M2 | Migrasi 0011 ringkasan_hari(), uji beranda_streak.sql; hari tercapai = kartu≥target dan soal≥target.  Keputusan user 2026-12-12; ADR-07, ADR-09 |
 | X.29 | Ringkasan harian siswa: akurasi, kalender 30 hari, 3 istilah terlemah | P1 | TODO | M3 | |
-| X.30 | Semua paket terbuka + saran paket berikutnya | P1 | TODO | M2 | Keputusan user 2026-12-12 (tanpa kunci nilai lulus) |
+| X.30 | Semua paket terbuka + saran paket berikutnya | P1 | DONE | M2 | Keputusan user 2026-12-12 (tanpa kunci nilai lulus) |
 | X.31 | Flashcard termasuk dalam 20 soal gratis? | P1 | DONE | M0 | Disetujui user 2026-12-15: TIDAK; gratis hanya 20 soal, flashcard untuk pelanggan |
 | X.32 | Analitik siswa lengkap: tren per topik, prediksi siap ujian | P3 | TODO | M6 | |
 | X.33 | Pengingat belajar harian (push) | P3 | TODO | M6 | Keputusan user 2026-12-12: rilis 2; mengubah G-NOTIF |

@@ -14,6 +14,22 @@ export default async function PaketPage() {
   const { data: profil } = await supabase.from("profiles").select("role, aktif_sampai").eq("id", user!.id).single();
   const berbayarOk = profil?.role === "admin" || (!!profil?.aktif_sampai && new Date(profil.aktif_sampai) > new Date());
 
+  // X.05: skor terakhir per paket (attempt selesai terbaru). RLS membatasi ke milik sendiri.
+  const { data: riwayat } = await supabase
+    .from("attempts")
+    .select("package_id, skor, selesai")
+    .not("selesai", "is", null)
+    .order("selesai", { ascending: false });
+  const terakhir = new Map<string, number>();
+  for (const r of riwayat ?? []) if (!terakhir.has(r.package_id) && r.skor != null) terakhir.set(r.package_id, r.skor);
+
+  // X.30: saran = paket terbuka yang belum pernah diselesaikan; kalau semua sudah, yang rasio skornya terendah.
+  const jumlah = (p: NonNullable<typeof paket>[number]) => (p.questions as unknown as { count: number }[])?.[0]?.count ?? 0;
+  const terbuka = (paket ?? []).filter((p) => (p.gratis || berbayarOk) && jumlah(p) > 0);
+  const saran =
+    terbuka.find((p) => !terakhir.has(p.id)) ??
+    [...terbuka].sort((a, b) => terakhir.get(a.id)! / jumlah(a) - terakhir.get(b.id)! / jumlah(b))[0];
+
   return (
     <>
       <header className="flex flex-col gap-gutter-xs">
@@ -43,6 +59,8 @@ export default async function PaketPage() {
               >
                 <span className="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">
                   {n} soal{p.gratis ? " · Gratis" : ""}
+                  {terakhir.has(p.id) ? ` · Skor terakhir ${terakhir.get(p.id)}/${n}` : " · Belum dicoba"}
+                  {saran?.id === p.id ? " · Disarankan berikutnya" : ""}
                 </span>
                 <h2 className="font-title text-title-md">{p.judul}</h2>
                 <span className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary dark:text-dark-primary">
