@@ -17,7 +17,7 @@ Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti 
 4. [~] X.02 SELESAI 2026-12-15 (/admin/impor, migrasi 0009; JSON+CSV, Excel belum, belum uji di browser). X.03 BELUM: pipeline terjemahan AI, butuh keputusan user: model + biaya (A18.02) dan glosarium (A18.03). Soal impor berstatus draft; halaman review/terbit (X.04) belum ada.
 5. [~] X.22 + X.24 SELESAI 2026-12-15 (migrasi 0010, /app/kartu, uji flashcard.sql; tombol di beranda). Sisa: X.21 ekstraksi istilah (tabel terms kosong, butuh keputusan AI), X.23 arah lain, X.25 sesi harian gabungan. 2026-12-15: X.28 streak + progres target di beranda selesai (migrasi 0011, uji beranda_streak.sql; belum uji visual 360 px).
 6. [x] A19.01–A19.03 — SELESAI 2026-12-15 (migrasi 0008, /admin). Sisa: uji visual 360 px, tes SQL admin_panel.sql, halaman log audit, akun admin sungguhan (admin.uji punya password acak; reset lewat dashboard Supabase).
-7. [ ] A23.02 + A23.09 — unit test penilaian, timer, kedaluwarsa, jadwal kartu, streak WIB.
+7. [x] A23.02 + A23.09 — SELESAI 2026-12-15 (supabase/tests/logika_inti.sql: skor, interval kotak, streak lintas minggu, batas WIB; timer/kedaluwarsa/gratis sudah di simulasi.sql, akses_kedaluwarsa.sql, coba_gratis.sql). Tes berupa skrip SQL manual, belum otomatis di CI.
 
 Urutan boleh diubah; tanya user bila ragu.
 

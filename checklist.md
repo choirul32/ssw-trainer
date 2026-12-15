@@ -304,8 +304,8 @@ N/A (G-REALTIME dan G-OFFLINE: tidak)
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
 | A23.01 | Test plan | P1 | TODO | M2 | |
-| A23.02 | Unit test penilaian, timer, batas soal gratis, kedaluwarsa | P0 | TODO | M2 | |
-| A23.09 | Unit test jadwal kartu, streak (hari libur, pergantian minggu), batas hari WIB | P0 | TODO | M2 | Logika tanggal rawan bug |
+| A23.02 | Unit test penilaian, timer, batas soal gratis, kedaluwarsa | P0 | DONE | M2 | |
+| A23.09 | Unit test jadwal kartu, streak (hari libur, pergantian minggu), batas hari WIB | P0 | DONE | M2 | Logika tanggal rawan bug |
 | A23.03 | E2E: coba gratis, login, latihan, simulasi, terjemahan | P0 | TODO | M4 | |
 | A23.04 | Uji perangkat ganda (1 akun 1 HP) | P0 | TODO | M4 | |
 | A23.05 | Cek kunci jawaban semua soal (sampling manual) | P0 | TODO | M3 | Kunci salah merusak kepercayaan |
