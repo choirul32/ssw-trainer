@@ -29,6 +29,14 @@ Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti 
 
 12. [x] X.21 — SELESAI 2026-12-15 (impor istilah dari file, /admin/impor-istilah, migrasi 0014 sudah diterapkan, uji impor_istilah.sql lolos). Sisa: user menyiapkan file istilah (kategori wajib diisi agar pengecoh kartu masuk akal); belum uji di browser/360 px.
 
+13. KEPUTUSAN GRILL 2026-12-15 (kesiapan rilis; audit ponytail 11 temuan). Kerjakan urut, satu langkah per sesi:
+    - [ ] L1 Login & sesi: perangkat TERBARU menang (claim_session selalu ambil alih, perangkat lama keluar dengan /login?pesan=sesi); cookie ssw_sid maxAge 30 hari; signOut({scope:"local"}) di login/actions.ts + middleware; HAPUS login_ok (fungsi + pemanggil); catat tiap ganti perangkat, panel admin tampilkan "ganti perangkat N kali / 7 hari". Migrasi + tes SQL.
+    - [ ] L2 Penjaga sign-up: akun tanpa profil buatan admin tidak bisa baca apa pun (user matikan "Allow new users to sign up" di dashboard). Hapus kolom profiles.catatan.
+    - [ ] L3 Impor ulang ke paket yang sama = ganti semua soal DRAFT (yang terbit tidak disentuh). Tombol tandai paket "gratis" di review paket (coba gratis = paket khusus 20 soal pilihan).
+    - [ ] L4 Template CSV soal (header impor + 2 contoh, furigana 漢字[かんじ], terjemahan). Tombol admin unduh CSV kandidat istilah (kanji+furigana unik dari soal, arti/kategori kosong) untuk diisi di Sheets lalu /admin/impor-istilah.
+    - [ ] L5 Daftar langkah rilis: akun admin sungguhan, hapus data [CONTOH] + akun *.uji, isi NEXT_PUBLIC_ADMIN_WA (.env.local + Vercel). Dijalankan tepat sebelum paket pertama terbit.
+    Data soal (693) masih disusun user; rilis BERTAHAP per paket. Ditunda setelah rilis: audit 5 (pemisah CSV + tes parser), 6 (script check/CI), 7 (middleware 3 panggilan), 9 (README/SVG bawaan), 10 (streak per hari), 11 (start_daily dobel).
+
 Urutan boleh diubah; tanya user bila ragu.
 
 ## Audit skill (belum dikerjakan, belum ada catatan sebelumnya)
