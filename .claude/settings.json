@@ -1,3 +1,13 @@
 {
-  "model": "sonnet"
+  "model": "sonnet",
+  "env": { "ENABLE_CLAUDEAI_MCP_SERVERS": "false" },
+  "permissions": {
+    "deny": [
+      "Read(./scripts/**/mentah.json)",
+      "Read(./scripts/**/suntingan-*.json)",
+      "Read(./supabase/content/**)",
+      "Read(./package-lock.json)",
+      "Read(./**/*.tsbuildinfo)"
+    ]
+  }
 }
