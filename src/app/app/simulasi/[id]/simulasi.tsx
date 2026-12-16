@@ -6,8 +6,9 @@ import { GagalNote } from "@/components/gagal-note";
 import { KoneksiLambat, PESAN_OFFLINE } from "@/components/pending";
 import { btnPrimary, btnSecondary, card, Icon, Konfeti, Spinner } from "@/components/ui";
 import SoalView, { type Terjemahan } from "../../latihan/[id]/soal-view";
-import { jawab, selesaiLatihan } from "../../latihan/actions";
-import { mulaiSimulasi } from "../actions";
+import { jawab } from "../../latihan/actions";
+import { type Bahas, mulaiSimulasi, selesaiSimulasi } from "../actions";
+import Pembahasan from "./pembahasan";
 
 type Soal = { id: string; teks_ja: string; opsi: string[]; gambar_url: string | null };
 type Lanjut = { id: string; sisa: number; dijawab: Record<string, number> };
@@ -23,6 +24,7 @@ export default function Simulasi({
   const [sisa, setSisa] = useState<number>(lanjut?.sisa ?? durasiMenit * 60);
   const [i, setI] = useState(0);
   const [skor, setSkor] = useState<number | null>(null);
+  const [bahas, setBahas] = useState<Bahas[]>([]);
   const [tampilTerj, setTampilTerj] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
@@ -35,9 +37,11 @@ export default function Simulasi({
   const tutup = useCallback(async () => {
     if (!attempt || menutup.current) return;
     menutup.current = true;
-    const r = await selesaiLatihan(attempt);
-    if (r.skor !== undefined) setSkor(r.skor);
-    else {
+    const r = await selesaiSimulasi(attempt);
+    if (r.skor !== undefined) {
+      setBahas(r.bahas ?? []);
+      setSkor(r.skor);
+    } else {
       menutup.current = false;
       setError(r.error ?? "Gagal menutup simulasi.");
     }
@@ -104,7 +108,7 @@ export default function Simulasi({
 
   if (skor !== null)
     return (
-      <div className={`${shell} justify-center`}>
+      <div className={shell}>
         <section className={`${card} relative flex flex-col items-center gap-gutter-md text-center`}>
           <Konfeti />
           <Icon name="emoji_events" className="animate-tumbuh text-[40px] text-warning-amber" />
@@ -113,6 +117,7 @@ export default function Simulasi({
           <p className={`text-body-md ${redup}`}>{judul}</p>
           <p className={`text-body-md ${redup}`}>Tidak dijawab: {soal.length - Object.keys(dijawab).length}</p>
         </section>
+        <Pembahasan soal={soal} bahas={bahas} terjemahan={terjemahan} />
         <Link href="/app/paket" className={btnPrimary}>Kembali ke paket</Link>
       </div>
     );
