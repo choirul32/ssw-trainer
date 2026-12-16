@@ -1,8 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 
+// Halaman sesi soal: jangan tampilkan ajakan pasang (menutupi pilihan jawaban).
+const SESI = /^\/(coba|app\/(latihan|simulasi|kartu|harian))/;
 const DISMISS_KEY = "ssw-install-dismissed";
 
 // Daftarkan SW + 3 hal PWA: tombol pasang, pemberitahuan versi baru, indikator offline.
@@ -11,6 +14,8 @@ export function SwRegister() {
   const [iosHint, setIosHint] = useState(false);
   const [updateReady, setUpdateReady] = useState(false);
   const [offline, setOffline] = useState(false);
+  const pathname = usePathname();
+  const sesi = SESI.test(pathname);
 
   useEffect(() => {
     const standalone = matchMedia("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone === true;
@@ -69,9 +74,12 @@ export function SwRegister() {
   };
 
   const bar = "pointer-events-auto flex items-center gap-3 rounded-2xl bg-[#1C2420] px-4 py-3 text-sm font-semibold text-white shadow-lg";
-  const btn = "rounded-full bg-[#2F7A4A] px-4 py-1.5 font-bold text-white";
+  const btn = "min-h-11 rounded-full bg-[#2F7A4A] px-5 font-bold text-white";
+  const x = "flex size-11 items-center justify-center opacity-70";
 
-  if (!offline && !updateReady && !installEv && !iosHint) return null;
+  const showInstall = !!installEv && !sesi;
+  const showIos = iosHint && !sesi;
+  if (!offline && !updateReady && !showInstall && !showIos) return null;
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-20 z-50 flex flex-col items-center gap-2 px-4" role="status" aria-live="polite">
       {offline && <div className={bar}>Offline. Latihan butuh internet.</div>}
@@ -81,17 +89,17 @@ export function SwRegister() {
           <button className={btn} onClick={() => location.reload()}>Muat ulang</button>
         </div>
       )}
-      {installEv && (
+      {showInstall && (
         <div className={bar}>
           <span>Pasang SSW Trainer di perangkat</span>
           <button className={btn} onClick={install}>Pasang</button>
-          <button aria-label="Tutup" className="px-1 opacity-70" onClick={dismiss}>✕</button>
+          <button aria-label="Tutup" className={x} onClick={dismiss}>✕</button>
         </div>
       )}
-      {iosHint && (
+      {showIos && (
         <div className={bar}>
           <span>Untuk memasang: ketuk Bagikan lalu Tambah ke Layar Utama</span>
-          <button aria-label="Tutup" className="px-1 opacity-70" onClick={dismiss}>✕</button>
+          <button aria-label="Tutup" className={x} onClick={dismiss}>✕</button>
         </div>
       )}
     </div>
