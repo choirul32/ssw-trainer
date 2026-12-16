@@ -1,6 +1,7 @@
 // Service worker: cache aset statis saja. Halaman & API (login, sesi tunggal, soal) TIDAK di-cache
 // supaya sesi dan jawaban selalu dari server. Offline: tampilkan /offline.html.
-const CACHE = "ssw-static-v1";
+const CACHE = "ssw-static-v2";
+const MAX_ENTRIES = 120;
 const PRECACHE = ["/offline.html", "/icons/icon-192.png"];
 
 self.addEventListener("install", (e) => {
@@ -23,8 +24,16 @@ self.addEventListener("fetch", (e) => {
   if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/")) {
     e.respondWith(
       caches.match(req).then(
-        (hit) => hit || fetch(req).then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); return res; }),
+        (hit) => hit || fetch(req).then((res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy).then(() => trim(c))); } return res; }),
       ),
     );
   }
 });
+
+// Batasi ukuran cache: buang entri tertua (urutan penyisipan) bila melebihi MAX_ENTRIES.
+async function trim(c) {
+  const keys = await c.keys();
+  for (const k of keys.slice(0, Math.max(0, keys.length - MAX_ENTRIES))) {
+    if (!PRECACHE.some((p) => k.url.endsWith(p))) await c.delete(k);
+  }
+}
