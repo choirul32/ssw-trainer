@@ -53,6 +53,16 @@ Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti 
 
 Urutan boleh diubah; tanya user bila ragu.
 
+## Konten KotobaMaster TG2 畜産業 (grill 2026-12-16, belum dikerjakan)
+
+Sumber: `C:\Users\lenovo\Downloads\Ini fix flascar 14 desember.html` (HTML lepas: `KOTOBA_240` = 240 istilah {day, cat, kanji, hira, idMean, exJp ruby, exId}; `CBT_BANK_60` = 60 soal, 5 paket × 12 {type MCQ/TF, q ruby, svg?, opts, ans, exp}; SVG `SVG_COW_MEASURE`, `SVG_CHICKEN_DIGEST`). Keputusan user:
+- Masuk SSW Trainer; pengguna = peserta/murid; gaya bersih, sedikit kawaii.
+- Konten LANGSUNG lewat migrasi SQL (bukan alur impor admin), sektor 畜産業, terbit. Diagram SVG disimpan jadi file di storage → `questions.gambar_url`.
+- Urutan: konten dulu, lalu fitur.
+- Fitur baru: (a) contoh kalimat JP furigana + ID di kartu (kolom baru `terms`), (b) TTS Jepang untuk kanji + kalimat, dengan pesan bila HP tidak punya suara ja-JP, (c) mode kartu balik (flip 3D, nilai sendiri hafal/belum) selain pilihan ganda, (d) kartu per sektor (`terms` belum punya sector_id; `next_cards` harus menyaring sektor).
+- Cek dulu: format furigana ADR-01 vs `<ruby>` di HTML; format opsi "A. ..." perlu dibuang hurufnya bila UI sudah menomori; soal TF (○/×) = 2 opsi.
+- Bug di HTML lepas (login palsu, crash kartu kosong, dst.) tidak perlu diperbaiki di file itu; versi SSW Trainer sudah menanganinya.
+
 ## Audit skill (belum dikerjakan, belum ada catatan sebelumnya)
 
 | Skill | Kapan | Status |
