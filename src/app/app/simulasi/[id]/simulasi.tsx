@@ -9,7 +9,7 @@ import SoalView, { type Terjemahan } from "../../latihan/[id]/soal-view";
 import { jawab, selesaiLatihan } from "../../latihan/actions";
 import { mulaiSimulasi } from "../actions";
 
-type Soal = { id: string; teks_ja: string; opsi: string[] };
+type Soal = { id: string; teks_ja: string; opsi: string[]; gambar_url: string | null };
 type Lanjut = { id: string; sisa: number; dijawab: Record<string, number> };
 
 const redup = "text-light-on-surface-variant dark:text-dark-on-surface-variant";
@@ -158,6 +158,7 @@ export default function Simulasi({
       <main className="flex flex-1 flex-col gap-gutter-md">
         <SoalView
           teks={s.teks_ja}
+          gambar={s.gambar_url}
           opsi={s.opsi}
           terjemahan={terjemahan[s.id]}
           tampilTerjemahan={tampilTerj}

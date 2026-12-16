@@ -20,7 +20,9 @@ Status: stack DISETUJUI user 2026-12-15 (Next.js + Supabase + Vercel). Hosting v
 - `translations` (question_id, lang, teks, opsi[], sumber: ai|manusia, reviewed_by)
 - `videos` (judul, url/asset_id, urutan)
 - `attempts` (user_id, package_id, mode: latihan|simulasi|harian, mulai, selesai, skor) + `answers` (attempt_id, question_id, pilihan, benar, dijawab_pada)
-- `terms` (kanji, furigana, arti_id, kategori, sumber question_ids[]) — kartu flashcard, diekstrak dari soal
+- `terms` (kanji, furigana, arti_id, kategori, contoh_ja ADR-01, contoh_id, sector_id; 0018) — kartu flashcard
+- Gambar soal: bucket publik `gambar-soal` (tulis khusus admin), `questions.gambar_url` = URL publik (0018)
+- Konten langsung (tanpa alur impor): JSON di `supabase/content/` dimuat lewat RPC admin `admin_muat_konten` (0019), skrip di `scripts/konten-*/`
 - `card_states` (user_id, term_id, kotak 0-5, jatuh_tempo, benar_total, salah_total)
 - `card_reviews` (user_id, term_id, benar, dijawab_pada) — bahan analitik
 - `daily_stats` (user_id, tanggal WIB, kartu, soal, benar, target_tercapai) — diisi saat jawaban masuk; dasar streak dan kalender

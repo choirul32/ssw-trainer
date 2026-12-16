@@ -8,7 +8,7 @@ import { KoneksiLambat, PESAN_OFFLINE } from "@/components/pending";
 import SoalView, { type Terjemahan } from "./soal-view";
 import { jawab, mulaiLatihan, selesaiLatihan, type Hasil } from "../actions";
 
-type Soal = { id: string; teks_ja: string; opsi: string[] };
+type Soal = { id: string; teks_ja: string; opsi: string[]; gambar_url: string | null };
 
 const redup = "text-light-on-surface-variant dark:text-dark-on-surface-variant";
 
@@ -151,6 +151,7 @@ export default function Kuis({ packageId, attemptId, kembali = "/app/paket", jud
       <main className="flex flex-1 flex-col gap-gutter-md">
         <SoalView
           teks={s.teks_ja}
+          gambar={s.gambar_url}
           opsi={s.opsi}
           terjemahan={terjemahan[s.id]}
           tampilTerjemahan={tampilTerj}

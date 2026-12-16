@@ -18,8 +18,8 @@ export default async function HarianPage() {
   }
   const { data: ids } = await supabase.rpc("daily_question_ids", { p_attempt: aid as string });
   const urut = (ids ?? []) as string[];
-  const { data: soal } = await supabase.from("questions").select("id, teks_ja, opsi").in("id", urut);
-  const peta = new Map((soal ?? []).map((q) => [q.id, q as { id: string; teks_ja: string; opsi: string[] }]));
+  const { data: soal } = await supabase.from("questions").select("id, teks_ja, opsi, gambar_url").in("id", urut);
+  const peta = new Map((soal ?? []).map((q) => [q.id, q as { id: string; teks_ja: string; opsi: string[]; gambar_url: string | null }]));
   const daftar = urut.map((id) => peta.get(id)).filter((q) => !!q);
   const { data: terj } = daftar.length
     ? await supabase.from("translations").select("question_id, teks, opsi").eq("lang", "id").in("question_id", urut)

@@ -9,10 +9,10 @@ export default async function SimulasiPage({ params }: { params: Promise<{ id: s
   if (!paket) notFound();
   const { data: soal } = await supabase
     .from("questions")
-    .select("id, teks_ja, opsi")
+    .select("id, teks_ja, opsi, gambar_url")
     .eq("package_id", id)
     .order("urutan");
-  const daftar = (soal ?? []) as { id: string; teks_ja: string; opsi: string[] }[];
+  const daftar = (soal ?? []) as { id: string; teks_ja: string; opsi: string[]; gambar_url: string | null }[];
   const { data: terj } = daftar.length
     ? await supabase.from("translations").select("question_id, teks, opsi").eq("lang", "id").in("question_id", daftar.map((q) => q.id))
     : { data: [] };

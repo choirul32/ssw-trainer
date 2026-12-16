@@ -7,7 +7,7 @@ import { Furigana } from "@/lib/furigana";
 import { gratisPaket, setStatusSoal, terbitPaket } from "../actions";
 
 type Soal = {
-  id: string; urutan: number; teks_ja: string; opsi: string[]; status: string;
+  id: string; urutan: number; teks_ja: string; opsi: string[]; gambar_url: string | null; status: string;
   kunci: number | null; penjelasan: string | null; terj_teks: string | null; terj_opsi: string[] | null;
 };
 
@@ -52,6 +52,8 @@ export default async function ReviewPaket({ params }: { params: Promise<{ id: st
         <section key={s.id} className={`${card} flex flex-col gap-gutter-sm text-body-md`}>
           <p className="font-label text-label-md">#{s.urutan} · {s.status === "published" ? "Terbit" : "Draft"}</p>
           <p className="font-title text-title-lg"><Furigana text={s.teks_ja} /></p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {s.gambar_url && <img src={s.gambar_url} alt="Gambar soal" className="w-full max-w-sm rounded-md bg-white" />}
           <ol className="list-decimal pl-5">
             {s.opsi.map((o, i) => (
               <li key={i} className={i === s.kunci ? "font-bold" : ""}><Furigana text={o} />{i === s.kunci ? " ✓" : ""}</li>

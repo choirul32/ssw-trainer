@@ -53,7 +53,12 @@ Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti 
 
 Urutan boleh diubah; tanya user bila ragu.
 
-## Konten KotobaMaster TG2 畜産業 (grill 2026-12-16, belum dikerjakan)
+## Konten KotobaMaster TG2 畜産業 (grill 2026-12-16; KONTEN SELESAI 2026-12-16 di branch konten-kotobamaster-tg2, fitur belum)
+
+Status: [x] konten termuat di Supabase: sektor 畜産業, 5 paket × 12 soal terbit (Paket 1 gratis), kunci + penjelasan, terjemahan ID (sumber 'ai', perlu dicek di /admin/review), 2 diagram di bucket `gambar-soal/tg2/`, 240 istilah terbit dengan `contoh_ja`/`contoh_id`/`sector_id`. Furigana opsi + kanji yang terlewat ditambahkan (bacaan 豚丹毒=とんたんどく, 密飼い=みつがい, 10日=とおか dikoreksi). Gambar soal kini tampil di latihan/simulasi/harian/coba/admin review.
+- Alur: `scripts/konten-tg2/ekstrak.mjs` (HTML -> mentah.json + svg) -> suntingan-*.json (furigana/terjemahan) -> `buat-konten.mjs` -> `supabase/content/tg2-chikusan.json` -> `muat.mjs` (RPC `admin_muat_konten`, migrasi 0019, login admin). Migrasi 0018: kolom terms + bucket + fungsi membawa gambar_url.
+- Belum: uji visual diagram di HP (soal coba ke-4), review terjemahan AI, fitur (a)-(d) di bawah (kolom contoh & sector_id SUDAH ada, `next_cards` belum menyaring sektor).
+
 
 Sumber: `C:\Users\lenovo\Downloads\Ini fix flascar 14 desember.html` (HTML lepas: `KOTOBA_240` = 240 istilah {day, cat, kanji, hira, idMean, exJp ruby, exId}; `CBT_BANK_60` = 60 soal, 5 paket × 12 {type MCQ/TF, q ruby, svg?, opts, ans, exp}; SVG `SVG_COW_MEASURE`, `SVG_CHICKEN_DIGEST`). Keputusan user:
 - Masuk SSW Trainer; pengguna = peserta/murid; gaya bersih, sedikit kawaii.
