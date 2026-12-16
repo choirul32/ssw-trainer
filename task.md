@@ -3,6 +3,8 @@
 Baca file ini PERTAMA setelah `/clear`. Detail item ada di `checklist.md` (sumber kebenaran, pakai ID-nya). File ini hanya penunjuk: sedang apa, berikutnya apa, apa yang sudah diaudit.
 Perbarui di akhir tiap task (status + 1 baris catatan), lalu commit + push.
 
+Item selesai dipindah ke `docs/arsip/2026-12.md` (urutan nomor asli dipertahankan).
+
 Aturan kerja: satu task per sesi; selesai → tsc + eslint → commit + push → sarankan `/clear`. Aturan skill: `docs/rules/tokens.md`.
 
 ## Posisi sekarang (2026-12-15)
@@ -11,29 +13,15 @@ Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti 
 
 ## Berikutnya (urut usulan)
 
-1. [x] A06.05 + A15.05 + A06.10 — SELESAI 2026-12-15 (migrasi 0005, middleware, uji akses_kedaluwarsa.sql). Sisa: tombol admin putuskan sesi ikut A19.03; uji video saat A04.08.
-2. [x] X.13 + FTX.02 + FTX.03 — SELESAI 2026-12-15 (migrasi 0006, /coba, landing). Sisa: isi NEXT_PUBLIC_ADMIN_WA (nomor WA admin, format 62812...) di .env.local + Vercel; event A22.01 menyusul.
-3. [x] X.08 + X.09 — SELESAI 2026-12-15 (migrasi 0007, /app/simulasi/[id], uji simulasi.sql). Sisa: jawaban terkunci (tidak bisa diubah), belum ada review kunci setelah selesai, simulasi belum ada di beranda; uji visual 360 px belum.
 4. [~] X.02 SELESAI 2026-12-15 (/admin/impor, migrasi 0009; JSON+CSV, Excel belum, belum uji di browser). X.03 BELUM: pipeline terjemahan AI, butuh keputusan user: model + biaya (A18.02) dan glosarium (A18.03). Soal impor berstatus draft; halaman review/terbit (X.04) belum ada.
 5. [~] X.22 + X.24 SELESAI 2026-12-15 (migrasi 0010, /app/kartu, uji flashcard.sql; tombol di beranda). Sisa: X.21 ekstraksi istilah (tabel terms kosong, butuh keputusan AI), X.23 arah lain, X.25 sesi harian gabungan. 2026-12-15: X.28 streak + progres target di beranda selesai (migrasi 0011, uji beranda_streak.sql; belum uji visual 360 px).
-6. [x] A19.01–A19.03 — SELESAI 2026-12-15 (migrasi 0008, /admin). Sisa: uji visual 360 px, tes SQL admin_panel.sql, halaman log audit, akun admin sungguhan (admin.uji punya password acak; reset lewat dashboard Supabase).
-7. [x] A23.02 + A23.09 — SELESAI 2026-12-15 (supabase/tests/logika_inti.sql: skor, interval kotak, streak lintas minggu, batas WIB; timer/kedaluwarsa/gratis sudah di simulasi.sql, akses_kedaluwarsa.sql, coba_gratis.sql). Tes berupa skrip SQL manual, belum otomatis di CI.
 
-8. [x] X.25 — SELESAI 2026-12-15 (migrasi 0012, /app/harian, uji sesi_harian.sql; tombol di beranda; belum uji visual 360 px, uji soal-di-luar-sesi butuh >10 soal terbit). X.26 ikut DONE.
 
-9. [x] X.04 + A18.05 — SELESAI 2026-12-15 (migrasi 0013, /admin/review, uji review_soal.sql; setujui per soal/semua, terbit/tarik paket; belum uji visual 360 px). Berikutnya butuh keputusan user: X.03 (model AI + biaya + glosarium), X.21, A04.08 (hosting video).
 
-10. [x] X.05 + X.30 — SELESAI 2026-12-15 (halaman paket: skor terakhir, saran paket berikutnya; tanpa migrasi). Video (A04.08) DITAHAN sampai keputusan user.
 
-11. KEPUTUSAN 2026-12-15: terjemahan TANPA AI. Data yang sudah diterjemahkan dimasukkan lewat /admin/impor (kolom terjemahan). X.03, A18.02–A18.04 jadi N/A. X.21 (ekstraksi istilah) masih perlu diputuskan: tanpa AI, istilah juga diimpor dari file?
 
-12. [x] X.21 — SELESAI 2026-12-15 (impor istilah dari file, /admin/impor-istilah, migrasi 0014 sudah diterapkan, uji impor_istilah.sql lolos). Sisa: user menyiapkan file istilah (kategori wajib diisi agar pengecoh kartu masuk akal); belum uji di browser/360 px.
 
 13. KEPUTUSAN GRILL 2026-12-15 (kesiapan rilis; audit ponytail 11 temuan). Kerjakan urut, satu langkah per sesi:
-    - [x] L1 SELESAI 2026-12-15 (migrasi 0015 diterapkan, uji sesi_terbaru.sql lolos; belum uji 2 perangkat di browser). Login & sesi: perangkat TERBARU menang (claim_session selalu ambil alih, perangkat lama keluar dengan /login?pesan=sesi); cookie ssw_sid maxAge 30 hari; signOut({scope:"local"}) di login/actions.ts + middleware; HAPUS login_ok (fungsi + pemanggil); catat tiap ganti perangkat, panel admin tampilkan "ganti perangkat N kali / 7 hari". Migrasi + tes SQL.
-    - [x] L2 SELESAI 2026-12-15 (migrasi 0016 diterapkan, uji penjaga_signup.sql lolos, regresi sesi_terbaru lolos). SISA USER: matikan "Allow new users to sign up" di Supabase Auth settings. Penjaga sign-up: akun tanpa profil buatan admin tidak bisa baca apa pun (user matikan "Allow new users to sign up" di dashboard). Hapus kolom profiles.catatan.
-    - [x] L3 SELESAI 2026-12-15 (migrasi 0017 diterapkan, uji impor_ganti_draft.sql + regresi impor_soal.sql lolos, tsc lolos; tombol belum dicoba di browser). Draft yang pernah dijawab siswa tidak dihapus (FK answers). Impor ulang ke paket yang sama = ganti semua soal DRAFT (yang terbit tidak disentuh). Tombol tandai paket "gratis" di review paket (coba gratis = paket khusus 20 soal pilihan).
-    - [x] L4 SELESAI 2026-12-16 (public/template-soal.csv + link di /admin/impor; route /admin/impor-istilah/kandidat + link; tsc+eslint lolos; belum dicoba di browser). Template CSV soal (header impor + 2 contoh, furigana 漢字[かんじ], terjemahan). Tombol admin unduh CSV kandidat istilah (kanji+furigana unik dari soal, arti/kategori kosong) untuk diisi di Sheets lalu /admin/impor-istilah.
     - Keputusan 2026-12-16: domain utama = landing + coba gratis; siswa login di / langsung ke /app (middleware); landing punya link WA admin (muncul bila NEXT_PUBLIC_ADMIN_WA terisi). Sisa: blok harga/isi paket menunggu angka dari user.
     - UI 2026-12-16 (UPDATE: user minta IKUT STITCH, bukan Duolingo; acuan = zip stitch_ssw_agriculture_trainer_app, 6 layar. Sawah dihapus; tombol tema + beranda ala Stitch jadi. 2026-12-16: beranda sudah ada akurasi kemarin, target tercapai x/7 hari, kartu Lanjutkan + Saran berikutnya (tanpa RPC, dari daily_stats/attempts; tsc+eslint lolos, belum dilihat di browser/360 px). SISA Stitch: maskot asli (link Google 403, minta user ekspor PNG ke public/), layar paket/progres/akun/sesi_soal/sesi_kartu. APK: PWA (manifest+ikon+service worker) lalu Bubblewrap, belum dimulai). Catatan lama: UI playful 2026-12-16 (grill: Duolingo-like, sawah+tunas, animasi transform/opacity, hormati reduced-motion). SELESAI: token+keyframes di globals.css, Tunas/Sawah di ui.tsx, landing, login, beranda. 2026-12-16: kuis/simulasi/kartu sudah pantul (benar), getar (salah), konfeti + trofi tumbuh saat selesai (tsc+eslint lolos). 2026-12-16: halaman Progres diisi (ringkasan + skor per paket, tanpa migrasi; tsc+eslint lolos; belum dilihat di 360 px). Paket/akun sudah ikut Stitch. SISA: admin; uji 360 px.
     - [~] L5 Daftar langkah rilis DITULIS 2026-12-16 (belum dijalankan; jalankan tepat sebelum paket pertama terbit, urut):
@@ -47,7 +35,6 @@ Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti 
 
 14. [~] UI ikut Stitch: 2026-12-16 disamakan dengan mockup (akun uji stitch.uji di Supabase, hapus saat L5): Progres (kesiapan, target 7 hari, akurasi per topik, tombol tema), Akun (avatar + saklar furigana/mode gelap, tersimpan di perangkat), Paket (ikon status, bilah skor, tombol tema), Kartu (tombol tema), Beranda (ikon statistik). Target harian bisa diubah (Akun, user_settings) dan "Lanjutkan paket" + bilah kemajuan di Paket SELESAI. SENGAJA BELUM (butuh keputusan/fitur besar): banner/chip Offline + unduh Wi-Fi (konten soal tidak disimpan offline, kunci jawaban di server), pengingat harian (butuh web push + VAPID + cron), kartu flip + contoh penggunaan (tabel terms tanpa kolom contoh; butuh migrasi + impor), judul kanji furigana di paket (packages tanpa kolom), maskot asli (user ekspor PNG).
 
-16. [x] Loading UX 2026-12-16 (hasil grill): spinner/skeleton muncul setelah 200 ms (.tunda), reduced-motion = berdenyut; skeleton per halaman (4 tab, kartu, harian, latihan, simulasi; admin spinner); tombol aksi = spinner + kata kerja (SubmitButton pendingLabel); opsi jawaban terpilih ber-highlight, lainnya redup; >5 dtk "Koneksi lambat…"; gagal/offline = pesan + "Coba lagi" (GagalNote). Belum diuji di browser/HP (throttle jaringan).
 
 15. [x] PWA 2026-12-16 (commit 5c61d97 + lanjutan): manifest (id, shortcuts, ?source=pwa), SW cache dibatasi 120 entri (v2), toast pasang/versi baru/offline di sw-register.tsx (tidak tampil di halaman sesi soal). Diuji di Chrome (build produksi). Sisa: Lighthouse di situs deploy, screenshots manifest (butuh akun uji), toast versi baru (butuh 2 deploy), APK Bubblewrap.
 
@@ -83,7 +70,7 @@ Sumber: `C:\Users\lenovo\Downloads\Ini fix flascar 14 desember.html` (HTML lepas
 
 ## Catatan
 
-- `.mcp.json` untracked: jangan di-commit kecuali diminta.
+- `.mcp.json` di-commit (2026-12-16, hanya URL Supabase MCP, tanpa secret).
 - Lintas sesi: tandai item di `checklist.md` (DONE/WIP) saat selesai, bukan di sini.
 
 - PWA 2026-12-16: manifest.ts, ikon (public/icons, sementara tunas hijau, ganti dgn maskot asli), sw.js (cache aset statis saja, halaman/API tidak), offline.html, meta iOS, middleware tidak lagi mengalihkan file PWA. tsc+eslint lolos. SISA: uji installable di HP/Lighthouse setelah deploy, tombol "Pasang app" (beforeinstallprompt), bottom-nav/safe-area cek, lalu Bubblewrap (A13).
