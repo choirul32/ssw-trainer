@@ -27,7 +27,7 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | --- | --- | --- | --- | --- | --- |
 | A02.01 | Nama final dicek (domain, Play Store, merek PDKI) | P0 | TODO | M0 | Hindari nama/logo yang mirip lembaga ujian resmi. Menunggu 1-3 nama kandidat dari user (2026-12-15) |
 | A02.02 | Logo | P1 | TODO | M3 | |
-| A02.03 | Favicon 32 px, apple-touch 180 px, PWA 192 dan 512 px (+ maskable) | P1 | TODO | M3 | |
+| A02.03 | Favicon 32 px, apple-touch 180 px, PWA 192 dan 512 px (+ maskable) | P1 | WIP | M3 | |
 | A02.04 | Ikon Play Store 512 px + feature graphic 1024x500 | P1 | TODO | M5 | Cek ukuran di dokumentasi Play Console saat membuat |
 | A02.05 | Palet warna dan tipografi (termasuk font Jepang) | P1 | TODO | M0 | docs/design/style-guide.md |
 | A02.06 | Tone bahasa (santai, sederhana, untuk lulusan SMA) | P2 | TODO | M0 | |
@@ -185,7 +185,7 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | A11.03 | Error boundary | P1 | TODO | M2 | |
 | A11.04 | SEO landing + halaman coba gratis | P1 | TODO | M5 | G-PUBLIC (asumsi) |
 | A11.05 | Halaman ringan di 3G: JS awal kecil, font Jepang di-subset | P0 | TODO | M4 | HP murah, kuota terbatas |
-| A11.06 | PWA: manifest, service worker, ikon, installable | P0 | TODO | M3 | Syarat TWA |
+| A11.06 | PWA: manifest, service worker, ikon, installable | P0 | WIP | M3 | Syarat TWA |
 | A11.07 | Uji Chrome Android, Samsung Internet, browser bawaan WA/FB | P1 | TODO | M4 | Link sering dibuka dari WA |
 | A11.08 | Pencegahan salin teks (best effort) | P3 | TODO | M4 | Tidak bisa mencegah screenshot di PWA/TWA |
 

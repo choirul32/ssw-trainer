@@ -61,3 +61,5 @@ Urutan boleh diubah; tanya user bila ragu.
 
 - `.mcp.json` untracked: jangan di-commit kecuali diminta.
 - Lintas sesi: tandai item di `checklist.md` (DONE/WIP) saat selesai, bukan di sini.
+
+- PWA 2026-12-16: manifest.ts, ikon (public/icons, sementara tunas hijau, ganti dgn maskot asli), sw.js (cache aset statis saja, halaman/API tidak), offline.html, meta iOS, middleware tidak lagi mengalihkan file PWA. tsc+eslint lolos. SISA: uji installable di HP/Lighthouse setelah deploy, tombol "Pasang app" (beforeinstallprompt), bottom-nav/safe-area cek, lalu Bubblewrap (A13).
