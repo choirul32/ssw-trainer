@@ -1,5 +1,5 @@
-import { Memuat } from "@/components/ui";
+import { KerangkaDaftar } from "@/components/ui";
 
 export default function Loading() {
-  return <Memuat />;
+  return <KerangkaDaftar nav={false} />;
 }

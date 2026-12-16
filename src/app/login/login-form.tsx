@@ -30,7 +30,7 @@ export function LoginForm({ sesiBerakhir }: { sesiBerakhir: boolean }) {
             </div>
           )}
           <button disabled={pending} className={btnPrimary}>
-            {pending ? <Spinner /> : <Icon name="login" className="text-[20px]" />} {pending ? "Memproses…" : "Masuk"}
+            {pending ? <Spinner /> : <Icon name="login" className="text-[20px]" />} {pending ? "Masuk…" : "Masuk"}
           </button>
         </form>
       </div>

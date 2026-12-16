@@ -45,16 +45,16 @@ export default async function Admin() {
             <form action={aturMasaAktif} className="flex gap-gutter-sm">
               <input type="hidden" name="id" value={s.id} />
               <input name="hari" type="number" min={0} defaultValue={30} aria-label="Tambah hari (0 = nonaktifkan)" className={inputCls} />
-              <SubmitButton className={btnSecondary}>Atur</SubmitButton>
+              <SubmitButton className={btnSecondary} pendingLabel="Menyimpan…">Atur</SubmitButton>
             </form>
             <form action={resetPerangkat}>
               <input type="hidden" name="id" value={s.id} />
-              <SubmitButton className={btnSecondary}>Reset perangkat</SubmitButton>
+              <SubmitButton className={btnSecondary} pendingLabel="Mereset…">Reset perangkat</SubmitButton>
             </form>
             <form action={resetPassword} className="flex gap-gutter-sm">
               <input type="hidden" name="id" value={s.id} />
               <input name="password" aria-label="Password baru" placeholder="Password baru" minLength={8} required className={inputCls} />
-              <SubmitButton className={btnSecondary}>Reset</SubmitButton>
+              <SubmitButton className={btnSecondary} pendingLabel="Mereset…">Reset</SubmitButton>
             </form>
           </section>
         );

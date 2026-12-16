@@ -9,7 +9,7 @@ const huruf = (n: number) => String.fromCharCode(65 + n);
 
 // Tampilan satu soal (tanpa state server) supaya bisa diuji visual dan dipakai ulang oleh mode Simulasi.
 export default function SoalView({
-  teks, opsi, terjemahan, tampilTerjemahan, onToggleTerjemahan, hasil, pilih, disabled, onPilih,
+  teks, opsi, terjemahan, tampilTerjemahan, onToggleTerjemahan, hasil, pilih, disabled, menunggu = false, onPilih,
 }: {
   teks: string;
   opsi: string[];
@@ -19,6 +19,7 @@ export default function SoalView({
   hasil: HasilView | null;
   pilih: number | null;
   disabled: boolean;
+  menunggu?: boolean;
   onPilih: (n: number) => void;
 }) {
   return (
@@ -67,9 +68,9 @@ export default function SoalView({
               ? "animate-getar border-light-error bg-light-error-container text-light-on-error-container dark:border-dark-error dark:bg-dark-error-container dark:text-dark-on-error-container"
               : "border-light-outline-variant border-b-light-outline-shade bg-light-surface-container-lowest transition-all duration-150 hover:bg-light-surface-container-low active:translate-y-[2px] active:border-b-2 dark:border-dark-outline-variant dark:border-b-dark-outline-shade dark:bg-dark-surface-container-lowest dark:hover:bg-dark-surface-container-low";
           return (
-            <button key={n} onClick={() => onPilih(n)} disabled={disabled || !!hasil} className={`${base} ${warna}`}>
+            <button key={n} onClick={() => onPilih(n)} disabled={disabled || !!hasil} className={`${base} ${warna} ${menunggu && n !== pilih ? "opacity-50" : ""}`}>
               <span lang="ja" className="font-jp">{huruf(n)}. <Furigana text={o} /></span>
-              {disabled && !hasil && n === pilih && <Spinner />}
+              {menunggu && n === pilih && <Spinner />}
               {benar && (
                 <span className="inline-flex shrink-0 items-center gap-gutter-xs font-label text-label-sm">
                   <Icon name="check_circle" className="text-[18px]" /> Benar

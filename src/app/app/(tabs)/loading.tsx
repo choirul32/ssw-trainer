@@ -1,5 +1,5 @@
-import { Memuat } from "@/components/ui";
+import { KerangkaBeranda } from "@/components/ui";
 
 export default function Loading() {
-  return <Memuat />;
+  return <KerangkaBeranda />;
 }

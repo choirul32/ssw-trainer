@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { KoneksiLambat } from "@/components/pending";
 
 // Ikon SVG inline (path Material Design Icons, Apache-2.0): tanpa unduhan font, tetap tampil saat sinyal lemah.
 const ICON_PATH = {
@@ -113,17 +114,66 @@ export function Konfeti() {
   );
 }
 
-// Pemutar kecil untuk tombol yang sedang memproses (ikut warna teks tombol).
+// Pemutar kecil untuk tombol yang sedang memproses (muncul setelah 200 ms, ikut warna teks tombol).
 export function Spinner({ className = "" }: { className?: string }) {
-  return <span role="presentation" aria-hidden="true" className={`inline-block size-5 shrink-0 animate-spin rounded-full border-2 border-current border-t-transparent ${className}`} />;
+  return (
+    <span role="presentation" aria-hidden="true" className="tunda inline-flex shrink-0">
+      <span className={`spin-aman block size-5 rounded-full border-2 border-current border-t-transparent ${className}`} />
+    </span>
+  );
 }
 
-// Layar tunggu untuk loading.tsx (muncul saat pindah halaman).
+// Layar tunggu sederhana (admin).
 export function Memuat() {
   return (
-    <div role="status" aria-live="polite" className="flex min-h-[50dvh] flex-col items-center justify-center gap-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+    <div role="status" aria-live="polite" className="tunda flex min-h-[50dvh] flex-col items-center justify-center gap-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
       <Spinner className="size-9 border-[3px] text-light-primary dark:text-dark-primary" />
       <span className="font-label text-label-md">Memuat…</span>
+      <KoneksiLambat aktif />
     </div>
+  );
+}
+
+// Kerangka (skeleton): blok abu-abu berdenyut. Seluruh kerangka muncul setelah 200 ms.
+const abu = "animate-denyut-pelan rounded-md bg-light-surface-container dark:bg-dark-surface-container";
+export function Blok({ className = "" }: { className?: string }) {
+  return <div className={`${abu} ${className}`} />;
+}
+export function Kerangka({ children, nav = false }: { children: ReactNode; nav?: boolean }) {
+  return (
+    <div role="status" aria-busy="true" aria-label="Memuat" className="tunda">
+      <Screen nav={nav}>
+        {children}
+        <KoneksiLambat aktif />
+      </Screen>
+    </div>
+  );
+}
+export function KerangkaDaftar({ nav = true }: { nav?: boolean }) {
+  return (
+    <Kerangka nav={nav}>
+      <Blok className="h-8 w-2/3" />
+      {[0, 1, 2, 3].map((n) => <Blok key={n} className="h-24 w-full" />)}
+    </Kerangka>
+  );
+}
+export function KerangkaBeranda() {
+  return (
+    <Kerangka nav>
+      <Blok className="h-8 w-1/2" />
+      <Blok className="h-40 w-full" />
+      <div className="grid grid-cols-3 gap-gutter-md"><Blok className="h-20" /><Blok className="h-20" /><Blok className="h-20" /></div>
+      <Blok className="h-14 w-full" />
+      <Blok className="h-14 w-full" />
+    </Kerangka>
+  );
+}
+export function KerangkaSoal() {
+  return (
+    <Kerangka>
+      <Blok className="h-10 w-full" />
+      <Blok className="h-28 w-full" />
+      {[0, 1, 2, 3].map((n) => <Blok key={n} className="h-16 w-full" />)}
+    </Kerangka>
   );
 }

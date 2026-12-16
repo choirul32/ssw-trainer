@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
-import { btnPrimary, btnSecondary, card, ErrorNote, Icon, Konfeti, Spinner } from "@/components/ui";
+import { GagalNote } from "@/components/gagal-note";
+import { KoneksiLambat, PESAN_OFFLINE } from "@/components/pending";
+import { btnPrimary, btnSecondary, card, Icon, Konfeti, Spinner } from "@/components/ui";
 import SoalView, { type Terjemahan } from "../../latihan/[id]/soal-view";
 import { jawab, selesaiLatihan } from "../../latihan/actions";
 import { mulaiSimulasi } from "../actions";
@@ -24,6 +26,8 @@ export default function Simulasi({
   const [tampilTerj, setTampilTerj] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
+  const [ulang, setUlang] = useState<(() => void) | null>(null);
+  const [menunggu, setMenunggu] = useState<number | null>(null);
   // Batas waktu dihitung dari jam perangkat + sisa dari server; sisa itu sendiri berasal dari waktu mulai di server (X.09).
   const batas = useRef<number | null>(lanjut ? Date.now() + lanjut.sisa * 1000 : null);
   const menutup = useRef(false);
@@ -52,21 +56,35 @@ export default function Simulasi({
   const mulai = () =>
     start(async () => {
       setError(null);
-      const r = await mulaiSimulasi(packageId);
-      if (!r.status) return setError(r.error ?? "Gagal.");
-      batas.current = Date.now() + r.status.sisa * 1000;
-      setSisa(r.status.sisa);
-      setDijawab(r.status.dijawab);
-      setAttempt(r.status.id);
+      setUlang(null);
+      try {
+        const r = await mulaiSimulasi(packageId);
+        if (!r.status) return setError(r.error ?? "Gagal.");
+        batas.current = Date.now() + r.status.sisa * 1000;
+        setSisa(r.status.sisa);
+        setDijawab(r.status.dijawab);
+        setAttempt(r.status.id);
+      } catch {
+        setError(PESAN_OFFLINE);
+        setUlang(() => mulai);
+      }
     });
 
   const pilihJawaban = (n: number) =>
     start(async () => {
       if (!attempt || dijawab[soal[i].id] !== undefined) return;
       setError(null);
-      const r = await jawab(attempt, soal[i].id, n);
-      if (r.hasil) setDijawab((d) => ({ ...d, [soal[i].id]: n }));
-      else setError(r.error ?? "Gagal.");
+      setUlang(null);
+      setMenunggu(n);
+      try {
+        const r = await jawab(attempt, soal[i].id, n);
+        if (r.hasil) setDijawab((d) => ({ ...d, [soal[i].id]: n }));
+        else setError(r.error ?? "Gagal.");
+      } catch {
+        setError(PESAN_OFFLINE);
+        setUlang(() => () => pilihJawaban(n));
+      }
+      setMenunggu(null);
     });
 
   const ganti = (j: number) => {
@@ -108,7 +126,8 @@ export default function Simulasi({
             {soal.length} soal, {durasiMenit} menit. Waktu berjalan di server: menutup halaman tidak menghentikan waktu. Jawaban tidak bisa diubah, kunci baru muncul setelah selesai.
           </p>
         </section>
-        {error && <ErrorNote>{error}</ErrorNote>}
+        <GagalNote error={error} onUlang={ulang} />
+        <KoneksiLambat aktif={pending} />
         <button onClick={mulai} disabled={pending} className={btnPrimary}>
           {pending ? <Spinner /> : <Icon name="play_arrow" className="text-[20px]" />} Mulai simulasi
         </button>
@@ -144,11 +163,13 @@ export default function Simulasi({
           tampilTerjemahan={tampilTerj}
           onToggleTerjemahan={() => setTampilTerj((v) => !v)}
           hasil={null}
-          pilih={pilih}
+          pilih={pilih ?? menunggu}
           disabled={pending || pilih !== null}
+          menunggu={pending && pilih === null}
           onPilih={pilihJawaban}
         />
-        {error && <ErrorNote>{error}</ErrorNote>}
+        <GagalNote error={error} onUlang={ulang} />
+        <KoneksiLambat aktif={pending} />
       </main>
 
       <footer className="flex gap-gutter-sm pt-gutter-sm">

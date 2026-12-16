@@ -40,11 +40,11 @@ export default async function Akun() {
             <input name="soal" type="number" inputMode="numeric" min={0} max={200} defaultValue={st?.target_soal ?? 10} className={inputCls} />
           </label>
         </div>
-        <SubmitButton className={btnSecondary}>Simpan target</SubmitButton>
+        <SubmitButton className={btnSecondary} pendingLabel="Menyimpan…">Simpan target</SubmitButton>
       </form>
       <Pengaturan />
       <form action={logout}>
-        <SubmitButton className={btnSecondary}>
+        <SubmitButton className={btnSecondary} pendingLabel="Keluar…">
           <Icon name="logout" className="text-[20px]" /> Keluar
         </SubmitButton>
       </form>

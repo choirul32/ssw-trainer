@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
-import { btnPrimary, btnSecondary, card, ErrorNote, Icon, Konfeti, Spinner } from "@/components/ui";
+import { btnPrimary, btnSecondary, card, Icon, Konfeti, Spinner } from "@/components/ui";
+import { GagalNote } from "@/components/gagal-note";
+import { KoneksiLambat, PESAN_OFFLINE } from "@/components/pending";
 import SoalView, { type Terjemahan } from "./soal-view";
 import { jawab, mulaiLatihan, selesaiLatihan, type Hasil } from "../actions";
 
@@ -19,25 +21,39 @@ export default function Kuis({ packageId, attemptId, kembali = "/app/paket", jud
   const [tampilTerj, setTampilTerj] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
+  const [ulang, setUlang] = useState<(() => void) | null>(null);
 
   const mulai = () =>
     start(async () => {
       setError(null);
-      const r = await mulaiLatihan(packageId!);
-      if (r.id) setAttempt(r.id);
-      else setError(r.error ?? "Gagal.");
+      setUlang(null);
+      try {
+        const r = await mulaiLatihan(packageId!);
+        if (r.id) setAttempt(r.id);
+        else setError(r.error ?? "Gagal.");
+      } catch {
+        setError(PESAN_OFFLINE);
+        setUlang(() => mulai);
+      }
     });
 
   const pilihJawaban = (n: number) =>
     start(async () => {
       if (!attempt || hasil) return;
       setError(null);
+      setUlang(null);
       setPilih(n);
-      const r = await jawab(attempt, soal[i].id, n);
-      if (r.hasil) setHasil(r.hasil);
-      else {
+      try {
+        const r = await jawab(attempt, soal[i].id, n);
+        if (r.hasil) setHasil(r.hasil);
+        else {
+          setPilih(null);
+          setError(r.error ?? "Gagal.");
+        }
+      } catch {
         setPilih(null);
-        setError(r.error ?? "Gagal.");
+        setError(PESAN_OFFLINE);
+        setUlang(() => () => pilihJawaban(n));
       }
     });
 
@@ -50,9 +66,16 @@ export default function Kuis({ packageId, attemptId, kembali = "/app/paket", jud
         setTampilTerj(false);
         return;
       }
-      const r = await selesaiLatihan(attempt!);
-      if (r.skor !== undefined) setSkor(r.skor);
-      else setError(r.error ?? "Gagal.");
+      setError(null);
+      setUlang(null);
+      try {
+        const r = await selesaiLatihan(attempt!);
+        if (r.skor !== undefined) setSkor(r.skor);
+        else setError(r.error ?? "Gagal.");
+      } catch {
+        setError(PESAN_OFFLINE);
+        setUlang(() => lanjut);
+      }
     });
 
   const shell = "mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-lg px-page-margin py-gutter-lg";
@@ -96,7 +119,8 @@ export default function Kuis({ packageId, attemptId, kembali = "/app/paket", jud
           <h1 className="font-headline text-headline-md">{judul}</h1>
           <p className={`text-body-md ${redup}`}>{soal.length} soal. Kunci jawaban muncul setelah Anda menjawab.</p>
         </section>
-        {error && <ErrorNote>{error}</ErrorNote>}
+        <GagalNote error={error} onUlang={ulang} />
+        <KoneksiLambat aktif={pending} />
         <button onClick={mulai} disabled={pending} className={btnPrimary}>
           {pending ? <Spinner /> : <Icon name="play_arrow" className="text-[20px]" />} Mulai sesi
         </button>
@@ -134,10 +158,12 @@ export default function Kuis({ packageId, attemptId, kembali = "/app/paket", jud
           hasil={hasil}
           pilih={pilih}
           disabled={pending}
+          menunggu={pending}
           onPilih={pilihJawaban}
         />
 
-        {error && <ErrorNote>{error}</ErrorNote>}
+        <GagalNote error={error} onUlang={ulang} />
+        <KoneksiLambat aktif={pending} />
 
         {hasil?.penjelasan && (
           <aside aria-label="Penjelasan singkat" className="animate-muncul flex flex-col gap-gutter-xs rounded-md border-2 border-light-outline-variant bg-light-surface-container-low p-gutter-md dark:border-dark-outline-variant dark:bg-dark-surface-container-low">

@@ -3,6 +3,8 @@
 import ThemeToggle from "@/components/theme-toggle";
 import Link from "next/link";
 import { useState, useTransition } from "react";
+import { GagalNote } from "@/components/gagal-note";
+import { KoneksiLambat, PESAN_OFFLINE } from "@/components/pending";
 import { btnPrimary, btnSecondary, card, ErrorNote, Icon, Konfeti, Spinner } from "@/components/ui";
 import { jawabKartu, type HasilKartu, type Kartu } from "./actions";
 
@@ -16,6 +18,7 @@ export default function KartuView({ awal, error: errAwal }: { awal: Kartu[]; err
   const [benarTotal, setBenarTotal] = useState(0);
   const [error, setError] = useState<string | null>(errAwal);
   const [pending, start] = useTransition();
+  const [ulang, setUlang] = useState<(() => void) | null>(null);
 
   const back = (
     <Link
@@ -54,14 +57,21 @@ export default function KartuView({ awal, error: errAwal }: { awal: Kartu[]; err
     start(async () => {
       if (hasil) return;
       setError(null);
+      setUlang(null);
       setPilih(arti);
-      const r = await jawabKartu(k.term_id, arti);
-      if (r.hasil) {
-        setHasil(r.hasil);
-        if (r.hasil.benar) setBenarTotal((n) => n + 1);
-      } else {
+      try {
+        const r = await jawabKartu(k.term_id, arti);
+        if (r.hasil) {
+          setHasil(r.hasil);
+          if (r.hasil.benar) setBenarTotal((n) => n + 1);
+        } else {
+          setPilih(null);
+          setError(r.error ?? "Gagal.");
+        }
+      } catch {
         setPilih(null);
-        setError(r.error ?? "Gagal.");
+        setError(PESAN_OFFLINE);
+        setUlang(() => () => pilihArti(arti));
       }
     });
 
@@ -97,7 +107,7 @@ export default function KartuView({ awal, error: errAwal }: { awal: Kartu[]; err
 
         <div className="flex flex-col gap-gutter-sm" role="group" aria-label="Pilihan arti">
           {k.opsi.map((o) => (
-            <button key={o} onClick={() => pilihArti(o)} disabled={pending || !!hasil} className={`${base} ${warna(o)}`}>
+            <button key={o} onClick={() => pilihArti(o)} disabled={pending || !!hasil} className={`${base} ${warna(o)} ${pending && o !== pilih ? "opacity-50" : ""}`}>
               <span lang="id">{o}</span>
               {pending && !hasil && o === pilih && <Spinner />}
               {hasil && o === hasil.arti && <Icon name="check_circle" className="text-[18px]" />}
@@ -105,7 +115,8 @@ export default function KartuView({ awal, error: errAwal }: { awal: Kartu[]; err
             </button>
           ))}
         </div>
-        {error && <ErrorNote>{error}</ErrorNote>}
+        <GagalNote error={error} onUlang={ulang} />
+        <KoneksiLambat aktif={pending} />
       </main>
 
       <footer className="pt-gutter-sm">

@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
-import { btnPrimary, btnSecondary, card, ErrorNote, Icon } from "@/components/ui";
+import { GagalNote } from "@/components/gagal-note";
+import { KoneksiLambat, PESAN_OFFLINE } from "@/components/pending";
+import { btnPrimary, btnSecondary, card, Icon } from "@/components/ui";
 import SoalView, { type Terjemahan } from "../app/latihan/[id]/soal-view";
 import type { Hasil } from "../app/latihan/actions";
 import { jawabCoba } from "./actions";
@@ -19,6 +21,7 @@ export default function Coba({ soal, terjemahan, wa }: { soal: Soal[]; terjemaha
   const [tampilTerj, setTampilTerj] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
+  const [ulang, setUlang] = useState<(() => void) | null>(null);
 
   const shell = "mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-lg px-page-margin py-gutter-lg";
   const back = (
@@ -59,14 +62,21 @@ export default function Coba({ soal, terjemahan, wa }: { soal: Soal[]; terjemaha
     start(async () => {
       if (hasil) return;
       setError(null);
+      setUlang(null);
       setPilih(n);
-      const r = await jawabCoba(soal[i].id, n);
-      if (r.hasil) {
-        setHasil(r.hasil);
-        if (r.hasil.benar) setBenar((v) => v + 1);
-      } else {
+      try {
+        const r = await jawabCoba(soal[i].id, n);
+        if (r.hasil) {
+          setHasil(r.hasil);
+          if (r.hasil.benar) setBenar((v) => v + 1);
+        } else {
+          setPilih(null);
+          setError(r.error ?? "Gagal.");
+        }
+      } catch {
         setPilih(null);
-        setError(r.error ?? "Gagal.");
+        setError(PESAN_OFFLINE);
+        setUlang(() => () => pilihJawaban(n));
       }
     });
 
@@ -106,9 +116,11 @@ export default function Coba({ soal, terjemahan, wa }: { soal: Soal[]; terjemaha
           hasil={hasil}
           pilih={pilih}
           disabled={pending}
+          menunggu={pending}
           onPilih={pilihJawaban}
         />
-        {error && <ErrorNote>{error}</ErrorNote>}
+        <GagalNote error={error} onUlang={ulang} />
+        <KoneksiLambat aktif={pending} />
         {hasil?.penjelasan && (
           <aside aria-label="Penjelasan singkat" className="flex flex-col gap-gutter-xs rounded-md border-2 border-light-outline-variant bg-light-surface-container-low p-gutter-md dark:border-dark-outline-variant dark:bg-dark-surface-container-low">
             <span className="inline-flex items-center gap-gutter-xs font-label text-label-sm">

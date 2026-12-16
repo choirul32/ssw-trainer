@@ -32,7 +32,7 @@ export default async function ReviewPaket({ params }: { params: Promise<{ id: st
         <form action={setStatusSoal}>
           {belum.map((i) => <input key={i} type="hidden" name="id" value={i} />)}
           <input type="hidden" name="status" value="published" />
-          <SubmitButton className={btnPrimary}>Setujui semua ({belum.length})</SubmitButton>
+          <SubmitButton className={btnPrimary} pendingLabel="Menyetujui…">Setujui semua ({belum.length})</SubmitButton>
         </form>
       )}
       <form action={terbitPaket}>
