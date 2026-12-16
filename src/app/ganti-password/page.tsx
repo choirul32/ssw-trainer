@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { btnPrimary, ErrorNote, inputCls, Icon } from "@/components/ui";
+import { btnPrimary, ErrorNote, inputCls, Icon, Spinner } from "@/components/ui";
 import { gantiPassword } from "./actions";
 
 export default function GantiPasswordPage() {
@@ -23,7 +23,7 @@ export default function GantiPasswordPage() {
         </label>
         {error && <ErrorNote>{error}</ErrorNote>}
         <button disabled={pending} className={btnPrimary}>
-          <Icon name="lock" className="text-[20px]" /> {pending ? "Menyimpan…" : "Simpan"}
+          {pending ? <Spinner /> : <Icon name="lock" className="text-[20px]" />} {pending ? "Menyimpan…" : "Simpan"}
         </button>
       </form>
     </main>

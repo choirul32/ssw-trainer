@@ -112,3 +112,18 @@ export function Konfeti() {
     </div>
   );
 }
+
+// Pemutar kecil untuk tombol yang sedang memproses (ikut warna teks tombol).
+export function Spinner({ className = "" }: { className?: string }) {
+  return <span role="presentation" aria-hidden="true" className={`inline-block size-5 shrink-0 animate-spin rounded-full border-2 border-current border-t-transparent ${className}`} />;
+}
+
+// Layar tunggu untuk loading.tsx (muncul saat pindah halaman).
+export function Memuat() {
+  return (
+    <div role="status" aria-live="polite" className="flex min-h-[50dvh] flex-col items-center justify-center gap-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <Spinner className="size-9 border-[3px] text-light-primary dark:text-dark-primary" />
+      <span className="font-label text-label-md">Memuat…</span>
+    </div>
+  );
+}

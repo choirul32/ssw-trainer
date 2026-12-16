@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { btnSecondary, card, Icon } from "@/components/ui";
+import { SubmitButton } from "@/components/submit-button";
 import { logout } from "@/app/login/actions";
 import Pengaturan from "@/components/pengaturan";
 import { inputCls } from "@/components/ui";
@@ -39,13 +40,13 @@ export default async function Akun() {
             <input name="soal" type="number" inputMode="numeric" min={0} max={200} defaultValue={st?.target_soal ?? 10} className={inputCls} />
           </label>
         </div>
-        <button className={btnSecondary}>Simpan target</button>
+        <SubmitButton className={btnSecondary}>Simpan target</SubmitButton>
       </form>
       <Pengaturan />
       <form action={logout}>
-        <button className={btnSecondary}>
+        <SubmitButton className={btnSecondary}>
           <Icon name="logout" className="text-[20px]" /> Keluar
-        </button>
+        </SubmitButton>
       </form>
     </>
   );

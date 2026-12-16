@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
-import { btnPrimary, btnSecondary, card, ErrorNote, Icon, Konfeti } from "@/components/ui";
+import { btnPrimary, btnSecondary, card, ErrorNote, Icon, Konfeti, Spinner } from "@/components/ui";
 import SoalView, { type Terjemahan } from "./soal-view";
 import { jawab, mulaiLatihan, selesaiLatihan, type Hasil } from "../actions";
 
@@ -98,7 +98,7 @@ export default function Kuis({ packageId, attemptId, kembali = "/app/paket", jud
         </section>
         {error && <ErrorNote>{error}</ErrorNote>}
         <button onClick={mulai} disabled={pending} className={btnPrimary}>
-          <Icon name="play_arrow" className="text-[20px]" /> Mulai sesi
+          {pending ? <Spinner /> : <Icon name="play_arrow" className="text-[20px]" />} Mulai sesi
         </button>
       </div>
     );
@@ -152,6 +152,7 @@ export default function Kuis({ packageId, attemptId, kembali = "/app/paket", jud
       <footer className="pt-gutter-sm">
         {hasil ? (
           <button onClick={lanjut} disabled={pending} className={btnPrimary}>
+            {pending && <Spinner />}
             <span>{i + 1 < soal.length ? "Soal berikutnya" : "Selesai"}</span>
             <Icon name="arrow_forward" className="text-[20px]" />
           </button>

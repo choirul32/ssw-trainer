@@ -3,7 +3,7 @@
 import ThemeToggle from "@/components/theme-toggle";
 import Link from "next/link";
 import { useState, useTransition } from "react";
-import { btnPrimary, btnSecondary, card, ErrorNote, Icon, Konfeti } from "@/components/ui";
+import { btnPrimary, btnSecondary, card, ErrorNote, Icon, Konfeti, Spinner } from "@/components/ui";
 import { jawabKartu, type HasilKartu, type Kartu } from "./actions";
 
 const redup = "text-light-on-surface-variant dark:text-dark-on-surface-variant";
@@ -99,6 +99,7 @@ export default function KartuView({ awal, error: errAwal }: { awal: Kartu[]; err
           {k.opsi.map((o) => (
             <button key={o} onClick={() => pilihArti(o)} disabled={pending || !!hasil} className={`${base} ${warna(o)}`}>
               <span lang="id">{o}</span>
+              {pending && !hasil && o === pilih && <Spinner />}
               {hasil && o === hasil.arti && <Icon name="check_circle" className="text-[18px]" />}
               {hasil && o === pilih && !hasil.benar && <Icon name="cancel" className="text-[18px]" />}
             </button>

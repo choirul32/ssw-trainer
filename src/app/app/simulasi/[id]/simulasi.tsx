@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
-import { btnPrimary, btnSecondary, card, ErrorNote, Icon, Konfeti } from "@/components/ui";
+import { btnPrimary, btnSecondary, card, ErrorNote, Icon, Konfeti, Spinner } from "@/components/ui";
 import SoalView, { type Terjemahan } from "../../latihan/[id]/soal-view";
 import { jawab, selesaiLatihan } from "../../latihan/actions";
 import { mulaiSimulasi } from "../actions";
@@ -110,7 +110,7 @@ export default function Simulasi({
         </section>
         {error && <ErrorNote>{error}</ErrorNote>}
         <button onClick={mulai} disabled={pending} className={btnPrimary}>
-          <Icon name="play_arrow" className="text-[20px]" /> Mulai simulasi
+          {pending ? <Spinner /> : <Icon name="play_arrow" className="text-[20px]" />} Mulai simulasi
         </button>
         <Link href="/app/paket" className={btnSecondary}>Kembali</Link>
       </div>
@@ -156,7 +156,7 @@ export default function Simulasi({
         {i + 1 < soal.length ? (
           <button onClick={() => ganti(i + 1)} className={btnPrimary}>Berikutnya</button>
         ) : (
-          <button onClick={() => start(tutup)} disabled={pending} className={btnPrimary}>Selesai</button>
+          <button onClick={() => start(tutup)} disabled={pending} className={btnPrimary}>{pending && <Spinner />}Selesai</button>
         )}
       </footer>
     </div>

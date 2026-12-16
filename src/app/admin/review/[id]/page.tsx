@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { btnPrimary, btnSecondary, card, Screen } from "@/components/ui";
+import { SubmitButton } from "@/components/submit-button";
 import { Furigana } from "@/lib/furigana";
 import { gratisPaket, setStatusSoal, terbitPaket } from "../actions";
 
@@ -31,13 +32,13 @@ export default async function ReviewPaket({ params }: { params: Promise<{ id: st
         <form action={setStatusSoal}>
           {belum.map((i) => <input key={i} type="hidden" name="id" value={i} />)}
           <input type="hidden" name="status" value="published" />
-          <button className={btnPrimary}>Setujui semua ({belum.length})</button>
+          <SubmitButton className={btnPrimary}>Setujui semua ({belum.length})</SubmitButton>
         </form>
       )}
       <form action={terbitPaket}>
         <input type="hidden" name="paket" value={id} />
         <input type="hidden" name="terbit" value={pk.published ? "0" : "1"} />
-        <button className={btnSecondary}>{pk.published ? "Tarik paket dari siswa" : "Terbitkan paket"}</button>
+        <SubmitButton className={btnSecondary}>{pk.published ? "Tarik paket dari siswa" : "Terbitkan paket"}</SubmitButton>
       </form>
       <form action={gratisPaket} className="flex flex-col gap-gutter-sm">
         <input type="hidden" name="paket" value={id} />
@@ -45,7 +46,7 @@ export default async function ReviewPaket({ params }: { params: Promise<{ id: st
         <p className="text-body-md">
           {pk.gratis ? "Paket ini dipakai untuk coba gratis (20 soal terbit pertama)." : "Paket biasa. Coba gratis memakai paket bertanda gratis."}
         </p>
-        <button className={btnSecondary}>{pk.gratis ? "Hapus tanda gratis" : "Tandai paket gratis"}</button>
+        <SubmitButton className={btnSecondary}>{pk.gratis ? "Hapus tanda gratis" : "Tandai paket gratis"}</SubmitButton>
       </form>
       {soal.map((s) => (
         <section key={s.id} className={`${card} flex flex-col gap-gutter-sm text-body-md`}>
@@ -64,7 +65,7 @@ export default async function ReviewPaket({ params }: { params: Promise<{ id: st
           <form action={setStatusSoal}>
             <input type="hidden" name="id" value={s.id} />
             <input type="hidden" name="status" value={s.status === "published" ? "draft" : "published"} />
-            <button className={btnSecondary}>{s.status === "published" ? "Tarik ke draft" : "Setujui"}</button>
+            <SubmitButton className={btnSecondary}>{s.status === "published" ? "Tarik ke draft" : "Setujui"}</SubmitButton>
           </form>
         </section>
       ))}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { btnSecondary, card, inputCls, Screen } from "@/components/ui";
+import { SubmitButton } from "@/components/submit-button";
 import { aturMasaAktif, resetPassword, resetPerangkat } from "./actions";
 import { BuatAkun } from "./buat-akun";
 
@@ -44,16 +45,16 @@ export default async function Admin() {
             <form action={aturMasaAktif} className="flex gap-gutter-sm">
               <input type="hidden" name="id" value={s.id} />
               <input name="hari" type="number" min={0} defaultValue={30} aria-label="Tambah hari (0 = nonaktifkan)" className={inputCls} />
-              <button className={btnSecondary}>Atur</button>
+              <SubmitButton className={btnSecondary}>Atur</SubmitButton>
             </form>
             <form action={resetPerangkat}>
               <input type="hidden" name="id" value={s.id} />
-              <button className={btnSecondary}>Reset perangkat</button>
+              <SubmitButton className={btnSecondary}>Reset perangkat</SubmitButton>
             </form>
             <form action={resetPassword} className="flex gap-gutter-sm">
               <input type="hidden" name="id" value={s.id} />
               <input name="password" aria-label="Password baru" placeholder="Password baru" minLength={8} required className={inputCls} />
-              <button className={btnSecondary}>Reset</button>
+              <SubmitButton className={btnSecondary}>Reset</SubmitButton>
             </form>
           </section>
         );

@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { btnPrimary, ErrorNote, inputCls, Icon, Tunas } from "@/components/ui";
+import { btnPrimary, ErrorNote, inputCls, Icon, Spinner, Tunas } from "@/components/ui";
 import { login } from "./actions";
 
 export function LoginForm({ sesiBerakhir }: { sesiBerakhir: boolean }) {
@@ -30,7 +30,7 @@ export function LoginForm({ sesiBerakhir }: { sesiBerakhir: boolean }) {
             </div>
           )}
           <button disabled={pending} className={btnPrimary}>
-            <Icon name="login" className="text-[20px]" /> {pending ? "Memproses…" : "Masuk"}
+            {pending ? <Spinner /> : <Icon name="login" className="text-[20px]" />} {pending ? "Memproses…" : "Masuk"}
           </button>
         </form>
       </div>

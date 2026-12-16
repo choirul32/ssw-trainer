@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { btnPrimary, btnSecondary, ErrorNote, inputCls } from "@/components/ui";
+import { btnPrimary, btnSecondary, ErrorNote, inputCls, Spinner } from "@/components/ui";
 import { imporSoal } from "./actions";
 
 export function FormImpor() {
@@ -18,8 +18,8 @@ export function FormImpor() {
       {s && !s.ok && <ErrorNote>{s.pesan}</ErrorNote>}
       {s?.ok && <p role="status" className="text-body-md">{s.pesan}</p>}
       {s?.galat.length ? <ul className="list-disc pl-5 text-body-md">{s.galat.map((g) => <li key={g}>{g}</li>)}</ul> : null}
-      <button name="mode" value="periksa" disabled={pending} className={btnSecondary}>Periksa</button>
-      <button name="mode" value="impor" disabled={pending} className={btnPrimary}>{pending ? "Memproses…" : "Impor sebagai draft"}</button>
+      <button name="mode" value="periksa" disabled={pending} className={btnSecondary}>{pending && <Spinner />}Periksa</button>
+      <button name="mode" value="impor" disabled={pending} className={btnPrimary}>{pending && <Spinner />}{pending ? "Memproses…" : "Impor sebagai draft"}</button>
     </form>
   );
 }

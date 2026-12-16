@@ -1,4 +1,4 @@
-import { card, Icon } from "@/components/ui";
+import { card, Icon, Spinner } from "@/components/ui";
 import { Furigana } from "@/lib/furigana";
 
 export type Terjemahan = { teks: string; opsi: string[] | null };
@@ -69,6 +69,7 @@ export default function SoalView({
           return (
             <button key={n} onClick={() => onPilih(n)} disabled={disabled || !!hasil} className={`${base} ${warna}`}>
               <span lang="ja" className="font-jp">{huruf(n)}. <Furigana text={o} /></span>
+              {disabled && !hasil && n === pilih && <Spinner />}
               {benar && (
                 <span className="inline-flex shrink-0 items-center gap-gutter-xs font-label text-label-sm">
                   <Icon name="check_circle" className="text-[18px]" /> Benar
