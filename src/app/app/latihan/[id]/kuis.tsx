@@ -118,7 +118,7 @@ export default function Kuis({ packageId, attemptId, kembali = "/app/paket", jud
         </div>
         <div
           className="h-3.5 w-full overflow-hidden rounded-full bg-light-surface-container dark:bg-dark-surface-container"
-          role="progressbar" aria-valuenow={i + (hasil ? 1 : 0)} aria-valuemin={0} aria-valuemax={soal.length}
+          role="progressbar" aria-label="Kemajuan soal" aria-valuenow={i + (hasil ? 1 : 0)} aria-valuemin={0} aria-valuemax={soal.length}
         >
           <div className="h-full rounded-full bg-light-primary transition-all duration-200 dark:bg-dark-primary" style={{ width: `${persen}%` }} />
         </div>

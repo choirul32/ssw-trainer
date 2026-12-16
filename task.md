@@ -55,7 +55,7 @@ Urutan boleh diubah; tanya user bila ragu.
 
 | Skill | Kapan | Status |
 | --- | --- | --- |
-| `accessibility` | akhir task UI, sebagai audit | [~] sebagian 2026-12-16: `prefers-reduced-motion` SUDAH ada (globals.css); landing, /coba, /login lolos cek dasar (label, alt, tombol bernama, tanpa overflow-x); target sentuh toast PWA 44 px. Belum: halaman /app/* dan /admin (butuh login), kontras warna
+| `accessibility` | akhir task UI, sebagai audit | [~] sebagian 2026-12-16: `prefers-reduced-motion` SUDAH ada (globals.css); landing, /coba, /login lolos cek dasar (label, alt, tombol bernama, tanpa overflow-x); target sentuh toast PWA 44 px. 2026-12-16 audit statis kode /app/* + /admin: progressbar kuis/coba diberi nama, hasil benar/salah diumumkan (role=status sr-only), input admin placeholder-saja diberi aria-label; umpan balik sudah bukan warna saja. Belum: uji dengan login sungguhan (screen reader/keyboard), kontras warna
 | `design-taste-frontend`, `frontend-design` | awal task yang membangun/redesign UI | [ ] belum tercatat dipakai (design system Stitch sudah diterapkan, commit defb697) |
 | `animation-vocabulary`, `animation-performance` | awal task yang menambah animasi | [ ] belum ada animasi |
 | `clean-architecture` | hanya saat memutuskan batas modul | — sesuai kebutuhan |

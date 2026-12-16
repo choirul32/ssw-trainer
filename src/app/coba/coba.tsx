@@ -91,7 +91,7 @@ export default function Coba({ soal, terjemahan, wa }: { soal: Soal[]; terjemaha
           </div>
           <span className="min-w-touch-min" />
         </div>
-        <div className="h-3.5 w-full overflow-hidden rounded-full bg-light-surface-container dark:bg-dark-surface-container" role="progressbar" aria-valuenow={i + (hasil ? 1 : 0)} aria-valuemin={0} aria-valuemax={soal.length}>
+        <div className="h-3.5 w-full overflow-hidden rounded-full bg-light-surface-container dark:bg-dark-surface-container" role="progressbar" aria-label="Kemajuan soal" aria-valuenow={i + (hasil ? 1 : 0)} aria-valuemin={0} aria-valuemax={soal.length}>
           <div className="h-full rounded-full bg-light-primary transition-all duration-200 dark:bg-dark-primary" style={{ width: `${persen}%` }} />
         </div>
       </header>

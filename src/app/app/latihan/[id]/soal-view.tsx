@@ -83,6 +83,7 @@ export default function SoalView({
           );
         })}
       </div>
+      <p role="status" className="sr-only">{hasil ? (hasil.benar ? "Benar" : "Kurang tepat") : ""}</p>
     </>
   );
 }

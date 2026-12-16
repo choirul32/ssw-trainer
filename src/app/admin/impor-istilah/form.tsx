@@ -12,7 +12,7 @@ export function FormIstilah() {
         File (.json atau .csv)
         <input name="file" type="file" accept=".json,.csv,.txt" className={inputCls} />
       </label>
-      <textarea name="teks" rows={6} placeholder="…atau tempel isi JSON/CSV di sini" className={`${inputCls} py-gutter-md font-mono`} />
+      <textarea name="teks" rows={6} aria-label="Isi JSON atau CSV" placeholder="…atau tempel isi JSON/CSV di sini" className={`${inputCls} py-gutter-md font-mono`} />
       {s && !s.ok && <ErrorNote>{s.pesan}</ErrorNote>}
       {s?.ok && <p role="status" className="text-body-md">{s.pesan}</p>}
       {s?.galat.length ? <ul className="list-disc pl-5 text-body-md">{s.galat.map((g) => <li key={g}>{g}</li>)}</ul> : null}

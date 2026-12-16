@@ -52,7 +52,7 @@ export default async function Admin() {
             </form>
             <form action={resetPassword} className="flex gap-gutter-sm">
               <input type="hidden" name="id" value={s.id} />
-              <input name="password" placeholder="Password baru" minLength={8} required className={inputCls} />
+              <input name="password" aria-label="Password baru" placeholder="Password baru" minLength={8} required className={inputCls} />
               <button className={btnSecondary}>Reset</button>
             </form>
           </section>
