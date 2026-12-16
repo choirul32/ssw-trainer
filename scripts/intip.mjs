@@ -1,12 +1,12 @@
 // Intip file JSON besar tanpa membacanya utuh.
 //   node scripts/intip.mjs <file.json>                  ringkasan struktur
-//   node scripts/intip.mjs <file.json> <kata> [--max N]  cari objek terdalam yang memuat <kata>
+//   node scripts/intip.mjs <file.json> <kata> [--max N]  cari objek (default 3 hasil) terdalam yang memuat <kata>
 //     (nilai string/angka mengandung kata, case-insensitive, atau key "id" sama persis)
 import { readFileSync } from "node:fs";
 
 const args = process.argv.slice(2);
 const mi = args.indexOf("--max");
-const max = mi >= 0 ? Number(args.splice(mi, 2)[1]) || 10 : 10;
+const max = mi >= 0 ? Number(args.splice(mi, 2)[1]) || 3 : 3;
 const [file, kata] = args;
 if (!file) { console.log("Pemakaian: node scripts/intip.mjs <file.json> [kata] [--max N]"); process.exit(1); }
 const data = JSON.parse(readFileSync(file, "utf8").replace(/^﻿/, ""));
