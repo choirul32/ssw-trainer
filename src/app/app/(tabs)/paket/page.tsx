@@ -24,6 +24,14 @@ export default async function PaketPage() {
   const terakhir = new Map<string, number>();
   for (const r of riwayat ?? []) if (!terakhir.has(r.package_id) && r.skor != null) terakhir.set(r.package_id, r.skor);
 
+  // Latihan yang sedang berjalan: jumlah soal terjawab per paket.
+  const { data: berjalan } = await supabase
+    .from("attempts").select("package_id, answers(count)")
+    .eq("mode", "latihan").is("selesai", null).order("mulai", { ascending: false });
+  const sedang = new Map<string, number>();
+  for (const b of (berjalan ?? []) as unknown as { package_id: string; answers: { count: number }[] }[])
+    if (!sedang.has(b.package_id)) sedang.set(b.package_id, b.answers?.[0]?.count ?? 0);
+
   // X.30: saran = paket terbuka yang belum pernah diselesaikan; kalau semua sudah, yang rasio skornya terendah.
   const jumlah = (p: NonNullable<typeof paket>[number]) => (p.questions as unknown as { count: number }[])?.[0]?.count ?? 0;
   const terbuka = (paket ?? []).filter((p) => (p.gratis || berbayarOk) && jumlah(p) > 0);
@@ -63,19 +71,19 @@ export default async function PaketPage() {
               >
                 <span className="flex items-center justify-between gap-gutter-sm font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">
                   <span className={`inline-flex items-center gap-gutter-xs ${terakhir.has(p.id) ? "text-light-primary dark:text-dark-primary" : ""}`}>
-                    {terakhir.has(p.id) && <Icon name="check_circle" className="text-[16px]" />}
-                    {terakhir.has(p.id) ? `Skor terakhir ${terakhir.get(p.id)}/${n}` : "Belum dicoba"}
+                    {terakhir.has(p.id) && !sedang.has(p.id) && <Icon name="check_circle" className="text-[16px]" />}
+                    {sedang.has(p.id) ? `Sedang dipelajari · soal ${sedang.get(p.id)}/${n}` : terakhir.has(p.id) ? `Skor terakhir ${terakhir.get(p.id)}/${n}` : "Belum dicoba"}
                   </span>
                   <span>{n} soal{p.gratis ? " · Gratis" : ""}{saran?.id === p.id ? " · Disarankan" : ""}</span>
                 </span>
                 <h2 className="font-title text-title-md">{p.judul}</h2>
-                {terakhir.has(p.id) && n > 0 && (
-                  <span role="progressbar" aria-label="Skor terakhir" aria-valuenow={Math.round((terakhir.get(p.id)! / n) * 100)} aria-valuemin={0} aria-valuemax={100} className="h-3 overflow-hidden rounded-full bg-light-surface-container dark:bg-dark-surface-container">
-                    <span className="block h-full rounded-full bg-light-primary dark:bg-dark-primary" style={{ width: `${Math.round((terakhir.get(p.id)! / n) * 100)}%` }} />
+                {(sedang.has(p.id) || terakhir.has(p.id)) && n > 0 && (
+                  <span role="progressbar" aria-label={sedang.has(p.id) ? "Kemajuan latihan" : "Skor terakhir"} aria-valuenow={Math.round(((sedang.get(p.id) ?? terakhir.get(p.id))! / n) * 100)} aria-valuemin={0} aria-valuemax={100} className="h-3 overflow-hidden rounded-full bg-light-surface-container dark:bg-dark-surface-container">
+                    <span className="block h-full rounded-full bg-light-primary dark:bg-dark-primary" style={{ width: `${Math.round(((sedang.get(p.id) ?? terakhir.get(p.id))! / n) * 100)}%` }} />
                   </span>
                 )}
                 <span className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary dark:text-dark-primary">
-                  <Icon name="play_arrow" className="text-[20px]" /> {terakhir.has(p.id) ? "Ulangi latihan" : "Mulai latihan"}
+                  <Icon name="play_arrow" className="text-[20px]" /> {sedang.has(p.id) ? "Lanjutkan paket" : terakhir.has(p.id) ? "Ulangi latihan" : "Mulai latihan"}
                 </span>
               </Link>
               <Link href={`/app/simulasi/${p.id}`} className="inline-flex min-h-touch-min items-center gap-gutter-xs px-gutter-sm font-label text-label-md text-light-primary dark:text-dark-primary">

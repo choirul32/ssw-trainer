@@ -2,11 +2,14 @@ import { createClient } from "@/lib/supabase/server";
 import { btnSecondary, card, Icon } from "@/components/ui";
 import { logout } from "@/app/login/actions";
 import Pengaturan from "@/components/pengaturan";
+import { inputCls } from "@/components/ui";
+import { simpanTarget } from "./actions";
 
 export default async function Akun() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   const { data: p } = await supabase.from("profiles").select("nama, role, aktif_sampai").eq("id", user!.id).single();
+  const { data: st } = await supabase.from("user_settings").select("target_kartu, target_soal").eq("user_id", user!.id).maybeSingle();
   const aktif = p?.aktif_sampai
     ? new Date(p.aktif_sampai).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" })
     : null;
@@ -23,6 +26,21 @@ export default async function Akun() {
           </p>
         </div>
       </section>
+      <form action={simpanTarget} className={`${card} flex flex-col gap-gutter-md`}>
+        <div className="flex flex-col">
+          <h2 className="font-title text-title-md">Target harian</h2>
+          <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Jumlah kartu dan soal per hari (0–200)</p>
+        </div>
+        <div className="grid grid-cols-2 gap-gutter-md">
+          <label className="flex flex-col gap-gutter-xs font-label text-label-sm">Kartu
+            <input name="kartu" type="number" inputMode="numeric" min={0} max={200} defaultValue={st?.target_kartu ?? 20} className={inputCls} />
+          </label>
+          <label className="flex flex-col gap-gutter-xs font-label text-label-sm">Soal
+            <input name="soal" type="number" inputMode="numeric" min={0} max={200} defaultValue={st?.target_soal ?? 10} className={inputCls} />
+          </label>
+        </div>
+        <button className={btnSecondary}>Simpan target</button>
+      </form>
       <Pengaturan />
       <form action={logout}>
         <button className={btnSecondary}>
