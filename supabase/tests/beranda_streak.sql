@@ -1,7 +1,7 @@
 -- Uji X.26 + X.28. Selalu di-rollback; hasil di pesan "HASIL: ...".
 -- Harapan: kosong=0; tiga_hari=3; libur_1=5 (1 hari kosong dimaafkan); libur_2=4 (kosong kedua dalam 7 hari memutus)
 do $$
-declare r text := ''; v_sid uuid := '220b4df2-ba65-4283-82f8-e6bfbf5b15f2'; s record;
+declare r text := ''; v_sid uuid := (select id from auth.users where email = 'siswa.uji@ssw.invalid'); s record;
   wib date := (now() at time zone 'Asia/Jakarta')::date;
 begin
   delete from daily_stats where user_id = v_sid;

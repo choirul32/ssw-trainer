@@ -1,6 +1,6 @@
 -- Uji X.04. Di-rollback; hasil di pesan "HASIL: ...". Harapan: siswa_daftar=ditolak; siswa_set=ditolak; siswa_terbit=ditolak
 do $$
-declare r text := ''; v_sid uuid := '220b4df2-ba65-4283-82f8-e6bfbf5b15f2';
+declare r text := ''; v_sid uuid := (select id from auth.users where email = 'siswa.uji@ssw.invalid');
 begin
   perform set_config('request.jwt.claims', json_build_object('sub', v_sid, 'role','authenticated')::text, true);
   set local role authenticated;

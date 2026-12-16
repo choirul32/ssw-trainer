@@ -1,7 +1,7 @@
 -- Uji X.08 / X.09. Selalu di-rollback; hasil di pesan "HASIL: ...".
 -- Harapan: resume_sama=true; kunci_tersembunyi=true; sisa_ok=true; dijawab=1; telat=ditolak; baru_beda=true
 do $$
-declare r text := ''; v_sec uuid; v_pg uuid; v_q uuid; v_sid uuid := '220b4df2-ba65-4283-82f8-e6bfbf5b15f2';
+declare r text := ''; v_sec uuid; v_pg uuid; v_q uuid; v_sid uuid := (select id from auth.users where email = 'siswa.uji@ssw.invalid');
   a1 uuid; a2 uuid; a3 uuid; k record; st record;
 begin
   select sector_id into v_sec from packages limit 1;

@@ -2,7 +2,7 @@
 -- Harapan: skor=2; selesai_lagi=ditolak; interval=1:1,2:3,3:7,4:12,5:19,5:19; salah_kotak=1;
 --          streak_libur_ke2_setelah_7hari=9; streak_libur_ke2_dalam_6hari=6; wib_tengah_malam=true
 do $$
-declare r text := ''; v_sid uuid := '220b4df2-ba65-4283-82f8-e6bfbf5b15f2'; v_sec uuid; v_pg uuid;
+declare r text := ''; v_sid uuid := (select id from auth.users where email = 'siswa.uji@ssw.invalid'); v_sec uuid; v_pg uuid;
   q1 uuid; q2 uuid; q3 uuid; at uuid; sk int; t uuid; a record; s record; i int;
   wib date := (now() at time zone 'Asia/Jakarta')::date;
 begin

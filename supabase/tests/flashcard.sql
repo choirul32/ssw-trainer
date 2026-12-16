@@ -1,23 +1,24 @@
 -- Uji X.22 + X.24. Selalu di-rollback; hasil di pesan "HASIL: ...".
 -- Harapan: opsi=4; benar_kotak=1; benar_jadwal=besok; benar2_kotak=2; salah_kotak=1; tidak_muncul_lagi=true; anon=ditolak
 do $$
-declare r text := ''; v_sid uuid := '220b4df2-ba65-4283-82f8-e6bfbf5b15f2';
-  t1 uuid; t2 uuid; c record; a record; n int; wib date := (now() at time zone 'Asia/Jakarta')::date;
+declare r text := ''; v_sid uuid := (select id from auth.users where email = 'siswa.uji@ssw.invalid');
+  t1 uuid; t2 uuid; v_sec uuid; c record; a record; n int; wib date := (now() at time zone 'Asia/Jakarta')::date;
 begin
   update profiles set aktif_sampai = now() + interval '1 day' where id = v_sid;  -- akun uji butuh masa aktif
-  insert into terms (kanji, furigana, arti_id, kategori, published) values ('[TES]一', 'いち', 'satu', 'tes', true) returning id into t1;
-  insert into terms (kanji, arti_id, kategori, published) values ('[TES]二', 'dua', 'tes', true);
-  insert into terms (kanji, arti_id, kategori, published) values ('[TES]三', 'tiga', 'tes', true);
-  insert into terms (kanji, arti_id, kategori, published) values ('[TES]四', 'empat', 'tes', true);
+  insert into sectors (nama, urutan) values ('[TES]sektor', 999) returning id into v_sec;  -- sektor uji: kartu tes tidak tenggelam di istilah asli
+  insert into terms (kanji, furigana, arti_id, kategori, published, sector_id) values ('[TES]一', 'いち', 'satu', 'tes', true, v_sec) returning id into t1;
+  insert into terms (kanji, arti_id, kategori, published, sector_id) values ('[TES]二', 'dua', 'tes', true, v_sec);
+  insert into terms (kanji, arti_id, kategori, published, sector_id) values ('[TES]三', 'tiga', 'tes', true, v_sec);
+  insert into terms (kanji, arti_id, kategori, published, sector_id) values ('[TES]四', 'empat', 'tes', true, v_sec);
 
   perform set_config('request.jwt.claims', json_build_object('sub', v_sid, 'role','authenticated')::text, true);
   set local role authenticated;
 
-  select * into c from next_cards(100) where kanji = '[TES]一';
+  select * into c from next_cards(100, v_sec) where kanji = '[TES]一';
   r := r || 'opsi=' || jsonb_array_length(c.opsi) || '; ';
   select * into a from answer_card(t1, 'satu');
   r := r || 'benar_kotak=' || a.kotak || '; benar_jadwal=' || (a.jatuh_tempo - wib) || 'hari; ';
-  select count(*) into n from next_cards(100) where kanji = '[TES]一'; r := r || 'tidak_muncul_lagi=' || (n = 0) || '; ';
+  select count(*) into n from next_cards(100, v_sec) where kanji = '[TES]一'; r := r || 'tidak_muncul_lagi=' || (n = 0) || '; ';
   reset role;
   update card_states set jatuh_tempo = wib where user_id = v_sid and term_id = t1;
   set local role authenticated;

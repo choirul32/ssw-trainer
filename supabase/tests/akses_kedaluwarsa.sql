@@ -1,7 +1,7 @@
 -- Uji A06.05 / A15.05 / A06.10. Selalu di-rollback; hasil di pesan "HASIL: ...".
 -- Harapan: expired_paid_q=0; expired_start=ditolak; active_paid_q=1; touch_ok=true; touch_wrong=false; touch_killed=false
 do $$
-declare r text := ''; n int; v_sec uuid; v_pg uuid; v_sid uuid := '220b4df2-ba65-4283-82f8-e6bfbf5b15f2'; v_s uuid := gen_random_uuid(); b boolean;
+declare r text := ''; n int; v_sec uuid; v_pg uuid; v_sid uuid := (select id from auth.users where email = 'siswa.uji@ssw.invalid'); v_s uuid := gen_random_uuid(); b boolean;
 begin
   select sector_id into v_sec from packages limit 1;
   insert into packages (sector_id, judul, urutan, gratis, published) values (v_sec, '[TES] berbayar', 99, false, true) returning id into v_pg;

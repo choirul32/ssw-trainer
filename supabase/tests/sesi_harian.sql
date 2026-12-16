@@ -2,7 +2,7 @@
 -- Harapan: jumlah=10 (atau semua soal bila <10); lanjut=true (panggilan kedua memakai sesi yang sama);
 -- jawab_ok=true; luar_sesi=ditolak
 do $$
-declare r text := ''; v_sid uuid := '220b4df2-ba65-4283-82f8-e6bfbf5b15f2'; a uuid; a2 uuid; q uuid; q_luar uuid; n int;
+declare r text := ''; v_sid uuid := (select id from auth.users where email = 'siswa.uji@ssw.invalid'); a uuid; a2 uuid; q uuid; q_luar uuid; n int;
 begin
   update profiles set aktif_sampai = now() + interval '1 day' where id = v_sid;  -- akun uji butuh masa aktif
   delete from attempts where user_id = v_sid and mode = 'harian';

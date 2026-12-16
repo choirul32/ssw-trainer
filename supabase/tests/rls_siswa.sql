@@ -1,11 +1,11 @@
 -- Uji RLS + alur penilaian sebagai siswa uji (A04.05, A07.02). Aman dijalankan ulang:
 -- selalu di-rollback lewat raise exception di akhir; hasil ada di pesan "HASIL: ...".
--- Harapan: keys_visible=0; questions_visible=3; direct_insert=blocked; direct_attempt=blocked;
+-- Harapan: keys_visible=0; questions_visible=jumlah soal terbit (63 per 2026-12-16); direct_insert=blocked; direct_attempt=blocked;
 -- self_promote_rows=0; self_extend_rows=0; bad_choice=pilihan tidak valid;
 -- answer=(benar true, kunci 0); resubmit=soal sudah dijawab; skor=1; after_finish=attempt sudah selesai
--- Ganti v_sid dengan id profil siswa uji bila berbeda.
+-- v_sid diambil dari email siswa uji (siswa.uji@ssw.invalid).
 do $$
-declare r text := ''; n int; v_att uuid; v_q uuid; v_pk uuid; res record; v_sid uuid := '220b4df2-ba65-4283-82f8-e6bfbf5b15f2';
+declare r text := ''; n int; v_att uuid; v_q uuid; v_pk uuid; res record; v_sid uuid := (select id from auth.users where email = 'siswa.uji@ssw.invalid');
 begin
   perform set_config('request.jwt.claims', json_build_object('sub', v_sid, 'role','authenticated')::text, true);
   set local role authenticated;
