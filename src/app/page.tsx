@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { btnPrimary, btnSecondary, Icon, Tunas } from "@/components/ui";
+import { createClient } from "@/lib/supabase/server";
 
-export default function Home() {
+export default async function Home() {
   const wa = process.env.NEXT_PUBLIC_ADMIN_WA ?? "";
+  // Jumlah soal coba mengikuti paket gratis yang terbit (maks 20, trial_questions).
+  const { data } = await (await createClient()).rpc("trial_questions");
+  const jumlah = Array.isArray(data) ? data.length : 0;
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
       <div className="flex flex-1 flex-col justify-center gap-gutter-xl px-page-margin py-gutter-xl">
@@ -15,7 +19,7 @@ export default function Home() {
         </div>
         <div className="flex flex-col gap-gutter-md">
           <Link href="/coba" className={btnPrimary}>
-            <Icon name="play_arrow" className="text-[20px]" /> Coba 20 soal gratis
+            <Icon name="play_arrow" className="text-[20px]" /> Coba {jumlah > 0 ? `${jumlah} ` : ""}soal gratis
           </Link>
           <Link href="/login" className={btnSecondary}>
             <Icon name="login" className="text-[20px]" /> Masuk

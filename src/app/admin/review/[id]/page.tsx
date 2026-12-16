@@ -51,7 +51,7 @@ export default async function ReviewPaket({ params }: { params: Promise<{ id: st
           <input type="hidden" name="paket" value={id} />
           <input type="hidden" name="gratis" value={pk.gratis ? "0" : "1"} />
           <p className={`text-body-md ${muted}`}>
-            {pk.gratis ? "Paket ini dipakai untuk coba gratis (20 soal terbit pertama)." : "Paket biasa. Coba gratis memakai paket bertanda gratis."}
+            {pk.gratis ? "Paket ini dipakai untuk coba gratis (maks. 20 soal terbit pertama)." : "Paket biasa. Coba gratis memakai paket bertanda gratis."}
           </p>
           <SubmitButton className={btnSecondary}>{pk.gratis ? "Hapus tanda gratis" : "Tandai paket gratis"}</SubmitButton>
         </form>
