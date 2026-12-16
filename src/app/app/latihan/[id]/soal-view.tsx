@@ -31,8 +31,14 @@ export default function SoalView({
         </p>
         {gambar && (
           // Diagram soal (SVG di Storage); latar putih tetap agar terbaca di mode gelap.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={gambar} alt="Gambar soal" className="w-full max-w-sm self-center rounded-md bg-white" loading="lazy" />
+          // Ketuk = buka ukuran penuh (teks kecil di diagram bisa di-zoom di HP 360 px).
+          <a href={gambar} target="_blank" rel="noopener" className="flex flex-col items-center gap-gutter-xs self-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={gambar} alt="Gambar soal" className="w-full max-w-sm rounded-md bg-white" loading="lazy" />
+            <span className={`inline-flex items-center gap-gutter-xs font-label text-label-sm ${redup}`}>
+              <Icon name="zoom_in" className="text-[16px]" /> Ketuk gambar untuk memperbesar
+            </span>
+          </a>
         )}
         {terjemahan && (
           <>
