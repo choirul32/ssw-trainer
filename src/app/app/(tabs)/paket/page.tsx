@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { Icon } from "@/components/ui";
+import ThemeToggle from "@/components/theme-toggle";
 
 export default async function PaketPage() {
   const supabase = await createClient();
@@ -32,9 +33,12 @@ export default async function PaketPage() {
 
   return (
     <>
-      <header className="flex flex-col gap-gutter-xs">
-        <h1 className="font-headline text-headline-lg">Paket materi</h1>
-        <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Ujian SSW · Tokutei Ginou</p>
+      <header className="flex items-start justify-between gap-gutter-sm">
+        <div className="flex flex-col gap-gutter-xs">
+          <h1 className="font-headline text-headline-lg">Paket materi</h1>
+          <p className="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Ujian SSW · Tokutei Ginou</p>
+        </div>
+        <ThemeToggle />
       </header>
       <main className="flex flex-col gap-gutter-md">
         {paket?.length ? (
@@ -57,14 +61,21 @@ export default async function PaketPage() {
                 href={`/app/latihan/${p.id}`}
                 className="flex flex-col gap-gutter-sm rounded-lg border-2 border-b-4 border-light-outline-variant border-b-light-outline-shade bg-light-surface-container-lowest p-gutter-lg transition-all duration-150 hover:bg-light-surface-container-low active:translate-y-[2px] active:border-b-2 dark:border-dark-outline-variant dark:border-b-dark-outline-shade dark:bg-dark-surface-container-lowest dark:hover:bg-dark-surface-container-low"
               >
-                <span className="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                  {n} soal{p.gratis ? " · Gratis" : ""}
-                  {terakhir.has(p.id) ? ` · Skor terakhir ${terakhir.get(p.id)}/${n}` : " · Belum dicoba"}
-                  {saran?.id === p.id ? " · Disarankan berikutnya" : ""}
+                <span className="flex items-center justify-between gap-gutter-sm font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <span className={`inline-flex items-center gap-gutter-xs ${terakhir.has(p.id) ? "text-light-primary dark:text-dark-primary" : ""}`}>
+                    {terakhir.has(p.id) && <Icon name="check_circle" className="text-[16px]" />}
+                    {terakhir.has(p.id) ? `Skor terakhir ${terakhir.get(p.id)}/${n}` : "Belum dicoba"}
+                  </span>
+                  <span>{n} soal{p.gratis ? " · Gratis" : ""}{saran?.id === p.id ? " · Disarankan" : ""}</span>
                 </span>
                 <h2 className="font-title text-title-md">{p.judul}</h2>
+                {terakhir.has(p.id) && n > 0 && (
+                  <span role="progressbar" aria-label="Skor terakhir" aria-valuenow={Math.round((terakhir.get(p.id)! / n) * 100)} aria-valuemin={0} aria-valuemax={100} className="h-3 overflow-hidden rounded-full bg-light-surface-container dark:bg-dark-surface-container">
+                    <span className="block h-full rounded-full bg-light-primary dark:bg-dark-primary" style={{ width: `${Math.round((terakhir.get(p.id)! / n) * 100)}%` }} />
+                  </span>
+                )}
                 <span className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary dark:text-dark-primary">
-                  <Icon name="play_arrow" className="text-[20px]" /> Mulai latihan
+                  <Icon name="play_arrow" className="text-[20px]" /> {terakhir.has(p.id) ? "Ulangi latihan" : "Mulai latihan"}
                 </span>
               </Link>
               <Link href={`/app/simulasi/${p.id}`} className="inline-flex min-h-touch-min items-center gap-gutter-xs px-gutter-sm font-label text-label-md text-light-primary dark:text-dark-primary">

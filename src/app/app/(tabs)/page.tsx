@@ -108,11 +108,11 @@ export default async function HariIni() {
       {h && (
         <section aria-label="Statistik" className="grid animate-muncul grid-cols-2 items-stretch gap-gutter-md" style={{ animationDelay: "200ms" }}>
           <article className={`${card} flex flex-col justify-between gap-gutter-xs`}>
-            <span className={`font-label text-label-sm ${muted}`}>Akurasi kemarin</span>
+            <span className={`inline-flex items-center gap-gutter-xs font-label text-label-sm ${muted}`}><Icon name="trophy_target" className="text-[16px]" /> Akurasi kemarin</span>
             <p className="font-headline text-headline-md tabular-nums">{akurasi === null ? "–" : `${akurasi}%`}</p>
           </article>
           <article className={`${card} flex flex-col justify-between gap-gutter-xs`}>
-            <span className={`font-label text-label-sm ${muted}`}>Target tercapai</span>
+            <span className={`inline-flex items-center gap-gutter-xs font-label text-label-sm ${muted}`}><Icon name="today" className="text-[16px]" /> Target tercapai</span>
             <p className="font-headline text-headline-md tabular-nums">{tercapai} dari 7 hari</p>
           </article>
         </section>

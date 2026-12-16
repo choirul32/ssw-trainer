@@ -1,5 +1,6 @@
 "use client";
 
+import ThemeToggle from "@/components/theme-toggle";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { btnPrimary, btnSecondary, card, ErrorNote, Icon, Konfeti } from "@/components/ui";
@@ -83,7 +84,7 @@ export default function KartuView({ awal, error: errAwal }: { awal: Kartu[]; err
       <header className="flex items-center justify-between gap-gutter-sm">
         {back}
         <span className="font-title text-title-md tabular-nums">Kartu {i + 1}/{awal.length}</span>
-        <span className="min-w-touch-min" />
+        <ThemeToggle />
       </header>
 
       <main className="flex flex-1 flex-col gap-gutter-md">

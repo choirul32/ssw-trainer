@@ -156,3 +156,6 @@ rt { font-size: 11px; line-height: 14px; font-weight: 500; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Pengaturan akun: sembunyikan furigana (kelas dipasang di <html>). */
+.no-furigana rt { display: none; }

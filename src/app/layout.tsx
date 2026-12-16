@@ -23,7 +23,7 @@ export const viewport: Viewport = {
 };
 
 // Pasang tema sebelum render pertama (hindari kedip): pilihan tersimpan, kalau belum ada ikut perangkat.
-const THEME_INIT = `try{var t=localStorage.getItem("ssw-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}`;
+const THEME_INIT = `try{var t=localStorage.getItem("ssw-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}try{if(localStorage.getItem("ssw-furigana")==="off")document.documentElement.classList.add("no-furigana")}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
