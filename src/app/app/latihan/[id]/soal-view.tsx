@@ -9,9 +9,10 @@ const huruf = (n: number) => String.fromCharCode(65 + n);
 
 // Tampilan satu soal (tanpa state server) supaya bisa diuji visual dan dipakai ulang oleh mode Simulasi.
 export default function SoalView({
-  teks, opsi, terjemahan, tampilTerjemahan, onToggleTerjemahan, hasil, pilih, disabled, menunggu = false, onPilih,
+  teks, gambar, opsi, terjemahan, tampilTerjemahan, onToggleTerjemahan, hasil, pilih, disabled, menunggu = false, onPilih,
 }: {
   teks: string;
+  gambar?: string | null;
   opsi: string[];
   terjemahan?: Terjemahan | null;
   tampilTerjemahan: boolean;
@@ -28,6 +29,17 @@ export default function SoalView({
         <p lang="ja" className="font-jp text-jp-question">
           <Furigana text={teks} />
         </p>
+        {gambar && (
+          // Diagram soal (SVG di Storage); latar putih tetap agar terbaca di mode gelap.
+          // Ketuk = buka ukuran penuh (teks kecil di diagram bisa di-zoom di HP 360 px).
+          <a href={gambar} target="_blank" rel="noopener" className="flex flex-col items-center gap-gutter-xs self-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={gambar} alt="Gambar soal" className="w-full max-w-sm rounded-md bg-white" loading="lazy" />
+            <span className={`inline-flex items-center gap-gutter-xs font-label text-label-sm ${redup}`}>
+              <Icon name="zoom_in" className="text-[16px]" /> Ketuk gambar untuk memperbesar
+            </span>
+          </a>
+        )}
         {terjemahan && (
           <>
             <button

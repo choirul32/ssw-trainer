@@ -1,0 +1,3137 @@
+{
+ "sektor": "畜産業",
+ "paket": [
+  {
+   "judul": "Paket 1: Dasar Peternakan & Sapi Perah",
+   "gratis": true
+  },
+  {
+   "judul": "Paket 2: Reproduksi Sapi & Peternakan Babi",
+   "gratis": false
+  },
+  {
+   "judul": "Paket 3: Ayam Petelur/Pedaging & Pakan",
+   "gratis": false
+  },
+  {
+   "judul": "Paket 4: Soal Hitungan & Penyakit Menular",
+   "gratis": false
+  },
+  {
+   "judul": "Paket 5: Mesin, Keselamatan Kerja & UU Ketenagakerjaan",
+   "gratis": false
+  }
+ ],
+ "soal": [
+  {
+   "paket": 1,
+   "urutan": 1,
+   "teks": "牛[うし]の体尺測定[たいしゃくそくてい]において、図[ず]の①②③の名称[めいしょう]の正[ただ]しい組[く]み合[あ]わせはどれか。",
+   "opsi": [
+    "①体長[たいちょう]　②体高[たいこう]　③十字部高[じゅうじぶこう]",
+    "①体高[たいこう]　②体長[たいちょう]　③十字部高[じゅうじぶこう]",
+    "①十字部高[じゅうじぶこう]　②体高[たいこう]　③体長[たいちょう]",
+    "①胸囲[きょうい]　②体長[たいちょう]　③体高[たいこう]"
+   ],
+   "kunci": 0,
+   "penjelasan": "① menghubungkan ujung bahu ke ujung tulang duduk disebut 体長 (panjang badan). ② adalah 体高 (tinggi gumba), dan ③ adalah 十字部高 (tinggi pinggul).",
+   "gambar": "https://jgkqlkocystdiitulcyn.supabase.co/storage/v1/object/public/gambar-soal/tg2/sapi-ukur.svg",
+   "terj_teks": "Pada pengukuran tubuh sapi, manakah kombinasi nama yang benar untuk ①②③ pada gambar?",
+   "terj_opsi": [
+    "① panjang badan　② tinggi pundak　③ tinggi pinggul",
+    "① tinggi pundak　② panjang badan　③ tinggi pinggul",
+    "① tinggi pinggul　② tinggi pundak　③ panjang badan",
+    "① lingkar dada　② panjang badan　③ tinggi pundak"
+   ]
+  },
+  {
+   "paket": 1,
+   "urutan": 2,
+   "teks": "搾乳作業[さくにゅうさぎょう]において、乳房炎[にゅうぼうえん]の早期発見[そうきはっけん]のために最初[さいしょ]に行[おこな]う作業[さぎょう]はどれか。",
+   "opsi": [
+    "過搾乳[かさくにゅう]",
+    "前搾[まえしぼ]り",
+    "乾乳[かんにゅう]",
+    "除角[じょかく]"
+   ],
+   "kunci": 1,
+   "penjelasan": "前搾り (pemerahan awal) dilakukan sebelum memasang mesin perah untuk mengecek gumpalan susu tanda mastitis.",
+   "gambar": null,
+   "terj_teks": "Dalam pekerjaan pemerahan, pekerjaan apa yang dilakukan pertama untuk mendeteksi mastitis (radang ambing) sejak dini?",
+   "terj_opsi": [
+    "Pemerahan berlebihan",
+    "Pemerahan awal (memerah beberapa pancaran susu pertama)",
+    "Pengeringan susu (masa kering kandang)",
+    "Pemotongan tanduk"
+   ]
+  },
+  {
+   "paket": 1,
+   "urutan": 3,
+   "teks": "【○×問題[もんだい]】搾乳後[さくにゅうご]の生乳[せいにゅう]は、細菌[さいきん]の繁殖[はんしょく]を防[ふせ]ぐためバルククーラーで4℃以下[いか]に急速冷却[きゅうそくれいきゃく]する。",
+   "opsi": [
+    "○",
+    "×"
+   ],
+   "kunci": 0,
+   "penjelasan": "BENAR (○). Susu segar harus segera didinginkan di bawah 4°C di bulk cooler agar bakteri tidak berkembang biak.",
+   "gambar": null,
+   "terj_teks": "[Benar/Salah] Susu segar setelah diperah didinginkan dengan cepat sampai 4℃ atau kurang di bulk cooler untuk mencegah perkembangbiakan bakteri.",
+   "terj_opsi": [
+    "Benar",
+    "Salah"
+   ]
+  },
+  {
+   "paket": 1,
+   "urutan": 4,
+   "teks": "乳牛[にゅうぎゅう]の分娩前[ぶんべんまえ]に搾乳[さくにゅう]を停止[ていし]する「乾乳期[かんにゅうき]」の標準的[ひょうじゅんてき]な期間[きかん]はどれか。",
+   "opsi": [
+    "分娩前[ぶんべんまえ]10日間[とおかかん]",
+    "分娩前[ぶんべんまえ]30日間[にちかん]",
+    "分娩前[ぶんべんまえ]60日間[にちかん]",
+    "分娩前[ぶんべんまえ]150日間[にちかん]"
+   ],
+   "kunci": 2,
+   "penjelasan": "Masa kering kandang (乾乳期) standar sapi perah adalah sekitar 60 hari sebelum melahirkan untuk mengistirahatkan ambing dan memulihkan nutrisi.",
+   "gambar": null,
+   "terj_teks": "Berapa lama periode standar \"masa kering\" (pemerahan dihentikan sebelum melahirkan) pada sapi perah?",
+   "terj_opsi": [
+    "10 hari sebelum melahirkan",
+    "30 hari sebelum melahirkan",
+    "60 hari sebelum melahirkan",
+    "150 hari sebelum melahirkan"
+   ]
+  },
+  {
+   "paket": 1,
+   "urutan": 5,
+   "teks": "反芻動物[はんすうどうぶつ]である牛[うし]の4つの胃[い]のうち、微生物[びせいぶつ]による発酵[はっこう]が行[おこな]われる最大[さいだい]の胃[い]はどれか。",
+   "opsi": [
+    "第一胃[だいいちい]（ルーメン）",
+    "第二胃[だいにい]（ハチノス）",
+    "第三胃[だいさんい]（センマイ）",
+    "第四胃[だいよんい]（ギアラ）"
+   ],
+   "kunci": 0,
+   "penjelasan": "第一胃 (Rumen) adalah lambung terbesar tempat mikroorganisme memfermentasi serat kasar (selulosa).",
+   "gambar": null,
+   "terj_teks": "Dari empat lambung sapi (hewan ruminansia), lambung terbesar tempat terjadinya fermentasi oleh mikroba adalah yang mana?",
+   "terj_opsi": [
+    "Lambung pertama (rumen)",
+    "Lambung kedua (retikulum/hachinosu)",
+    "Lambung ketiga (omasum/sensai)",
+    "Lambung keempat (abomasum/giara)"
+   ]
+  },
+  {
+   "paket": 1,
+   "urutan": 6,
+   "teks": "【○×問題[もんだい]】搾乳後[さくにゅうご]に行[おこな]うポストディッピングは、乳頭口[にゅうとうこう]からの細菌侵入[さいきんしんにゅう]を防[ふせ]ぐ効果[こうか]がある。",
+   "opsi": [
+    "○",
+    "×"
+   ],
+   "kunci": 0,
+   "penjelasan": "BENAR (○). Post-dipping menutup dan mendisinfeksi lubang puting yang masih terbuka setelah pemerahan.",
+   "gambar": null,
+   "terj_teks": "[Benar/Salah] Post-dipping yang dilakukan setelah pemerahan efektif mencegah bakteri masuk melalui lubang puting.",
+   "terj_opsi": [
+    "Benar",
+    "Salah"
+   ]
+  },
+  {
+   "paket": 1,
+   "urutan": 7,
+   "teks": "乳脂肪分[にゅうしぼうぶん]や無脂乳固形分[むしにゅうこけいぶん]が高[たか]く、茶褐色[ちゃかっしょく]の体毛[たいもう]をもつ乳牛[にゅうぎゅう]の品種[ひんしゅ]はどれか。",
+   "opsi": [
+    "ホルスタイン種[しゅ]",
+    "ジャージー種[しゅ]",
+    "黒毛和種[くろげわしゅ]",
+    "ランドレース種[しゅ]"
+   ],
+   "kunci": 1,
+   "penjelasan": "ジャージー種 (Sapi Jersey) berwarna cokelat dan menghasilkan susu dengan kadar lemak serta padatan susu tinggi.",
+   "gambar": null,
+   "terj_teks": "Sapi perah jenis apa yang kadar lemak susu dan padatan bukan lemaknya tinggi serta berbulu cokelat kemerahan?",
+   "terj_opsi": [
+    "Sapi Holstein",
+    "Sapi Jersey",
+    "Sapi Wagyu hitam (Kuroge Washu)",
+    "Babi Landrace"
+   ]
+  },
+  {
+   "paket": 1,
+   "urutan": 8,
+   "teks": "子牛[こうし]の出生直後[しゅっしょうちょくご]に初乳[しょにゅう]を飲[の]ませる最[もっと]も重要[じゅうよう]な理由[りゆう]はどれか。",
+   "opsi": [
+    "免疫[めんえき]グロブリン（抗体[こうたい]）を吸収[きゅうしゅう]させるため",
+    "すぐに草[くさ]を食[た]べられるようにするため",
+    "角[つの]を早[はや]く生[は]やすため",
+    "体温[たいおん]を下[さ]げるため"
+   ],
+   "kunci": 0,
+   "penjelasan": "Kolostrum (初乳) kaya akan imunoglobulin (antibodi) yang hanya dapat diserap usus pedet dalam 24 jam pertama kelahiran.",
+   "gambar": null,
+   "terj_teks": "Apa alasan terpenting memberi kolostrum (susu pertama) kepada anak sapi segera setelah lahir?",
+   "terj_opsi": [
+    "Agar menyerap imunoglobulin (antibodi)",
+    "Agar bisa segera makan rumput",
+    "Agar tanduk cepat tumbuh",
+    "Agar suhu tubuh turun"
+   ]
+  },
+  {
+   "paket": 1,
+   "urutan": 9,
+   "teks": "【○×問題[もんだい]】牛[うし]の真後[まうし]ろは視野[しや]の死角[しかく]になっているため、声[こえ]をかけずに突然[とつぜん]近[ちか]づくと蹴[け]られる危険[きけん]がある。",
+   "opsi": [
+    "○",
+    "×"
+   ],
+   "kunci": 0,
+   "penjelasan": "BENAR (○). Tepat di belakang sapi adalah blind spot (死角). Selalu panggil dengan tenang dari samping sebelum mendekat.",
+   "gambar": null,
+   "terj_teks": "[Benar/Salah] Tepat di belakang sapi adalah titik buta penglihatannya, sehingga jika mendekat tiba-tiba tanpa bersuara, ada bahaya ditendang.",
+   "terj_opsi": [
+    "Benar",
+    "Salah"
+   ]
+  },
+  {
+   "paket": 1,
+   "urutan": 10,
+   "teks": "牛[うし]の第一胃内[だいいちいない]にガスが異常[いじょう]にたまり、左[ひだり]わき腹[ばら]が大[おお]きく膨[ふく]らむ病気[びょうき]はどれか。",
+   "opsi": [
+    "乳房炎[にゅうぼうえん]",
+    "鼓脹症[こちょうしょう]",
+    "蹄病[ていびょう]",
+    "豚丹毒[とんたんどく]"
+   ],
+   "kunci": 1,
+   "penjelasan": "鼓脹症 (Bloat/kembung) ditandai pembengkakan rumen di sisi kiri akibat penumpukan gas fermentasi.",
+   "gambar": null,
+   "terj_teks": "Penyakit apa yang menyebabkan gas menumpuk berlebihan di dalam rumen sapi sehingga perut bagian kiri membesar?",
+   "terj_opsi": [
+    "Mastitis (radang ambing)",
+    "Kembung (bloat)",
+    "Penyakit kuku",
+    "Erisipelas babi"
+   ]
+  },
+  {
+   "paket": 1,
+   "urutan": 11,
+   "teks": "牛[うし]トレーサビリティ法[ほう]に基[もと]づき、子牛[こうし]の両耳[りょうみみ]に装着[そうちゃく]するものはどれか。",
+   "opsi": [
+    "首輪[くびわ]",
+    "耳標[じひょう]",
+    "鼻輪[はなわ]",
+    "脚帯[きゃくたい]"
+   ],
+   "kunci": 1,
+   "penjelasan": "耳標 (Ear tag) berisi 10 digit nomor identifikasi individu wajib dipasang di kedua telinga sapi.",
+   "gambar": null,
+   "terj_teks": "Berdasarkan Undang-Undang Ketertelusuran Sapi, apa yang dipasang pada kedua telinga anak sapi?",
+   "terj_opsi": [
+    "Kalung leher",
+    "Tanda telinga (ear tag)",
+    "Cincin hidung",
+    "Pita kaki"
+   ]
+  },
+  {
+   "paket": 1,
+   "urutan": 12,
+   "teks": "【○×問題[もんだい]】乳牛[にゅうぎゅう]は暑熱[しょねつ]に強[つよ]く、寒[さむ]さに非常[ひじょう]に弱[よわ]い動物[どうぶつ]である。",
+   "opsi": [
+    "○",
+    "×"
+   ],
+   "kunci": 1,
+   "penjelasan": "SALAH (×). Sapi perah (Holstein) tahan dingin tetapi sangat rentan terhadap stres panas (暑熱ストレス) di atas 25°C.",
+   "gambar": null,
+   "terj_teks": "[Benar/Salah] Sapi perah adalah hewan yang tahan panas dan sangat lemah terhadap dingin.",
+   "terj_opsi": [
+    "Benar",
+    "Salah"
+   ]
+  },
+  {
+   "paket": 2,
+   "urutan": 1,
+   "teks": "牛[うし]の分娩間隔[ぶんべんかんかく]を計算[けいさん]する式[しき]として正[ただ]しいものはどれか。",
+   "opsi": [
+    "妊娠期間[にんしんきかん] － 空胎日数[くうたいにっすう]",
+    "空胎日数[くうたいにっすう] ＋ 妊娠期間[にんしんきかん]",
+    "乾乳期間[かんにゅうきかん] ＋ 哺乳期間[ほにゅうきかん]",
+    "発情周期[はつじょうしゅうき] × 12"
+   ],
+   "kunci": 1,
+   "penjelasan": "分娩間隔 (Calving Interval) = 空胎日数 (hari kosong) + 妊娠期間 (masa bunting ±280 hari).",
+   "gambar": null,
+   "terj_teks": "Manakah rumus yang benar untuk menghitung selang beranak sapi?",
+   "terj_opsi": [
+    "Masa kebuntingan − hari kosong",
+    "Hari kosong + masa kebuntingan",
+    "Masa kering + masa menyusui",
+    "Siklus birahi × 12"
+   ]
+  },
+  {
+   "paket": 2,
+   "urutan": 2,
+   "teks": "豚[ぶた]の平均的[へいきんてき]な妊娠期間[にんしんきかん]として正[ただ]しいものはどれか。",
+   "opsi": [
+    "約[やく]60日[にち]",
+    "約[やく]114日[にち]（3か月[げつ]3週間[しゅうかん]3日[にち]）",
+    "約[やく]210日[とおか]",
+    "約[やく]280日[にち]"
+   ],
+   "kunci": 1,
+   "penjelasan": "Masa kebuntingan babi (豚の妊娠期間) terkenal dengan rumus \"3 bulan 3 minggu 3 hari\" yaitu sekitar 114 hari.",
+   "gambar": null,
+   "terj_teks": "Manakah yang benar sebagai rata-rata masa kebuntingan babi?",
+   "terj_opsi": [
+    "Sekitar 60 hari",
+    "Sekitar 114 hari (3 bulan 3 minggu 3 hari)",
+    "Sekitar 210 hari",
+    "Sekitar 280 hari"
+   ]
+  },
+  {
+   "paket": 2,
+   "urutan": 3,
+   "teks": "生後[せいご]3日目[みっかめ]ごろの子豚[こぶた]に貧血予防[ひんけつよぼう]のために投与[とうよ]する成分[せいぶん]はどれか。",
+   "opsi": [
+    "鉄剤[てつざい]",
+    "カルシウム剤[ざい]",
+    "ビタミンD",
+    "消石灰[しょうせっかい]"
+   ],
+   "kunci": 0,
+   "penjelasan": "Anak babi lahir dengan cadangan zat besi rendah dan susu induk sedikit zat besi, sehingga wajib diberi 鉄剤 (zat besi) hari ke-3.",
+   "gambar": null,
+   "terj_teks": "Zat apa yang diberikan kepada anak babi sekitar hari ke-3 setelah lahir untuk mencegah anemia?",
+   "terj_opsi": [
+    "Suplemen zat besi",
+    "Suplemen kalsium",
+    "Vitamin D",
+    "Kapur tohor"
+   ]
+  },
+  {
+   "paket": 2,
+   "urutan": 4,
+   "teks": "【○×問題[もんだい]】養豚[ようとん]において、分娩柵[ぶんべんさく]を使用[しよう]する主[おも]な目的[もくてき]は、母豚[ぼとん]による子豚[こぶた]の圧死[あっし]を防[ふせ]ぐことである。",
+   "opsi": [
+    "○",
+    "×"
+   ],
+   "kunci": 0,
+   "penjelasan": "BENAR (○). Farrowing crate (分娩柵) membatasi gerakan mendadak induk babi agar anak babi tidak tertindih (圧死).",
+   "gambar": null,
+   "terj_teks": "[Benar/Salah] Dalam peternakan babi, tujuan utama penggunaan kandang beranak (farrowing crate) adalah mencegah anak babi tertindih mati oleh induknya.",
+   "terj_opsi": [
+    "Benar",
+    "Salah"
+   ]
+  },
+  {
+   "paket": 2,
+   "urutan": 5,
+   "teks": "日本[にほん]の肉豚生産[にくとんせいさん]で一般的[いっぱんてき]な「三元交配豚[さんげんこうはいとん]（LWD）」に使[つか]われる3品種[ひんしゅ]の組[く]み合[あ]わせはどれか。",
+   "opsi": [
+    "ランドレース × 大[おお]ヨークシャー × デュロック",
+    "黒毛和種[くろげわしゅ] × ホルスタイン × ジャージー",
+    "白色[はくしょく]レグホーン × ブロイラー × デュロック",
+    "バークシャー × 中[ちゅう]ヨークシャー × 黒毛和種[くろげわしゅ]"
+   ],
+   "kunci": 0,
+   "penjelasan": "L = Landrace (ランドレース), W = Large White/Yorkshire (大ヨークシャー), D = Duroc (デュロック).",
+   "gambar": null,
+   "terj_teks": "Dalam produksi babi potong di Jepang, kombinasi 3 jenis ras apa yang dipakai untuk \"babi silangan tiga arah (LWD)\" yang umum?",
+   "terj_opsi": [
+    "Landrace × Yorkshire besar × Duroc",
+    "Wagyu hitam × Holstein × Jersey",
+    "Leghorn putih × Broiler × Duroc",
+    "Berkshire × Yorkshire sedang × Wagyu hitam"
+   ]
+  },
+  {
+   "paket": 2,
+   "urutan": 6,
+   "teks": "牛[うし]の発情発見[はつじょうはっけん]の最[もっと]も確実[かくじつ]なサイン（スタンディング発情[はつじょう]）はどれか。",
+   "opsi": [
+    "他[ほか]の牛[うし]に乗[の]られても逃[に]げずにじっと立[た]っている",
+    "エサを全[まった]く食[た]べなくなる",
+    "横[よこ]になって眠[ねむ]り続[つづ]ける",
+    "体温[たいおん]が35℃まで下[さ]がる"
+   ],
+   "kunci": 0,
+   "penjelasan": "Standing estrus (diam berdiri saat dinaiki sapi lain) adalah tanda paling akurat untuk menentukan waktu inseminasi buatan.",
+   "gambar": null,
+   "terj_teks": "Apa tanda paling pasti untuk mengetahui sapi sedang birahi (birahi berdiri/standing heat)?",
+   "terj_opsi": [
+    "Tetap berdiri diam tanpa lari saat dinaiki sapi lain",
+    "Sama sekali tidak mau makan",
+    "Berbaring dan tidur terus",
+    "Suhu tubuh turun sampai 35℃"
+   ]
+  },
+  {
+   "paket": 2,
+   "urutan": 7,
+   "teks": "【○×問題[もんだい]】豚[ぶた]の「尾[お]かじり」は、密飼[みつが]いや換気不良[かんきふりょう]などのストレスが原因[げんいん]で発生[はっせい]しやすい。",
+   "opsi": [
+    "○",
+    "×"
+   ],
+   "kunci": 0,
+   "penjelasan": "BENAR (○). Tail biting (尾かじり) dipicu oleh kepadatan tinggi, ventilasi buruk, atau kurangnya mainan/pengayaan lingkungan.",
+   "gambar": null,
+   "terj_teks": "[Benar/Salah] \"Menggigit ekor\" pada babi mudah terjadi akibat stres seperti kandang terlalu padat atau ventilasi buruk.",
+   "terj_opsi": [
+    "Benar",
+    "Salah"
+   ]
+  },
+  {
+   "paket": 2,
+   "urutan": 8,
+   "teks": "豚舎[とんしゃ]の衛生管理[えいせいかんり]で、群単位[ぐんたんい]で同時[どうじ]に入舎[にゅうしゃ]し、同時[どうじ]に出荷[しゅっか]して空[から]にしてから消毒[しょうどく]する方式[ほうしき]を何[なん]というか。",
+   "opsi": [
+    "オールイン・オールアウト方式[ほうしき]",
+    "フリーストール方式[ほうしき]",
+    "つなぎ飼[か]い方式[ほうしき]",
+    "放牧方式[ほうぼくほうしき]"
+   ],
+   "kunci": 0,
+   "penjelasan": "All-in All-out (オールイン・オールアウト) memutus siklus penularan penyakit antar kelompok umur babi.",
+   "gambar": null,
+   "terj_teks": "Dalam pengelolaan kebersihan kandang babi, sistem apa namanya jika ternak dimasukkan serentak per kelompok, dikirim keluar serentak sehingga kandang kosong, lalu didesinfeksi?",
+   "terj_opsi": [
+    "Sistem all-in all-out",
+    "Sistem free-stall (kandang bebas)",
+    "Sistem diikat",
+    "Sistem penggembalaan"
+   ]
+  },
+  {
+   "paket": 2,
+   "urutan": 9,
+   "teks": "子豚[こぶた]の切歯[せっし]（歯切[はぎ]り）を行[おこな]う目的[もくてき]として正[ただ]しいものはどれか。",
+   "opsi": [
+    "母豚[ぼとん]の乳房[ちぶさ]や他[ほか]の子豚[こぶた]の顔[かお]を傷[きず]つけないため",
+    "エサを食[た]べられなくするため",
+    "鳴[な]き声[ごえ]を小[ちい]さくするため",
+    "体重[たいじゅう]を減[へ]らすため"
+   ],
+   "kunci": 0,
+   "penjelasan": "Gigi taring anak babi yang tajam dipotong agar tidak melukai ambing induk saat menyusu atau melukai sesama anak babi.",
+   "gambar": null,
+   "terj_teks": "Manakah yang benar sebagai tujuan memotong gigi taring anak babi?",
+   "terj_opsi": [
+    "Agar tidak melukai ambing induk atau wajah anak babi lain",
+    "Agar tidak bisa makan pakan",
+    "Agar suara cicitnya mengecil",
+    "Agar berat badan berkurang"
+   ]
+  },
+  {
+   "paket": 2,
+   "urutan": 10,
+   "teks": "【○×問題[もんだい]】牛[うし]の凍結精液[とうけつせいえき]は、家庭用[かていよう]の冷蔵庫[れいぞうこ]（約[やく]4℃）で長期間保存[ちょうきかんほぞん]できる。",
+   "opsi": [
+    "○",
+    "×"
+   ],
+   "kunci": 1,
+   "penjelasan": "SALAH (×). Semen beku (凍結精液) harus disimpan dalam tangki nitrogen cair (液体窒素) pada suhu -196°C.",
+   "gambar": null,
+   "terj_teks": "[Benar/Salah] Semen beku sapi dapat disimpan dalam jangka panjang di kulkas rumah tangga (sekitar 4℃).",
+   "terj_opsi": [
+    "Benar",
+    "Salah"
+   ]
+  },
+  {
+   "paket": 2,
+   "urutan": 11,
+   "teks": "出生直後[しゅっしょうちょくご]の子豚[こぶた]が必要[ひつよう]とする保温箱[ほおんばこ]の適切[てきせつ]な温度[おんど]はどれか。",
+   "opsi": [
+    "約[やく]5〜10℃",
+    "約[やく]15〜18℃",
+    "約[やく]30〜32℃",
+    "約[やく]45〜50℃"
+   ],
+   "kunci": 2,
+   "penjelasan": "Anak babi baru lahir belum bisa mengatur suhu tubuh dengan baik sehingga butuh area penghangat sekitar 30–32°C.",
+   "gambar": null,
+   "terj_teks": "Berapa suhu yang tepat di dalam kotak penghangat yang dibutuhkan anak babi yang baru lahir?",
+   "terj_opsi": [
+    "Sekitar 5–10℃",
+    "Sekitar 15–18℃",
+    "Sekitar 30–32℃",
+    "Sekitar 45–50℃"
+   ]
+  },
+  {
+   "paket": 2,
+   "urutan": 12,
+   "teks": "黒毛和種[くろげわしゅ]の肥育[ひいく]において、筋肉[きんにく]の中[なか]に脂肪[しぼう]が網目状[あみめじょう]に入[はい]ることを何[なん]というか。",
+   "opsi": [
+    "脂肪交雑[しぼうこうざつ]（霜降[しもふ]り）",
+    "鼓脹症[こちょうしょう]",
+    "強制換羽[きょうせいかんう]",
+    "断尾[だんび]"
+   ],
+   "kunci": 0,
+   "penjelasan": "脂肪交雑 (Shimofuri / marbling) adalah distribusi lemak intramuskular yang menjadi ciri khas daging Wagyu.",
+   "gambar": null,
+   "terj_teks": "Pada penggemukan sapi Wagyu hitam, apa namanya lemak yang masuk ke dalam otot membentuk pola jaring (marbling)?",
+   "terj_opsi": [
+    "Marbling lemak (shimofuri)",
+    "Kembung (bloat)",
+    "Pemaksaan rontok bulu",
+    "Pemotongan ekor"
+   ]
+  },
+  {
+   "paket": 3,
+   "urutan": 1,
+   "teks": "図[ず]の鶏[にわとり]の消化器官[しょうかきかん]において、[ A ] と [ B ] に入[はい]る器官名[きかんめい]の組[く]み合[あ]わせはどれか。",
+   "opsi": [
+    "[A] そ嚢[のう]　[B] 筋胃[きんい]",
+    "[A] 筋胃[きんい]　[B] そ嚢[のう]",
+    "[A] 第一胃[だいいちい]　[B] 第四胃[だいよんい]",
+    "[A] 総排泄腔[そうはいせつこう]　[B] 卵巣[らんそう]"
+   ],
+   "kunci": 0,
+   "penjelasan": "Ayam tidak punya gigi; pakan disimpan sementara di そ嚢 (tembolok [A]), lalu dicerna enzim di 腺胃, dan digiling di 筋胃 (ampela [B]).",
+   "gambar": "https://jgkqlkocystdiitulcyn.supabase.co/storage/v1/object/public/gambar-soal/tg2/ayam-cerna.svg",
+   "terj_teks": "Pada gambar sistem pencernaan ayam, manakah kombinasi nama organ yang tepat untuk [ A ] dan [ B ]?",
+   "terj_opsi": [
+    "[A] tembolok　[B] ventrikulus (rempela)",
+    "[A] ventrikulus (rempela)　[B] tembolok",
+    "[A] lambung pertama　[B] lambung keempat",
+    "[A] kloaka　[B] ovarium"
+   ]
+  },
+  {
+   "paket": 3,
+   "urutan": 2,
+   "teks": "高病原性鳥[こうびょうげんせいとり]インフルエンザの侵入防止[しんにゅうぼうし]のために、鶏舎[けいしゃ]の開口部[かいこうぶ]に設置[せっち]するものはどれか。",
+   "opsi": [
+    "防鳥[ぼうちょう]ネット（網目[あみめ]2cm以下[いか]）",
+    "保温箱[ほおんばこ]",
+    "ミルキングパーラー",
+    "分娩柵[ぶんべんさく]"
+   ],
+   "kunci": 0,
+   "penjelasan": "防鳥ネット (jaring anti burung liar) dengan lubang ≤2 cm wajib dipasang agar burung liar pembawa virus tidak masuk.",
+   "gambar": null,
+   "terj_teks": "Apa yang dipasang pada lubang/bukaan kandang ayam untuk mencegah masuknya flu burung patogenik tinggi?",
+   "terj_opsi": [
+    "Jaring penangkal burung (mata jaring 2 cm atau kurang)",
+    "Kotak penghangat",
+    "Milking parlor (ruang pemerahan)",
+    "Kandang beranak"
+   ]
+  },
+  {
+   "paket": 3,
+   "urutan": 3,
+   "teks": "【○×問題[もんだい]】採卵鶏[さいらんけい]において、殻[から]が割[わ]れた「破卵[はらん]」は細菌汚染[さいきんおせん]の危険[きけん]があるため、正常卵[せいじょうらん]と分[わ]けて処理[しょり]する。",
+   "opsi": [
+    "○",
+    "×"
+   ],
+   "kunci": 0,
+   "penjelasan": "BENAR (○). Telur retak/pecah (破卵) tidak boleh dicampur dengan telur konsumsi normal karena berisiko terkontaminasi Salmonella.",
+   "gambar": null,
+   "terj_teks": "[Benar/Salah] Pada ayam petelur, \"telur pecah\" yang cangkangnya retak berisiko tercemar bakteri, sehingga diproses terpisah dari telur normal.",
+   "terj_opsi": [
+    "Benar",
+    "Salah"
+   ]
+  },
+  {
+   "paket": 3,
+   "urutan": 4,
+   "teks": "牧草[ぼくそう]やトウモロコシをサイロやラップで密封[みっぷう]し、乳酸発酵[にゅうさんはっこう]させて保存[ほぞん]する粗飼料[そしりょう]はどれか。",
+   "opsi": [
+    "サイレージ",
+    "濃厚飼料[のうこうしりょう]",
+    "鉱塩[こうえん]",
+    "代用乳[だいようにゅう]"
+   ],
+   "kunci": 0,
+   "penjelasan": "サイレージ (Silase) dibuat dengan menutup hijauan rapat tanpa udara (anaerob) sehingga terjadi fermentasi asam laktat.",
+   "gambar": null,
+   "terj_teks": "Pakan kasar (hijauan) apa yang dibuat dengan menyimpan rumput atau jagung dalam silo atau bungkus plastik tertutup rapat lalu difermentasi asam laktat?",
+   "terj_opsi": [
+    "Silase",
+    "Pakan konsentrat",
+    "Garam mineral",
+    "Pengganti susu (susu formula anak sapi)"
+   ]
+  },
+  {
+   "paket": 3,
+   "urutan": 5,
+   "teks": "鶏[にわとり]の夜間[やかん]に吸血[きゅうけつ]し、産卵率低下[さんらんりつていか]や貧血[ひんけつ]を引[ひ]き起[お]こす外部寄生虫[がいぶきせいちゅう]はどれか。",
+   "opsi": [
+    "ワクモ",
+    "豚丹毒[とんたんどく]",
+    "口蹄疫[こうていえき]",
+    "鼓脹症[こちょうしょう]"
+   ],
+   "kunci": 0,
+   "penjelasan": "ワクモ (Tungau merah ayam / Dermanyssus gallinae) bersembunyi di celah kandang siang hari dan mengisap darah ayam malam hari.",
+   "gambar": null,
+   "terj_teks": "Parasit luar apa yang menghisap darah ayam pada malam hari dan menyebabkan penurunan produksi telur serta anemia?",
+   "terj_opsi": [
+    "Kutu ayam merah (wakumo)",
+    "Erisipelas babi",
+    "Penyakit mulut dan kuku",
+    "Kembung (bloat)"
+   ]
+  },
+  {
+   "paket": 3,
+   "urutan": 6,
+   "teks": "【○×問題[もんだい]】白色[はくしょく]レグホーン種[しゅ]は、主[おも]に肉用鶏[にくようけい]（ブロイラー）として飼育[しいく]されている。",
+   "opsi": [
+    "○",
+    "×"
+   ],
+   "kunci": 1,
+   "penjelasan": "SALAH (×). White Leghorn (白色レグホーン種) adalah ras ayam petelur (採卵鶏) penghasil telur putih paling utama.",
+   "gambar": null,
+   "terj_teks": "[Benar/Salah] Ayam Leghorn putih terutama dipelihara sebagai ayam pedaging (broiler).",
+   "terj_opsi": [
+    "Benar",
+    "Salah"
+   ]
+  },
+  {
+   "paket": 3,
+   "urutan": 7,
+   "teks": "飼料[しりょう]の栄養価[えいようか]を示[しめ]す「TDN」の日本語名称[にほんごめいしょう]はどれか。",
+   "opsi": [
+    "可消化養分総量[かしょうかようぶんそうりょう]",
+    "粗蛋白質[そたんぱくしつ]",
+    "体細胞数[たいさいぼうすう]",
+    "飼料要求率[しりょうようきゅうりつ]"
+   ],
+   "kunci": 0,
+   "penjelasan": "TDN (Total Digestible Nutrients) dalam bahasa Jepang adalah 可消化養分総量 (Total Nutrien Tercerna).",
+   "gambar": null,
+   "terj_teks": "Apa nama bahasa Jepang dari \"TDN\" yang menunjukkan nilai gizi pakan?",
+   "terj_opsi": [
+    "Total nutrisi tercerna",
+    "Protein kasar",
+    "Jumlah sel somatik",
+    "Rasio konversi pakan"
+   ]
+  },
+  {
+   "paket": 3,
+   "urutan": 8,
+   "teks": "肉用鶏[にくようけい]（ブロイラー）の飼育[しいく]で、体重[たいじゅう]を1kg増[ふ]やすのに必要[ひつよう]な飼料量[しりょうりょう]を示[しめ]す指標[しひょう]はどれか。",
+   "opsi": [
+    "飼料要求率[しりょうようきゅうりつ]（FCR）",
+    "産卵率[さんらんりつ]",
+    "受胎率[じゅたいりつ]",
+    "枝肉歩留[えだにくぶどまり]"
+   ],
+   "kunci": 0,
+   "penjelasan": "飼料要求率 (Feed Conversion Ratio / FCR) = Jumlah pakan yang dikonsumsi ÷ Pertambahan bobot badan.",
+   "gambar": null,
+   "terj_teks": "Pada pemeliharaan ayam pedaging (broiler), indikator apa yang menunjukkan jumlah pakan yang dibutuhkan untuk menaikkan berat badan 1 kg?",
+   "terj_opsi": [
+    "Rasio konversi pakan (FCR)",
+    "Persentase produksi telur",
+    "Tingkat kebuntingan",
+    "Persentase karkas"
+   ]
+  },
+  {
+   "paket": 3,
+   "urutan": 9,
+   "teks": "【○×問題[もんだい]】鶏[にわとり]の卵殻[らんかく]を丈夫[じょうぶ]にするためには、飼料中[しりょうちゅう]のカルシウムが重要[じゅうよう]である。",
+   "opsi": [
+    "○",
+    "×"
+   ],
+   "kunci": 0,
+   "penjelasan": "BENAR (○). Cangkang telur tersusun atas kalsium karbonat, sehingga kecukupan kalsium dan vitamin D sangat vital.",
+   "gambar": null,
+   "terj_teks": "[Benar/Salah] Untuk membuat cangkang telur ayam kuat, kalsium dalam pakan sangat penting.",
+   "terj_opsi": [
+    "Benar",
+    "Salah"
+   ]
+  },
+  {
+   "paket": 3,
+   "urutan": 10,
+   "teks": "牛[うし]や羊[ひつじ]などの反芻家畜[はんすうかちく]に対[たい]して、BSE予防[よぼう]のため給餌[きゅうじ]が法律[ほうりつ]で禁止[きんし]されているものはどれか。",
+   "opsi": [
+    "肉骨粉[にくこっぷん]",
+    "チモシー乾草[かんそう]",
+    "トウモロコシ",
+    "鉱塩[こうえん]"
+   ],
+   "kunci": 0,
+   "penjelasan": "Tepung daging dan tulang (肉骨粉 / MBM) dilarang keras diberikan pada ruminansia untuk mencegah penyakit sapi gila (BSE).",
+   "gambar": null,
+   "terj_teks": "Apa yang pemberiannya kepada ternak ruminansia seperti sapi dan domba dilarang oleh hukum untuk mencegah BSE (penyakit sapi gila)?",
+   "terj_opsi": [
+    "Tepung daging dan tulang",
+    "Hay timothy",
+    "Jagung",
+    "Garam mineral"
+   ]
+  },
+  {
+   "paket": 3,
+   "urutan": 11,
+   "teks": "採卵鶏[さいらんけい]の産卵[さんらん]を促進[そくしん]するため、照明時間[しょうめいじかん]を調整[ちょうせい]する管理技術[かんりぎじゅつ]はどれか。",
+   "opsi": [
+    "点灯管理[てんとうかんり]（ライトコントロール）",
+    "削蹄管理[さくていかんり]",
+    "除角管理[じょかくかんり]",
+    "断尾管理[だんびかんり]"
+   ],
+   "kunci": 0,
+   "penjelasan": "点灯管理 (Lighting management) menstimulasi kelenjar hipofisis ayam untuk mempertahankan tingkat bertelur.",
+   "gambar": null,
+   "terj_teks": "Teknik pengelolaan apa yang mengatur lama pencahayaan untuk mendorong ayam petelur bertelur?",
+   "terj_opsi": [
+    "Pengaturan lampu (kontrol cahaya)",
+    "Pengelolaan pemotongan kuku",
+    "Pengelolaan pemotongan tanduk",
+    "Pengelolaan pemotongan ekor"
+   ]
+  },
+  {
+   "paket": 3,
+   "urutan": 12,
+   "teks": "【○×問題[もんだい]】カビが発生[はっせい]した飼料[しりょう]は、天日[てんぴ]で乾[かわ]かせば家畜[かちく]に与[あた]えても問題[もんだい]ない。",
+   "opsi": [
+    "○",
+    "×"
+   ],
+   "kunci": 1,
+   "penjelasan": "SALAH (×). Mikotoksin (racun jamur) tidak hilang meski dijemur; pakan berjamur harus dibuang.",
+   "gambar": null,
+   "terj_teks": "[Benar/Salah] Pakan yang sudah berjamur boleh diberikan kepada ternak asalkan dijemur di bawah matahari.",
+   "terj_opsi": [
+    "Benar",
+    "Salah"
+   ]
+  },
+  {
+   "paket": 4,
+   "urutan": 1,
+   "teks": "【計算問題[けいさんもんだい]】空胎日数[くうたいにっすう]が120日[にち]、妊娠期間[にんしんきかん]が280日[にち]の乳牛[にゅうぎゅう]の「分娩間隔[ぶんべんかんかく]」は何日[なんにち]か。",
+   "opsi": [
+    "160日[にち]",
+    "365日[にち]",
+    "400日[にち]",
+    "420日[にち]"
+   ],
+   "kunci": 2,
+   "penjelasan": "Rumus: 分娩間隔 = 空胎日数 (120 hari) + 妊娠期間 (280 hari) = 400 hari.",
+   "gambar": null,
+   "terj_teks": "[Soal hitungan] Berapa hari \"selang beranak\" sapi perah dengan hari kosong 120 hari dan masa kebuntingan 280 hari?",
+   "terj_opsi": [
+    "160 hari",
+    "365 hari",
+    "400 hari",
+    "420 hari"
+   ]
+  },
+  {
+   "paket": 4,
+   "urutan": 2,
+   "teks": "【計算問題[けいさんもんだい]】水分[すいぶん]10%（乾物率[かんぶつりつ]90%）の飼料[しりょう]において、原物中[げんぶつちゅう]の粗蛋白質[そたんぱくしつ]（CP）が18%のとき、乾物中[かんぶつちゅう]の粗蛋白質[そたんぱくしつ]は何[なん]%か。",
+   "opsi": [
+    "16.2%",
+    "18.0%",
+    "20.0%",
+    "22.5%"
+   ],
+   "kunci": 2,
+   "penjelasan": "Rumus: CP Bahan Kering = CP As-fed (18%) ÷ Kadar Bahan Kering (0.90) = 20.0%.",
+   "gambar": null,
+   "terj_teks": "[Soal hitungan] Pada pakan dengan kadar air 10% (bahan kering 90%), jika protein kasar (CP) dalam bahan apa adanya 18%, berapa % protein kasar dalam bahan kering?",
+   "terj_opsi": [
+    "16,2%",
+    "18,0%",
+    "20,0%",
+    "22,5%"
+   ]
+  },
+  {
+   "paket": 4,
+   "urutan": 3,
+   "teks": "【計算問題[けいさんもんだい]】飼育羽数[しいくはすう]10,000羽[わ]の採卵鶏舎[さいらんけいしゃ]で、1日[にち]に9,000個[こ]の卵[たまご]が産[う]まれた。この日[ひ]の産卵率[さんらんりつ]は何[なん]%か。",
+   "opsi": [
+    "80%",
+    "85%",
+    "90%",
+    "95%"
+   ],
+   "kunci": 2,
+   "penjelasan": "Rumus: 産卵率 = 9,000 butir ÷ 10,000 ekor × 100 = 90%.",
+   "gambar": null,
+   "terj_teks": "[Soal hitungan] Di kandang ayam petelur dengan 10.000 ekor, dalam 1 hari dihasilkan 9.000 butir telur. Berapa % tingkat produksi telur hari itu?",
+   "terj_opsi": [
+    "80%",
+    "85%",
+    "90%",
+    "95%"
+   ]
+  },
+  {
+   "paket": 4,
+   "urutan": 4,
+   "teks": "【計算問題[けいさんもんだい]】生体重[せいたいじゅう]700kgの肥育牛[ひいくぎゅう]から455kgの枝肉[えだにく]が得[え]られた。この牛[うし]の枝肉歩留[えだにくぶどまり]は何[なん]%か。",
+   "opsi": [
+    "55%",
+    "60%",
+    "65%",
+    "70%"
+   ],
+   "kunci": 2,
+   "penjelasan": "Rumus: 枝肉歩留 = 455 kg ÷ 700 kg × 100 = 65%.",
+   "gambar": null,
+   "terj_teks": "[Soal hitungan] Dari sapi penggemukan dengan berat hidup 700 kg diperoleh karkas 455 kg. Berapa % persentase karkas sapi ini?",
+   "terj_opsi": [
+    "55%",
+    "60%",
+    "65%",
+    "70%"
+   ]
+  },
+  {
+   "paket": 4,
+   "urutan": 5,
+   "teks": "衛生管理区域[えいせいかんりくいき]への入場者[にゅうじょうしゃ]の記録簿[きろくぼ]は、飼養衛生管理基準[しようえいせいかんりきじゅん]により最低[さいてい]何[なん]年間[ねんかん]保存[ほぞん]する必要[ひつよう]があるか。",
+   "opsi": [
+    "1年間[ねんかん]",
+    "3か月間[げつかん]",
+    "1週間[しゅうかん]",
+    "保存不要[ほぞんふよう]"
+   ],
+   "kunci": 0,
+   "penjelasan": "Buku catatan keluar-masuk orang/kendaraan ke zona sanitasi wajib disimpan minimal 1 tahun (1年間).",
+   "gambar": null,
+   "terj_teks": "Menurut standar pengelolaan kebersihan pemeliharaan ternak, catatan pengunjung yang masuk area pengelolaan kebersihan harus disimpan minimal berapa lama?",
+   "terj_opsi": [
+    "1 tahun",
+    "3 bulan",
+    "1 minggu",
+    "Tidak perlu disimpan"
+   ]
+  },
+  {
+   "paket": 4,
+   "urutan": 6,
+   "teks": "【○×問題[もんだい]】消毒薬[しょうどくやく]は、ふんや泥[どろ]などの有機物[ゆうきぶつ]がついたままでも効果[こうか]が変[か]わらないので、水洗[すいせん]せずにそのまま散布[さんぷ]する。",
+   "opsi": [
+    "○",
+    "×"
+   ],
+   "kunci": 1,
+   "penjelasan": "SALAH (×). Kotoran dan bahan organik melemahkan efek disinfektan; wajib dicuci bersih dengan air terlebih dahulu.",
+   "gambar": null,
+   "terj_teks": "[Benar/Salah] Desinfektan efeknya tidak berubah meskipun masih ada bahan organik seperti kotoran atau lumpur, sehingga langsung disemprotkan tanpa dicuci dengan air terlebih dahulu.",
+   "terj_opsi": [
+    "Benar",
+    "Salah"
+   ]
+  },
+  {
+   "paket": 4,
+   "urutan": 7,
+   "teks": "動物用医薬品[どうぶつよういやくひん]（抗生物質[こうせいぶっしつ]）を使用[しよう]した家畜[かちく]を出荷[しゅっか]する際[さい]に、必[かなら]ず守[まも]らなければならない期間[きかん]はどれか。",
+   "opsi": [
+    "休薬期間[きゅうやくきかん]（使用禁止期間[しようきんしきかん]）",
+    "乾乳期間[かんにゅうきかん]",
+    "育雛期間[いくすうきかん]",
+    "放牧期間[ほうぼくきかん]"
+   ],
+   "kunci": 0,
+   "penjelasan": "休薬期間 (Withdrawal period) wajib dipatuhi agar residu antibiotik tidak tertinggal dalam daging, susu, atau telur.",
+   "gambar": null,
+   "terj_teks": "Saat mengirim ternak yang telah diberi obat hewan (antibiotik), periode apa yang wajib dipatuhi?",
+   "terj_opsi": [
+    "Masa henti obat (masa larangan penggunaan)",
+    "Masa kering kandang",
+    "Masa pemeliharaan anak ayam",
+    "Masa penggembalaan"
+   ]
+  },
+  {
+   "paket": 4,
+   "urutan": 8,
+   "teks": "口蹄疫[こうていえき]や豚熱[とんねつ]などの特定家畜伝染病[とくていかちくでんせんびょう]が疑[うたが]われる症状[しょうじょう]を発見[はっけん]したとき、直[ただ]ちに通報[つうほう]すべき機関[きかん]はどれか。",
+   "opsi": [
+    "家畜保健衛生所[かちくほけんえいせいじょ]",
+    "消防署[しょうぼうしょ]",
+    "税務署[ぜいむしょ]",
+    "郵便局[ゆうびんきょく]"
+   ],
+   "kunci": 0,
+   "penjelasan": "Wajib segera melapor ke 家畜保健衛生所 (Balai Kesehatan Hewan & Higiene Ternak) setempat.",
+   "gambar": null,
+   "terj_teks": "Instansi mana yang harus segera dilapori ketika ditemukan gejala yang dicurigai sebagai penyakit menular ternak tertentu seperti penyakit mulut dan kuku atau demam babi klasik?",
+   "terj_opsi": [
+    "Pusat kesehatan dan kebersihan ternak (Kachiku Hoken Eiseijo)",
+    "Kantor pemadam kebakaran",
+    "Kantor pajak",
+    "Kantor pos"
+   ]
+  },
+  {
+   "paket": 4,
+   "urutan": 9,
+   "teks": "【○×問題[もんだい]】アフリカ豚熱[とんねつ]（ASF）は、現在[げんざい]ワクチンで完全[かんぜん]に予防[よぼう]することができる。",
+   "opsi": [
+    "○",
+    "×"
+   ],
+   "kunci": 1,
+   "penjelasan": "SALAH (×). Belum ada vaksin efektif untuk Demam Babi Afrika (ASF); pencegahan hanya lewat biosekuriti ketat.",
+   "gambar": null,
+   "terj_teks": "[Benar/Salah] Demam babi Afrika (ASF) saat ini dapat dicegah sepenuhnya dengan vaksin.",
+   "terj_opsi": [
+    "Benar",
+    "Salah"
+   ]
+  },
+  {
+   "paket": 4,
+   "urutan": 10,
+   "teks": "家畜[かちく]の糞尿[ふんにょう]を好気性発酵[こうきせいはっこう]させて堆肥化[たいひか]するとき、病原菌[びょうげんきん]や雑草[ざっそう]の種子[しゅし]を死滅[しめつ]させる発酵温度[はっこうおんど]はどれか。",
+   "opsi": [
+    "約[やく]10〜20℃",
+    "約[やく]30〜35℃",
+    "約[やく]60〜70℃以上[いじょう]",
+    "0℃以下[いか]"
+   ],
+   "kunci": 2,
+   "penjelasan": "Fermentasi aerob kompos mencapai suhu 60–70°C ke atas sehingga membunuh patogen dan biji gulma.",
+   "gambar": null,
+   "terj_teks": "Saat kotoran ternak difermentasi secara aerob menjadi kompos, berapa suhu fermentasi yang dapat membunuh bakteri patogen dan biji gulma?",
+   "terj_opsi": [
+    "Sekitar 10–20℃",
+    "Sekitar 30–35℃",
+    "Sekitar 60–70℃ atau lebih",
+    "0℃ atau kurang"
+   ]
+  },
+  {
+   "paket": 4,
+   "urutan": 11,
+   "teks": "アニマルウェルフェア（動物福祉[どうぶつふくし]）の「5つの自由[じゆう]」に含[ふく]まれないものはどれか。",
+   "opsi": [
+    "飢[う]えと渇[かわ]きからの自由[じゆう]",
+    "痛[いた]み・負傷[ふしょう]・病気[びょうき]からの自由[じゆう]",
+    "恐怖[きょうふ]と抑圧[よくあつ]からの自由[じゆう]",
+    "24時間[じかん]エサを与[あた]えない自由[じゆう]"
+   ],
+   "kunci": 3,
+   "penjelasan": "5 Kebebasan Hewan meliputi bebas dari lapar/haus, ketidaknyamanan, nyeri/penyakit, ketakutan/stres, dan bebas mengekspresikan perilaku alami.",
+   "gambar": null,
+   "terj_teks": "Manakah yang TIDAK termasuk dalam \"Lima Kebebasan\" kesejahteraan hewan (animal welfare)?",
+   "terj_opsi": [
+    "Bebas dari rasa lapar dan haus",
+    "Bebas dari rasa sakit, luka, dan penyakit",
+    "Bebas dari rasa takut dan tertekan",
+    "Bebas dari pemberian pakan selama 24 jam"
+   ]
+  },
+  {
+   "paket": 4,
+   "urutan": 12,
+   "teks": "【○×問題[もんだい]】海外[かいがい]から肉製品[にくせいひん]（ソーセージやジャーキーなど）を日本[にほん]へ違法[いほう]に持[も]ち込[こ]むことは、伝染病侵入[でんせんびょうしんにゅう]の原因[げんいん]となるため禁止[きんし]されている。",
+   "opsi": [
+    "○",
+    "×"
+   ],
+   "kunci": 0,
+   "penjelasan": "BENAR (○). Membawa produk daging dari luar negeri tanpa izin dilarang keras karena membawa virus PMK dan ASF.",
+   "gambar": null,
+   "terj_teks": "[Benar/Salah] Membawa produk daging (seperti sosis dan dendeng) dari luar negeri ke Jepang secara ilegal dilarang karena dapat menjadi penyebab masuknya penyakit menular.",
+   "terj_opsi": [
+    "Benar",
+    "Salah"
+   ]
+  },
+  {
+   "paket": 5,
+   "urutan": 1,
+   "teks": "労働基準法[ろうどうきじゅんほう]において、深夜業[しんやぎょう]（午後[ごご]10時[じ]〜午前[ごぜん]5時[じ]）に対[たい]して支払[しはら]うべき割増賃金率[わりましちんぎんりつ]はどれか。",
+   "opsi": [
+    "10%以上[いじょう]",
+    "15%以上[いじょう]",
+    "25%以上[いじょう]",
+    "50%以上[いじょう]"
+   ],
+   "kunci": 2,
+   "penjelasan": "Sesuai UU Standar Ketenagakerjaan Jepang (労働基準法), kerja malam (22:00–05:00) wajib dibayar tambahan minimal 25%.",
+   "gambar": null,
+   "terj_teks": "Menurut Undang-Undang Standar Ketenagakerjaan, berapa persen tambahan upah yang harus dibayar untuk kerja malam (pukul 22.00–05.00)?",
+   "terj_opsi": [
+    "10% atau lebih",
+    "15% atau lebih",
+    "25% atau lebih",
+    "50% atau lebih"
+   ]
+  },
+  {
+   "paket": 5,
+   "urutan": 2,
+   "teks": "労働時間[ろうどうじかん]が8時間[じかん]を超[こ]える場合[ばあい]、労働基準法[ろうどうきじゅんほう]で与[あた]えなければならない休憩時間[きゅうけいじかん]はどれか。",
+   "opsi": [
+    "30分[ぷん]以上[いじょう]",
+    "45分[ふん]以上[いじょう]",
+    "60分[ぷん]以上[いじょう]",
+    "90分[ふん]以上[いじょう]"
+   ],
+   "kunci": 2,
+   "penjelasan": "Jika jam kerja melebihi 8 jam, wajib diberi istirahat minimal 60 menit (60分以上); jika lebih dari 6 jam minimal 45 menit.",
+   "gambar": null,
+   "terj_teks": "Jika jam kerja melebihi 8 jam, berapa waktu istirahat yang wajib diberikan menurut Undang-Undang Standar Ketenagakerjaan?",
+   "terj_opsi": [
+    "30 menit atau lebih",
+    "45 menit atau lebih",
+    "60 menit atau lebih",
+    "90 menit atau lebih"
+   ]
+  },
+  {
+   "paket": 5,
+   "urutan": 3,
+   "teks": "【○×問題[もんだい]】作業機[さぎょうき]に牧草[ぼくそう]が詰[つ]まったときは、トラクターのエンジンを動[うご]かしたまま手[て]で取[と]り除[のぞ]く。",
+   "opsi": [
+    "○",
+    "×"
+   ],
+   "kunci": 1,
+   "penjelasan": "SALAH (×). Wajib mematikan mesin (エンジン停止) dan menunggu bagian berputar berhenti total sebelum membersihkan sumbatan.",
+   "gambar": null,
+   "terj_teks": "[Benar/Salah] Ketika rumput tersangkut di alat kerja, rumput dibuang dengan tangan sementara mesin traktor tetap menyala.",
+   "terj_opsi": [
+    "Benar",
+    "Salah"
+   ]
+  },
+  {
+   "paket": 5,
+   "urutan": 4,
+   "teks": "トラクターの転倒時[てんとうじ]に運転者[うんてんしゃ]の命[いのち]を守[まも]るために、正[ただ]しく使用[しよう]すべき安全装置[あんぜんそうち]はどれか。",
+   "opsi": [
+    "安全[あんぜん]フレームを立[た]ててシートベルトを締[し]める",
+    "安全[あんぜん]フレームを倒[たお]してシートベルトを外[はず]す",
+    "ヘルメットを脱[ぬ]いで運転[うんてん]する",
+    "坂道[さかみち]でギアをニュートラルにする"
+   ],
+   "kunci": 0,
+   "penjelasan": "Menegakkan rangka pengaman (安全フレーム) dan memakai sabuk pengaman mencegah pengemudi terlempar dan tertimpa traktor.",
+   "gambar": null,
+   "terj_teks": "Alat pengaman apa yang harus digunakan dengan benar untuk melindungi nyawa pengemudi saat traktor terguling?",
+   "terj_opsi": [
+    "Menegakkan rangka pengaman dan memasang sabuk pengaman",
+    "Merebahkan rangka pengaman dan melepas sabuk pengaman",
+    "Mengemudi dengan melepas helm",
+    "Memindahkan gigi ke netral di jalan menanjak/menurun"
+   ]
+  },
+  {
+   "paket": 5,
+   "urutan": 5,
+   "teks": "サイロやスラリー槽[そう]（ふん尿貯留槽[にょうちょりゅうそう]）の内部作業[ないぶさぎょう]で発生[はっせい]しやすい重大[じゅうだい]な危険[きけん]はどれか。",
+   "opsi": [
+    "酸素欠乏症[さんそけつぼうしょう]と硫化水素中毒[りゅうかすいそちゅうどく]",
+    "凍傷[とうしょう]",
+    "紫外線焼[しがいせんや]け",
+    "騒音性難聴[そうおんせいなんちょう]のみ"
+   ],
+   "kunci": 0,
+   "penjelasan": "Tangki limbah dan silo berisiko kekurangan oksigen (酸欠) dan gas beracun hidrogen sulfida (硫化水素).",
+   "gambar": null,
+   "terj_teks": "Bahaya serius apa yang mudah terjadi saat bekerja di dalam silo atau tangki slurry (tangki penampung kotoran)?",
+   "terj_opsi": [
+    "Kekurangan oksigen dan keracunan hidrogen sulfida",
+    "Radang dingin (frostbite)",
+    "Terbakar sinar ultraviolet",
+    "Hanya gangguan dengar akibat kebisingan"
+   ]
+  },
+  {
+   "paket": 5,
+   "urutan": 6,
+   "teks": "【○×問題[もんだい]】重[おも]い飼料袋[しりょうぶくろ]を持[も]ち上[あ]げるときは、腰[こし]だけを曲[ま]げずに、膝[ひざ]を曲[ま]げて荷物[にもつ]を体[からだ]に近[ちか]づけて持[も]つ。",
+   "opsi": [
+    "○",
+    "×"
+   ],
+   "kunci": 0,
+   "penjelasan": "BENAR (○). Menekuk lutut dan mendekatkan beban ke tubuh adalah cara standar mencegah cedera pinggang (腰痛予防).",
+   "gambar": null,
+   "terj_teks": "[Benar/Salah] Saat mengangkat karung pakan yang berat, jangan membungkuk hanya dengan pinggang, tetapi tekuk lutut dan bawa beban dekat dengan tubuh.",
+   "terj_opsi": [
+    "Benar",
+    "Salah"
+   ]
+  },
+  {
+   "paket": 5,
+   "urutan": 7,
+   "teks": "雇用[こよう]された日[ひ]から6か月間[げつかん]継続勤務[けいぞくきんむ]し、全労働日[ぜんろうどうび]の8割[わり]以上[いじょう]出勤[しゅっきん]した労働者[ろうどうしゃ]に付与[ふよ]される休暇[きゅうか]はどれか。",
+   "opsi": [
+    "年次有給休暇[ねんじゆうきゅうきゅうか]（10日[とおか]）",
+    "産前産後休暇[さんぜんさんごきゅうか]",
+    "特別懲戒休暇[とくべつちょうかいきゅうか]",
+    "無給長期休業[むきゅうちょうききゅうぎょう]"
+   ],
+   "kunci": 0,
+   "penjelasan": "Pekerja penuh waktu yang bekerja 6 bulan terus-menerus dengan kehadiran ≥80% berhak atas 10 hari 年次有給休暇 (cuti tahunan berbayar).",
+   "gambar": null,
+   "terj_teks": "Cuti apa yang diberikan kepada pekerja yang bekerja terus-menerus selama 6 bulan sejak dipekerjakan dan hadir minimal 8 dari 10 hari kerja?",
+   "terj_opsi": [
+    "Cuti tahunan berbayar (10 hari)",
+    "Cuti sebelum dan sesudah melahirkan",
+    "Cuti disiplin khusus",
+    "Libur panjang tanpa gaji"
+   ]
+  },
+  {
+   "paket": 5,
+   "urutan": 8,
+   "teks": "特定技能[とくていぎのう]2号[ごう]の資格[しかく]で畜産業[ちくさんぎょう]に従事[じゅうじ]する人材[じんざい]に求[もと]められる役割[やくわり]はどれか。",
+   "opsi": [
+    "熟練[じゅくれん]した技能[ぎのう]を持[も]ち、他[ほか]の作業者[さぎょうしゃ]を指導[しどう]・監督[かんとく]すること",
+    "掃除[そうじ]だけを行[おこな]い、牛[うし]や豚[ぶた]には一切[いっさい]触[さわ]れないこと",
+    "指示[しじ]された単純作業[たんじゅんさぎょう]のみを補助[ほじょ]すること",
+    "衛生管理基準[えいせいかんりきじゅん]を無視[むし]して作業効率[さぎょうこうりつ]だけを優先[ゆうせん]すること"
+   ],
+   "kunci": 0,
+   "penjelasan": "Pemegang visa Tokutei Ginou 2 memiliki keterampilan ahli (熟練した技能) dan bertugas membimbing serta mengawasi pekerja lain (指導・監督).",
+   "gambar": null,
+   "terj_teks": "Peran apa yang dituntut dari tenaga kerja di bidang peternakan dengan status Tokutei Ginou (Keterampilan Khusus) No. 2?",
+   "terj_opsi": [
+    "Memiliki keterampilan mahir dan membimbing serta mengawasi pekerja lain",
+    "Hanya membersihkan dan sama sekali tidak menyentuh sapi atau babi",
+    "Hanya membantu pekerjaan sederhana sesuai instruksi",
+    "Mengabaikan standar kebersihan dan hanya mengutamakan efisiensi kerja"
+   ]
+  },
+  {
+   "paket": 5,
+   "urutan": 9,
+   "teks": "【○×問題[もんだい]】公道[こうどう]をトラクターで走行[そうこう]するときは、作業機[さぎょうき]をつけたままでも普通自動車免許[ふつうじどうしゃめんきょ]があれば必[かなら]ず運転[うんてん]できる。",
+   "opsi": [
+    "○",
+    "×"
+   ],
+   "kunci": 1,
+   "penjelasan": "SALAH (×). Jika lebar atau ukuran traktor beserta alat kerja melebihi batas kendaraan khusus kecil, diperlukan SIM 大型特殊免許.",
+   "gambar": null,
+   "terj_teks": "[Benar/Salah] Saat mengendarai traktor di jalan umum, selama punya SIM mobil biasa, pasti boleh mengemudikannya meskipun alat kerja masih terpasang.",
+   "terj_opsi": [
+    "Benar",
+    "Salah"
+   ]
+  },
+  {
+   "paket": 5,
+   "urutan": 10,
+   "teks": "仕事中[しごとちゅう]の怪我[けが]や病気[びょうき]、または通勤途中[つうきんとちゅう]の事故[じこ]に対[たい]して治療費[ちりょうひ]や休業補償[きゅうぎょうほしょう]が給付[きゅうふ]される制度[せいど]はどれか。",
+   "opsi": [
+    "労災保険[ろうさいほけん]（労働者災害補償保険[ろうどうしゃさいがいほしょうほけん]）",
+    "自動車任意保険[じどうしゃにんいほけん]",
+    "生命保険[せいめいほけん]のみ",
+    "雇用保険[こようほけん]の失業給付[しつぎょうきゅうふ]のみ"
+   ],
+   "kunci": 0,
+   "penjelasan": "労災保険 (Asuransi Kecelakaan Kerja) menanggung biaya pengobatan dan kompensasi libur sakit akibat kecelakaan kerja/perjalanan kerja.",
+   "gambar": null,
+   "terj_teks": "Sistem apa yang memberikan biaya pengobatan dan tunjangan tidak masuk kerja bagi cedera atau penyakit saat bekerja, atau kecelakaan dalam perjalanan berangkat/pulang kerja?",
+   "terj_opsi": [
+    "Asuransi kecelakaan kerja (Rosai)",
+    "Asuransi mobil sukarela",
+    "Hanya asuransi jiwa",
+    "Hanya tunjangan pengangguran dari asuransi ketenagakerjaan"
+   ]
+  },
+  {
+   "paket": 5,
+   "urutan": 11,
+   "teks": "農場[のうじょう]における「ヒヤリハット」活動[かつどう]の目的[もくてき]として正[ただ]しいものはどれか。",
+   "opsi": [
+    "事故[じこ]になりかけた小[ちい]さな危険[きけん]を共有[きょうゆう]し、重大事故[じゅうだいじこ]を未然[みぜん]に防[ふせ]ぐため",
+    "ミスをした人[ひと]を罰[ばっ]するため",
+    "危険[きけん]な作業[さぎょう]を隠[かく]すため",
+    "休憩時間[きゅうけいじかん]を減[へ]らすため"
+   ],
+   "kunci": 0,
+   "penjelasan": "Berbagi pengalaman hampir celaka (ヒヤリハット) mencegah terjadinya kecelakaan kerja serius di kemudian hari.",
+   "gambar": null,
+   "terj_teks": "Manakah yang benar sebagai tujuan kegiatan \"Hiyari Hatto\" (nyaris celaka) di peternakan?",
+   "terj_opsi": [
+    "Berbagi informasi bahaya kecil yang nyaris menjadi kecelakaan agar kecelakaan besar dapat dicegah",
+    "Untuk menghukum orang yang melakukan kesalahan",
+    "Untuk menyembunyikan pekerjaan berbahaya",
+    "Untuk mengurangi waktu istirahat"
+   ]
+  },
+  {
+   "paket": 5,
+   "urutan": 12,
+   "teks": "【○×問題[もんだい]】ウインドレス鶏舎[けいしゃ]や豚舎[とんしゃ]では、停電[ていでん]すると換気扇[かんきせん]が止[と]まり家畜[かちく]が窒息死[ちっそくし]する危険[きけん]があるため、非常用発電機[ひじょうようはつでんき]の点検[てんけん]が不可欠[ふかけつ]である。",
+   "opsi": [
+    "○",
+    "×"
+   ],
+   "kunci": 0,
+   "penjelasan": "BENAR (○). Di kandang tertutup (windowless), mati listrik menghentikan ventilasi dan meningkatkan suhu/gas dengan cepat sehingga genset darurat sangat vital.",
+   "gambar": null,
+   "terj_teks": "[Benar/Salah] Di kandang ayam atau babi tanpa jendela (windowless), jika listrik padam kipas ventilasi berhenti dan ternak berisiko mati lemas, sehingga pemeriksaan generator darurat sangat penting.",
+   "terj_opsi": [
+    "Benar",
+    "Salah"
+   ]
+  }
+ ],
+ "istilah": [
+  {
+   "kanji": "畜産業",
+   "furigana": "ちくさんぎょう",
+   "arti": "Industri peternakan",
+   "kategori": "Sapi",
+   "contoh_ja": "日本[にほん]の畜産業[ちくさんぎょう]で働[はたら]きます。",
+   "contoh_id": "Saya bekerja di industri peternakan Jepang."
+  },
+  {
+   "kanji": "乳牛",
+   "furigana": "にゅうぎゅう",
+   "arti": "Sapi perah",
+   "kategori": "Sapi",
+   "contoh_ja": "乳牛[にゅうぎゅう]の健康[けんこう]を毎日[まいにち]確認[かくにん]します。",
+   "contoh_id": "Memeriksa kesehatan sapi perah setiap hari."
+  },
+  {
+   "kanji": "搾乳",
+   "furigana": "さくにゅう",
+   "arti": "Pemerahan susu",
+   "kategori": "Sapi",
+   "contoh_ja": "朝[あさ]と夕方[ゆうがた]に搾乳[さくにゅう]を行[おこな]います。",
+   "contoh_id": "Melakukan pemerahan susu pada pagi dan sore hari."
+  },
+  {
+   "kanji": "生乳",
+   "furigana": "せいにゅう",
+   "arti": "Susu segar murni",
+   "kategori": "Sapi",
+   "contoh_ja": "搾[しぼ]った生乳[せいにゅう]をすぐに冷却[れいきゃく]します。",
+   "contoh_id": "Segera mendinginkan susu segar yang telah diperah."
+  },
+  {
+   "kanji": "乳房炎",
+   "furigana": "にゅうぼうえん",
+   "arti": "Mastitis (radang ambing)",
+   "kategori": "Sapi",
+   "contoh_ja": "乳房炎[にゅうぼうえん]の予防[よぼう]のために乳頭[にゅうとう]を消毒[しょうどく]します。",
+   "contoh_id": "Mendisinfeksi puting untuk mencegah mastitis."
+  },
+  {
+   "kanji": "ホルスタイン種",
+   "furigana": "ほるすたいんしゅ",
+   "arti": "Sapi perah jenis Holstein",
+   "kategori": "Sapi",
+   "contoh_ja": "日本[にほん]の乳牛[にゅうぎゅう]はほとんどがホルスタイン種[しゅ]です。",
+   "contoh_id": "Sebagian besar sapi perah di Jepang adalah ras Holstein."
+  },
+  {
+   "kanji": "ジャージー種",
+   "furigana": "じゃーじーしゅ",
+   "arti": "Sapi perah jenis Jersey",
+   "kategori": "Sapi",
+   "contoh_ja": "ジャージー種[しゅ]の牛乳[ぎゅうにゅう]は乳脂肪分[にゅうしぼうぶん]が高[たか]いです。",
+   "contoh_id": "Susu sapi Jersey memiliki kadar lemak susu yang tinggi."
+  },
+  {
+   "kanji": "乳頭",
+   "furigana": "にゅうとう",
+   "arti": "Puting susu",
+   "kategori": "Sapi",
+   "contoh_ja": "搾乳前[さくにゅうまえ]に乳頭[にゅうとう]をきれいに拭[ふ]きます。",
+   "contoh_id": "Mengelap puting hingga bersih sebelum pemerahan."
+  },
+  {
+   "kanji": "前搾り",
+   "furigana": "まえしぼり",
+   "arti": "Pemerahan awal (cek susu)",
+   "kategori": "Sapi",
+   "contoh_ja": "前搾[まえしぼ]りで乳質[にゅうしつ]の異常[いじょう]を調[しら]べます。",
+   "contoh_id": "Memeriksa kelainan kualitas susu dengan pemerahan awal."
+  },
+  {
+   "kanji": "ディッピング",
+   "furigana": null,
+   "arti": "Pencelupan puting disinfektan",
+   "kategori": "Sapi",
+   "contoh_ja": "搾乳後[さくにゅうご]にディッピングを行[おこな]います。",
+   "contoh_id": "Melakukan dipping puting setelah pemerahan."
+  },
+  {
+   "kanji": "バルククーラー",
+   "furigana": null,
+   "arti": "Tangki pendingin susu",
+   "kategori": "Sapi",
+   "contoh_ja": "バルククーラーで生乳[せいにゅう]を4℃以下[いか]に保[たも]ちます。",
+   "contoh_id": "Menjaga suhu susu segar di bawah 4°C di tangki pendingin."
+  },
+  {
+   "kanji": "乾乳期",
+   "furigana": "かんにゅうき",
+   "arti": "Masa kering kandang (tidak diperah)",
+   "kategori": "Sapi",
+   "contoh_ja": "分娩[ぶんべん]の60日前[にちまえ]から乾乳期[かんにゅうき]に入[はい]ります。",
+   "contoh_id": "Memasuki masa kering 60 hari sebelum melahirkan."
+  },
+  {
+   "kanji": "泌乳期",
+   "furigana": "ひにゅうき",
+   "arti": "Masa laktasi (menyusui)",
+   "kategori": "Sapi",
+   "contoh_ja": "泌乳期[ひにゅうき]はエネルギーの高[たか]い飼料[しりょう]が必要[ひつよう]です。",
+   "contoh_id": "Pada masa laktasi diperlukan pakan berenergi tinggi."
+  },
+  {
+   "kanji": "初乳",
+   "furigana": "しょにゅう",
+   "arti": "Kolostrum (susu pertama)",
+   "kategori": "Sapi",
+   "contoh_ja": "子牛[こうし]が生[う]まれたらすぐに初乳[しょにゅう]を飲[の]ませます。",
+   "contoh_id": "Segera beri kolostrum setelah pedet lahir."
+  },
+  {
+   "kanji": "体細胞数",
+   "furigana": "たいさいぼうすう",
+   "arti": "Jumlah sel somatik dalam susu",
+   "kategori": "Sapi",
+   "contoh_ja": "体細胞数[たいさいぼうすう]が増[ふ]えると乳房炎[にゅうぼうえん]が疑[うたが]われます。",
+   "contoh_id": "Jika jumlah sel somatik meningkat, dicurigai mastitis."
+  },
+  {
+   "kanji": "反芻",
+   "furigana": "はんすう",
+   "arti": "Memamah biak (ruminasi)",
+   "kategori": "Sapi",
+   "contoh_ja": "健康[けんこう]な牛[うし]はよく反芻[はんすう]をしています。",
+   "contoh_id": "Sapi yang sehat sering memamah biak."
+  },
+  {
+   "kanji": "第一胃",
+   "furigana": "だいいちい",
+   "arti": "Rumen (lambung pertama)",
+   "kategori": "Sapi",
+   "contoh_ja": "牛[うし]には4つの胃[い]があり、第一胃[だいいちい]が最大[さいだい]です。",
+   "contoh_id": "Sapi memiliki 4 lambung, dan rumen adalah yang terbesar."
+  },
+  {
+   "kanji": "第四胃変位",
+   "furigana": "だいよんいへんい",
+   "arti": "Pergeseran abomasum (lambung ke-4)",
+   "kategori": "Sapi",
+   "contoh_ja": "分娩後[ぶんべんご]は第四胃変位[だいよんいへんい]に注意[ちゅうい]します。",
+   "contoh_id": "Waspadai pergeseran abomasum setelah melahirkan."
+  },
+  {
+   "kanji": "鼓脹症",
+   "furigana": "こちょうしょう",
+   "arti": "Bloat (kembung gas rumen)",
+   "kategori": "Sapi",
+   "contoh_ja": "ガスがたまる鼓脹症[こちょうしょう]は命[いのち]にかかわります。",
+   "contoh_id": "Kembung gas (bloat) dapat mengancam nyawa sapi."
+  },
+  {
+   "kanji": "蹄病",
+   "furigana": "ていびょう",
+   "arti": "Penyakit kuku ternak",
+   "kategori": "Sapi",
+   "contoh_ja": "蹄病[ていびょう]を防[ふせ]ぐために定期的[ていきてき]に削蹄[さくてい]します。",
+   "contoh_id": "Memotong kuku secara berkala untuk mencegah penyakit kuku."
+  },
+  {
+   "kanji": "削蹄",
+   "furigana": "さくてい",
+   "arti": "Pemotongan/perawatan kuku",
+   "kategori": "Sapi",
+   "contoh_ja": "年[ねん]に2回[かい]、牛[うし]の削蹄[さくてい]を行[おこな]います。",
+   "contoh_id": "Melakukan pemotongan kuku sapi 2 kali setahun."
+  },
+  {
+   "kanji": "除角",
+   "furigana": "じょかく",
+   "arti": "Pemotongan tanduk (dehorning)",
+   "kategori": "Sapi",
+   "contoh_ja": "怪我[けが]を防[ふせ]ぐため子牛[こうし]のうちに除角[じょかく]します。",
+   "contoh_id": "Memotong tanduk saat masih pedet untuk mencegah cedera."
+  },
+  {
+   "kanji": "個体識別番号",
+   "furigana": "こたいしきべつばんごう",
+   "arti": "Nomor identifikasi individu ternak",
+   "kategori": "Sapi",
+   "contoh_ja": "耳標[じひょう]の個体識別番号[こたいしきべつばんごう]を記録[きろく]します。",
+   "contoh_id": "Mencatat nomor identifikasi individu pada anting telinga."
+  },
+  {
+   "kanji": "耳標",
+   "furigana": "じひょう",
+   "arti": "Anting telinga ternak (ear tag)",
+   "kategori": "Sapi",
+   "contoh_ja": "両耳[りょうみみ]に耳標[じひょう]をつけます。",
+   "contoh_id": "Memasang ear tag di kedua telinga sapi."
+  },
+  {
+   "kanji": "つなぎ飼い",
+   "furigana": "つなぎがい",
+   "arti": "Sistem kandang ikat (tie-stall)",
+   "kategori": "Sapi",
+   "contoh_ja": "つなぎ飼[が]いは1頭[とう]ずつ管理[かんり]しやすいです。",
+   "contoh_id": "Kandang ikat memudahkan pengelolaan per individu."
+  },
+  {
+   "kanji": "フリーストール",
+   "furigana": null,
+   "arti": "Kandang bebas bersekat",
+   "kategori": "Sapi",
+   "contoh_ja": "フリーストール牛舎[ぎゅうしゃ]では牛[うし]が自由[じゆう]に動[うご]けます。",
+   "contoh_id": "Di kandang free-stall sapi bebas bergerak."
+  },
+  {
+   "kanji": "ミルキングパーラー",
+   "furigana": null,
+   "arti": "Ruang perah susu terpusat",
+   "kategori": "Sapi",
+   "contoh_ja": "ミルキングパーラーで効率[こうりつ]よく搾乳[さくにゅう]します。",
+   "contoh_id": "Memerah susu secara efisien di milking parlor."
+  },
+  {
+   "kanji": "敷料",
+   "furigana": "しきりょう",
+   "arti": "Alas kandang (bedding)",
+   "kategori": "Sapi",
+   "contoh_ja": "乾[かわ]いたおがくずを敷料[しきりょう]として使[つか]います。",
+   "contoh_id": "Menggunakan serbuk gergaji kering sebagai alas kandang."
+  },
+  {
+   "kanji": "除ふん",
+   "furigana": "じょふん",
+   "arti": "Pembersihan kotoran ternak",
+   "kategori": "Sapi",
+   "contoh_ja": "牛舎[ぎゅうしゃ]の除[じょ]ふんを清潔[せいけつ]に行[おこな]います。",
+   "contoh_id": "Membersihkan kotoran di kandang sapi dengan bersih."
+  },
+  {
+   "kanji": "乳量",
+   "furigana": "にゅうりょう",
+   "arti": "Volume produksi susu",
+   "kategori": "Sapi",
+   "contoh_ja": "毎日[まいにち]の乳量[にゅうりょう]データをパソコンに入力[にゅうりょく]します。",
+   "contoh_id": "Memasukkan data volume susu harian ke komputer."
+  },
+  {
+   "kanji": "過搾乳",
+   "furigana": "かさくにゅう",
+   "arti": "Pemerahan berlebihan (over-milking)",
+   "kategori": "Sapi",
+   "contoh_ja": "過搾乳[かさくにゅう]は乳頭[にゅうとう]を傷[きず]つけます。",
+   "contoh_id": "Pemerahan berlebihan melukai puting susu."
+  },
+  {
+   "kanji": "ミルカー",
+   "furigana": null,
+   "arti": "Mesin pemerah susu",
+   "kategori": "Sapi",
+   "contoh_ja": "搾乳後[さくにゅうご]にミルカーを洗浄[せんじょう]します。",
+   "contoh_id": "Mencuci mesin pemerah susu setelah digunakan."
+  },
+  {
+   "kanji": "育成牛",
+   "furigana": "いくせいぎゅう",
+   "arti": "Sapi dara / masa pertumbuhan",
+   "kategori": "Sapi",
+   "contoh_ja": "育成牛[いくせいぎゅう]の体重[たいじゅう]と体高[たいこう]を測[はか]ります。",
+   "contoh_id": "Mengukur berat dan tinggi badan sapi dara."
+  },
+  {
+   "kanji": "体高",
+   "furigana": "たいこう",
+   "arti": "Tinggi gumba / pundak sapi",
+   "kategori": "Sapi",
+   "contoh_ja": "体高[たいこう]は地面[じめん]からき甲[こう]までの高[たか]さです。",
+   "contoh_id": "Tinggi gumba adalah tinggi dari tanah hingga pundak."
+  },
+  {
+   "kanji": "体長",
+   "furigana": "たいちょう",
+   "arti": "Panjang badan ternak",
+   "kategori": "Sapi",
+   "contoh_ja": "体長[たいちょう]は肩端[けんたん]から坐骨端[ざこつたん]までの長[なが]さです。",
+   "contoh_id": "Panjang badan diukur dari ujung bahu ke ujung tulang duduk."
+  },
+  {
+   "kanji": "十字部高",
+   "furigana": "じゅうじぶこう",
+   "arti": "Tinggi pinggul (sacrum)",
+   "kategori": "Sapi",
+   "contoh_ja": "十字部高[じゅうじぶこう]は腰[こし]の高[たか]さを示[しめ]します。",
+   "contoh_id": "Tinggi pinggul menunjukkan tinggi bagian pinggang belakang."
+  },
+  {
+   "kanji": "放牧",
+   "furigana": "ほうぼく",
+   "arti": "Penggembalaan di padang rumput",
+   "kategori": "Sapi",
+   "contoh_ja": "夏[なつ]は牧草地[ぼくそうち]で牛[うし]を放牧[ほうぼく]します。",
+   "contoh_id": "Pada musim panas sapi digembalakan di padang rumput."
+  },
+  {
+   "kanji": "舎飼い",
+   "furigana": "しゃがい",
+   "arti": "Pemeliharaan di dalam kandang",
+   "kategori": "Sapi",
+   "contoh_ja": "冬[ふゆ]は牛舎[ぎゅうしゃ]の中[なか]で舎飼[しゃが]いにします。",
+   "contoh_id": "Pada musim dingin sapi dipelihara di dalam kandang."
+  },
+  {
+   "kanji": "暑熱対策",
+   "furigana": "しょねつたいさく",
+   "arti": "Penanggulangan stres panas",
+   "kategori": "Sapi",
+   "contoh_ja": "扇風機[せんぷうき]で牛[うし]の暑熱対策[しょねつたいさく]をします。",
+   "contoh_id": "Mengatasi stres panas sapi dengan kipas angin."
+  },
+  {
+   "kanji": "飲水",
+   "furigana": "いんすい",
+   "arti": "Air minum ternak",
+   "kategori": "Sapi",
+   "contoh_ja": "乳牛[にゅうぎゅう]は大量[たいりょう]の飲水[いんすい]を必要[ひつよう]とします。",
+   "contoh_id": "Sapi perah membutuhkan air minum dalam jumlah banyak."
+  },
+  {
+   "kanji": "肉用牛",
+   "furigana": "にくようぎゅう",
+   "arti": "Sapi pedaging / potong",
+   "kategori": "Sapi",
+   "contoh_ja": "肉用牛[にくようぎゅう]の肥育[ひいく]を担当[たんとう]しています。",
+   "contoh_id": "Saya bertugas dalam penggemukan sapi pedaging."
+  },
+  {
+   "kanji": "黒毛和種",
+   "furigana": "くろげわしゅ",
+   "arti": "Sapi Wagyu hitam Jepang",
+   "kategori": "Sapi",
+   "contoh_ja": "黒毛和種[くろげわしゅ]は霜降[しもふ]り肉[にく]が特徴[とくちょう]です。",
+   "contoh_id": "Sapi Kuroge Washu berciri khas daging marmer (shimofuri)."
+  },
+  {
+   "kanji": "交雑種",
+   "furigana": "こうざつしゅ",
+   "arti": "Sapi persilangan (F1)",
+   "kategori": "Sapi",
+   "contoh_ja": "ホルスタインと黒毛和種[くろげわしゅ]の交雑種[こうざつしゅ]です。",
+   "contoh_id": "Ini adalah sapi persilangan Holstein dan Wagyu hitam."
+  },
+  {
+   "kanji": "肥育",
+   "furigana": "ひいく",
+   "arti": "Penggemukan ternak",
+   "kategori": "Sapi",
+   "contoh_ja": "出荷前[しゅっかまえ]まで計画的[けいかくてき]に肥育[ひいく]します。",
+   "contoh_id": "Menggemukkan ternak secara terencana hingga sebelum pengiriman."
+  },
+  {
+   "kanji": "繁殖",
+   "furigana": "はんしょく",
+   "arti": "Pembiakan / reproduksi",
+   "kategori": "Sapi",
+   "contoh_ja": "繁殖[はんしょく]と肥育[ひいく]の一貫経営[いっかんけいえい]を行[おこな]います。",
+   "contoh_id": "Menjalankan manajemen terpadu pembiakan dan penggemukan."
+  },
+  {
+   "kanji": "発情",
+   "furigana": "はつじょう",
+   "arti": "Birahi (estrus)",
+   "kategori": "Sapi",
+   "contoh_ja": "乗駕行動[じょうがこうどう]を見[み]て発情[はつじょう]を発見[はっけん]します。",
+   "contoh_id": "Mendeteksi birahi dengan melihat perilaku menaiki sesama."
+  },
+  {
+   "kanji": "人工授精",
+   "furigana": "じんこうじゅせい",
+   "arti": "Inseminasi buatan (IB)",
+   "kategori": "Sapi",
+   "contoh_ja": "発情発見[はつじょうはっけん]の適期[てっき]に人工授精[じんこうじゅせい]をします。",
+   "contoh_id": "Melakukan inseminasi buatan pada waktu birahi yang tepat."
+  },
+  {
+   "kanji": "受精卵移植",
+   "furigana": "じゅせいらんいしょく",
+   "arti": "Transfer embrio (ET)",
+   "kategori": "Sapi",
+   "contoh_ja": "優良[ゆうりょう]な牛[うし]を増[ふ]やすため受精卵移植[じゅせいらんいしょく]をします。",
+   "contoh_id": "Melakukan transfer embrio untuk memperbanyak sapi unggul."
+  },
+  {
+   "kanji": "妊娠期間",
+   "furigana": "にんしんきかん",
+   "arti": "Masa kebuntingan",
+   "kategori": "Sapi",
+   "contoh_ja": "牛[うし]の妊娠期間[にんしんきかん]は約[やく]280日[にち]です。",
+   "contoh_id": "Masa kebuntingan sapi sekitar 280 hari."
+  },
+  {
+   "kanji": "分娩",
+   "furigana": "ぶんべん",
+   "arti": "Kelahiran ternak (partus)",
+   "kategori": "Sapi",
+   "contoh_ja": "分娩[ぶんべん]が近[ちか]づいたら分娩房[ぶんべんぼう]へ移[うつ]します。",
+   "contoh_id": "Jika kelahiran sudah dekat, pindahkan ke kandang beranak."
+  },
+  {
+   "kanji": "分娩間隔",
+   "furigana": "ぶんべんかんかく",
+   "arti": "Jarak beranak (calving interval)",
+   "kategori": "Sapi",
+   "contoh_ja": "分娩間隔[ぶんべんかんかく]は空胎日数[くうたいにっすう]と妊娠期間[にんしんきかん]の合計[ごうけい]です。",
+   "contoh_id": "Jarak beranak adalah total hari kosong ditambah masa bunting."
+  },
+  {
+   "kanji": "空胎日数",
+   "furigana": "くうたいにっすう",
+   "arti": "Hari kosong (calving to conception)",
+   "kategori": "Sapi",
+   "contoh_ja": "空胎日数[くうたいにっすう]を短[みじか]くすると生産性[せいさんせい]が上[あ]がります。",
+   "contoh_id": "Mempersingkat hari kosong meningkatkan produktivitas."
+  },
+  {
+   "kanji": "難産",
+   "furigana": "なんざん",
+   "arti": "Kesulitan melahirkan (distokia)",
+   "kategori": "Sapi",
+   "contoh_ja": "逆子[さかご]の場合[ばあい]は難産[なんざん]になりやすいです。",
+   "contoh_id": "Jika posisi sungsang, mudah terjadi kesulitan melahirkan."
+  },
+  {
+   "kanji": "胎位",
+   "furigana": "たいい",
+   "arti": "Posisi janin dalam rahim",
+   "kategori": "Sapi",
+   "contoh_ja": "正常[せいじょう]な胎位[たいい]は前肢[ぜんし]と頭[あたま]から出[で]てきます。",
+   "contoh_id": "Posisi janin normal keluar mulai dari kaki depan dan kepala."
+  },
+  {
+   "kanji": "後産",
+   "furigana": "あとざん",
+   "arti": "Plasenta / ari-ari",
+   "kategori": "Sapi",
+   "contoh_ja": "分娩後[ぶんべんご]に後産[あとざん]が排出[はいしゅつ]されたか確認[かくにん]します。",
+   "contoh_id": "Memastikan apakah plasenta sudah keluar setelah melahirkan."
+  },
+  {
+   "kanji": "離乳",
+   "furigana": "りにゅう",
+   "arti": "Penyapihan anak ternak",
+   "kategori": "Sapi",
+   "contoh_ja": "子牛[こうし]の離乳[りにゅう]は生後[せいご]2〜3か月[げつ]で行[おこな]います。",
+   "contoh_id": "Penyapihan pedet dilakukan pada umur 2–3 bulan."
+  },
+  {
+   "kanji": "哺乳",
+   "furigana": "ほにゅう",
+   "arti": "Pemberian susu pada anak ternak",
+   "kategori": "Sapi",
+   "contoh_ja": "哺乳[ほにゅう]バケツで代用乳[だいようにゅう]を飲[の]ませます。",
+   "contoh_id": "Memberi minum susu pengganti dengan ember dot."
+  },
+  {
+   "kanji": "代用乳",
+   "furigana": "だいようにゅう",
+   "arti": "Susu pengganti (milk replacer)",
+   "kategori": "Sapi",
+   "contoh_ja": "代用乳[だいようにゅう]を適温[てきおん]のお湯[ゆ]で溶[と]かします。",
+   "contoh_id": "Melarutkan susu pengganti dengan air hangat suhu pas."
+  },
+  {
+   "kanji": "去勢",
+   "furigana": "きょせい",
+   "arti": "Kastrasi / pengebirian",
+   "kategori": "Sapi",
+   "contoh_ja": "肉質[にくしつ]をよくするため雄牛[おうし]を去勢[きょせい]します。",
+   "contoh_id": "Mengebiri sapi jantan agar kualitas daging lebih baik."
+  },
+  {
+   "kanji": "枝肉",
+   "furigana": "えだにく",
+   "arti": "Karkas daging",
+   "kategori": "Sapi",
+   "contoh_ja": "枝肉[えだにく]の格付[かくづけ]けでA5ランクを目指[めざ]します。",
+   "contoh_id": "Menargetkan peringkat A5 pada penilaian karkas daging."
+  },
+  {
+   "kanji": "枝肉歩留",
+   "furigana": "えだにくぶどまり",
+   "arti": "Persentase rendemen karkas",
+   "kategori": "Sapi",
+   "contoh_ja": "生体重[せいたいじゅう]に対[たい]する枝肉重量[えだにくじゅうりょう]が歩留[ぶどまり]です。",
+   "contoh_id": "Rendemen karkas adalah rasio berat karkas terhadap berat hidup."
+  },
+  {
+   "kanji": "脂肪交雑",
+   "furigana": "しぼうこうざつ",
+   "arti": "Marbling lemak (BMS)",
+   "kategori": "Sapi",
+   "contoh_ja": "脂肪交雑[しぼうこうざつ]の度合[どあ]いをBMSで評価[ひょうか]します。",
+   "contoh_id": "Tingkat marbling lemak dinilai menggunakan skor BMS."
+  },
+  {
+   "kanji": "増体量",
+   "furigana": "ぞうたいりょう",
+   "arti": "Pertambahan bobot badan",
+   "kategori": "Sapi",
+   "contoh_ja": "1日[にち]あたりの増体量[ぞうたいりょう]をDGといいます。",
+   "contoh_id": "Pertambahan bobot badan harian disebut DG (Daily Gain)."
+  },
+  {
+   "kanji": "出荷",
+   "furigana": "しゅっか",
+   "arti": "Pengiriman ke pasar / RPH",
+   "kategori": "Sapi",
+   "contoh_ja": "体重[たいじゅう]が750kgになったら出荷[しゅっか]します。",
+   "contoh_id": "Dikirim setelah berat badan mencapai 750 kg."
+  },
+  {
+   "kanji": "家畜市場",
+   "furigana": "かちくいちば",
+   "arti": "Pasar lelang ternak",
+   "kategori": "Sapi",
+   "contoh_ja": "子牛[こうし]を家畜市場[かちくいちば]でせりにかけます。",
+   "contoh_id": "Melelang pedet di pasar ternak."
+  },
+  {
+   "kanji": "血統",
+   "furigana": "けっとう",
+   "arti": "Silsilah keturunan (pedigree)",
+   "kategori": "Sapi",
+   "contoh_ja": "和牛[わぎゅう]は血統[けっとう]がとても重要[じゅうよう]です。",
+   "contoh_id": "Pada sapi Wagyu, silsilah keturunan sangat penting."
+  },
+  {
+   "kanji": "受胎率",
+   "furigana": "じゅたいりつ",
+   "arti": "Tingkat kebuntingan (conception rate)",
+   "kategori": "Sapi",
+   "contoh_ja": "受胎率[じゅたいりつ]を高[たか]めるために栄養管理[えいようかんり]をします。",
+   "contoh_id": "Mengelola nutrisi untuk meningkatkan tingkat kebuntingan."
+  },
+  {
+   "kanji": "流産",
+   "furigana": "りゅうざん",
+   "arti": "Keguguran",
+   "kategori": "Sapi",
+   "contoh_ja": "感染症[かんせんしょう]やストレスは流産[りゅうざん]の原因[げんいん]になります。",
+   "contoh_id": "Penyakit menular dan stres bisa menyebabkan keguguran."
+  },
+  {
+   "kanji": "死産",
+   "furigana": "しざん",
+   "arti": "Lahir mati (stillbirth)",
+   "kategori": "Sapi",
+   "contoh_ja": "分娩監視[ぶんべんかんし]カメラで死産[しざん]を防[ふせ]ぎます。",
+   "contoh_id": "Mencegah lahir mati dengan kamera pengawas kelahiran."
+  },
+  {
+   "kanji": "雄牛",
+   "furigana": "おうし",
+   "arti": "Sapi jantan",
+   "kategori": "Sapi",
+   "contoh_ja": "種雄牛[しゅおうし]の凍結精液[とうけつせいえき]を使[つか]います。",
+   "contoh_id": "Menggunakan semen beku dari sapi pejantan unggul."
+  },
+  {
+   "kanji": "雌牛",
+   "furigana": "めうし",
+   "arti": "Sapi betina",
+   "kategori": "Sapi",
+   "contoh_ja": "繁殖用[はんしょくよう]の雌牛[めうし]を大切[たいせつ]に育[そだ]てます。",
+   "contoh_id": "Memelihara sapi betina indukan dengan baik."
+  },
+  {
+   "kanji": "凍結精液",
+   "furigana": "とうけつせいえき",
+   "arti": "Semen beku",
+   "kategori": "Sapi",
+   "contoh_ja": "凍結精液[とうけつせいえき]は液体窒素[えきたいちっそ]で保存[ほぞん]します。",
+   "contoh_id": "Semen beku disimpan dalam nitrogen cair."
+  },
+  {
+   "kanji": "直腸検査",
+   "furigana": "ちょくちょうけんさ",
+   "arti": "Palpasi rektal (cek kebuntingan)",
+   "kategori": "Sapi",
+   "contoh_ja": "獣医師[じゅういし]が直腸検査[ちょくちょうけんさ]で妊娠鑑定[にんしんかんてい]をします。",
+   "contoh_id": "Dokter hewan memeriksa kebuntingan lewat palpasi rektal."
+  },
+  {
+   "kanji": "肥育前期",
+   "furigana": "ひいくぜんき",
+   "arti": "Fase awal penggemukan",
+   "kategori": "Sapi",
+   "contoh_ja": "肥育前期[ひいくぜんき]は粗飼料[そしりょう]をしっかり与[あた]えます。",
+   "contoh_id": "Pada fase awal penggemukan berikan hijauan yang cukup."
+  },
+  {
+   "kanji": "肥育後期",
+   "furigana": "ひいくこうき",
+   "arti": "Fase akhir penggemukan",
+   "kategori": "Sapi",
+   "contoh_ja": "肥育後期[ひいくこうき]はビタミンAを調整[ちょうせい]します。",
+   "contoh_id": "Pada fase akhir penggemukan kadar vitamin A diatur."
+  },
+  {
+   "kanji": "栄養度",
+   "furigana": "えいようど",
+   "arti": "Skor kondisi tubuh (BCS)",
+   "kategori": "Sapi",
+   "contoh_ja": "ボディコンディションスコアで栄養度[えいようど]を見[み]ます。",
+   "contoh_id": "Melihat kondisi nutrisi lewat Body Condition Score."
+  },
+  {
+   "kanji": "輸送ストレス",
+   "furigana": "ゆそうすとれす",
+   "arti": "Stres transportasi",
+   "kategori": "Sapi",
+   "contoh_ja": "導入時[どうにゅうじ]の輸送[ゆそう]ストレスを減[へ]らします。",
+   "contoh_id": "Mengurangi stres transportasi saat ternak baru masuk."
+  },
+  {
+   "kanji": "群管理",
+   "furigana": "ぐんかんり",
+   "arti": "Manajemen berkelompok",
+   "kategori": "Sapi",
+   "contoh_ja": "成長段階[せいちょうだんかい]ごとに分[わ]けて群管理[ぐんかんり]します。",
+   "contoh_id": "Mengelola kelompok ternak berdasarkan fase pertumbuhan."
+  },
+  {
+   "kanji": "個体管理",
+   "furigana": "こたいかんり",
+   "arti": "Manajemen per individu",
+   "kategori": "Sapi",
+   "contoh_ja": "1頭[とう]ずつの体調[たいちょう]を個体管理[こたいかんり]します。",
+   "contoh_id": "Mengelola kondisi fisik tiap ekor secara individual."
+  },
+  {
+   "kanji": "と畜場",
+   "furigana": "とちくじょう",
+   "arti": "Rumah potong hewan (RPH)",
+   "kategori": "Sapi",
+   "contoh_ja": "肥育牛[ひいくぎゅう]をトラックでと畜場[ちくじょう]へ運[はこ]びます。",
+   "contoh_id": "Mengangkut sapi gemuk ke RPH menggunakan truk."
+  },
+  {
+   "kanji": "養豚",
+   "furigana": "ようとん",
+   "arti": "Peternakan babi",
+   "kategori": "Babi",
+   "contoh_ja": "養豚場[ようとんじょう]では防疫管理[ぼうえきかんり]が厳[きび]しいです。",
+   "contoh_id": "Di peternakan babi pengelolaan biosekuriti sangat ketat."
+  },
+  {
+   "kanji": "母豚",
+   "furigana": "ぼとん",
+   "arti": "Induk babi betina",
+   "kategori": "Babi",
+   "contoh_ja": "母豚[ぼとん]は1回[かい]に約[やく]10〜12頭[とう]の子豚[こぶた]を産[う]みます。",
+   "contoh_id": "Induk babi melahirkan sekitar 10–12 anak sekali beranak."
+  },
+  {
+   "kanji": "子豚",
+   "furigana": "こぶた",
+   "arti": "Anak babi (piglet)",
+   "kategori": "Babi",
+   "contoh_ja": "生[う]まれたばかりの子豚[こぶた]は寒[さむ]さに弱[よわ]いです。",
+   "contoh_id": "Anak babi yang baru lahir rentan terhadap suhu dingin."
+  },
+  {
+   "kanji": "大ヨークシャー種",
+   "furigana": "だいよーくしゃーしゅ",
+   "arti": "Babi ras Large Yorkshire (W)",
+   "kategori": "Babi",
+   "contoh_ja": "大[だい]ヨークシャー種[しゅ]は母性[ぼせい]が優[すぐ]れています。",
+   "contoh_id": "Babi ras Large Yorkshire memiliki sifat keibuan yang unggul."
+  },
+  {
+   "kanji": "ランドレース種",
+   "furigana": "らんどれーすしゅ",
+   "arti": "Babi ras Landrace (L)",
+   "kategori": "Babi",
+   "contoh_ja": "ランドレース種[しゅ]は胴[どう]が長[なが]い品種[ひんしゅ]です。",
+   "contoh_id": "Babi ras Landrace adalah jenis yang bertubuh panjang."
+  },
+  {
+   "kanji": "デュロック種",
+   "furigana": "でゅろっくしゅ",
+   "arti": "Babi ras Duroc (D)",
+   "kategori": "Babi",
+   "contoh_ja": "デュロック種[しゅ]は肉質[にくしつ]がよい茶色[ちゃいろ]の豚[ぶた]です。",
+   "contoh_id": "Babi Duroc adalah babi cokelat dengan kualitas daging baik."
+  },
+  {
+   "kanji": "三元交配豚",
+   "furigana": "さんげんこうはいとん",
+   "arti": "Babi persilangan tiga ras (LWD)",
+   "kategori": "Babi",
+   "contoh_ja": "日本[にほん]の肉豚[にくとん]の多[おお]くは三元交配豚[さんげんこうはいとん]です。",
+   "contoh_id": "Sebagian besar babi potong Jepang adalah persilangan 3 ras."
+  },
+  {
+   "kanji": "妊娠期間(豚)",
+   "furigana": "にんしんきかん",
+   "arti": "Masa kebuntingan babi (114 hari)",
+   "kategori": "Babi",
+   "contoh_ja": "豚[ぶた]の妊娠期間[にんしんきかん]は3か月[げつ]3週間[しゅうかん]3日[にち](114日[にち])です。",
+   "contoh_id": "Masa bunting babi adalah 3 bulan 3 minggu 3 hari (114 hari)."
+  },
+  {
+   "kanji": "分娩柵",
+   "furigana": "ぶんべんさく",
+   "arti": "Kandang jepit beranak babi (farrowing crate)",
+   "kategori": "Babi",
+   "contoh_ja": "圧死[あっし]を防[ふせ]ぐために分娩柵[ぶんべんさく]を使[つか]います。",
+   "contoh_id": "Menggunakan kandang beranak untuk mencegah anak tertindih."
+  },
+  {
+   "kanji": "圧死",
+   "furigana": "あっし",
+   "arti": "Mati tertindih induk",
+   "kategori": "Babi",
+   "contoh_ja": "母豚[ぼとん]による子豚[こぶた]の圧死[あっし]に注意[ちゅうい]します。",
+   "contoh_id": "Mewaspadai kematian anak babi akibat tertindih induknya."
+  },
+  {
+   "kanji": "保温箱",
+   "furigana": "ほおんばこ",
+   "arti": "Kotak penghangat anak babi",
+   "kategori": "Babi",
+   "contoh_ja": "子豚[こぶた]のために保温箱[ほおんばこ]を30℃に保[たも]ちます。",
+   "contoh_id": "Menjaga suhu kotak penghangat anak babi pada 30°C."
+  },
+  {
+   "kanji": "鉄剤投与",
+   "furigana": "てつざいとうよ",
+   "arti": "Pemberian suplemen zat besi",
+   "kategori": "Babi",
+   "contoh_ja": "貧血予防[ひんけつよぼう]のため生後[せいご]3日目[みっかめ]に鉄剤投与[てつざいとうよ]をします。",
+   "contoh_id": "Memberikan zat besi pada hari ke-3 untuk mencegah anemia."
+  },
+  {
+   "kanji": "切歯",
+   "furigana": "せっし",
+   "arti": "Pemotongan gigi taring anak babi",
+   "kategori": "Babi",
+   "contoh_ja": "母豚[ぼとん]の乳頭[にゅうとう]を傷[きず]つけないよう切歯[せっし]します。",
+   "contoh_id": "Memotong gigi taring agar tidak melukai puting induk."
+  },
+  {
+   "kanji": "断尾",
+   "furigana": "だんび",
+   "arti": "Pemotongan ekor anak babi",
+   "kategori": "Babi",
+   "contoh_ja": "尾[お]かじりを防[ふせ]ぐために断尾[だんび]を行[おこな]います。",
+   "contoh_id": "Melakukan pemotongan ekor untuk mencegah saling gigit ekor."
+  },
+  {
+   "kanji": "尾かじり",
+   "furigana": "おかじり",
+   "arti": "Perilaku menggigit ekor sesama",
+   "kategori": "Babi",
+   "contoh_ja": "ストレスや密飼[みつが]いで尾[お]かじりが起[お]きます。",
+   "contoh_id": "Menggigit ekor terjadi karena stres atau kandang terlalu padat."
+  },
+  {
+   "kanji": "里子",
+   "furigana": "さとご",
+   "arti": "Penitipan anak ke induk lain (cross-fostering)",
+   "kategori": "Babi",
+   "contoh_ja": "産子数[さんしすう]が多[おお]いときは他[ほか]の母豚[ぼとん]へ里子[さとご]に出[だ]します。",
+   "contoh_id": "Jika jumlah anak terlalu banyak, dititipkan ke induk lain."
+  },
+  {
+   "kanji": "離乳豚舎",
+   "furigana": "りにゅうとんしゃ",
+   "arti": "Kandang babi sapihan",
+   "kategori": "Babi",
+   "contoh_ja": "生後[せいご]3〜4週間[しゅうかん]で離乳豚舎[りにゅうとんしゃ]へ移動[いどう]します。",
+   "contoh_id": "Dipindahkan ke kandang sapihan pada umur 3–4 minggu."
+  },
+  {
+   "kanji": "肥育豚舎",
+   "furigana": "ひいくとんしゃ",
+   "arti": "Kandang penggemukan babi",
+   "kategori": "Babi",
+   "contoh_ja": "肥育豚舎[ひいくとんしゃ]で出荷体重[しゅっかたいじゅう]115kgまで育[そだ]てます。",
+   "contoh_id": "Dibesarkan di kandang penggemukan hingga berat 115 kg."
+  },
+  {
+   "kanji": "オールイン・オールアウト",
+   "furigana": null,
+   "arti": "Sistem masuk-keluar serentak",
+   "kategori": "Babi",
+   "contoh_ja": "オールイン・オールアウトで豚舎[とんしゃ]を完全消毒[かんぜんしょうどく]します。",
+   "contoh_id": "Mendisinfeksi kandang total dengan sistem masuk-keluar serentak."
+  },
+  {
+   "kanji": "豚熱",
+   "furigana": "とんねつ",
+   "arti": "Demam babi klasik (CSF)",
+   "kategori": "Babi",
+   "contoh_ja": "豚熱[とんねつ]は法定伝染病[ほうていでんせんびょう]に指定[してい]されています。",
+   "contoh_id": "Demam babi klasik ditetapkan sebagai penyakit menular wajib lapor."
+  },
+  {
+   "kanji": "アフリカ豚熱",
+   "furigana": "あふりかとんねつ",
+   "arti": "Demam babi Afrika (ASF)",
+   "kategori": "Babi",
+   "contoh_ja": "アフリカ豚熱[とんねつ]には有効[ゆうこう]なワクチンがありません。",
+   "contoh_id": "Belum ada vaksin efektif untuk Demam Babi Afrika."
+  },
+  {
+   "kanji": "豚流行性下痢",
+   "furigana": "とんりゅうこうせいげり",
+   "arti": "Diare epidemik babi (PED)",
+   "kategori": "Babi",
+   "contoh_ja": "豚流行性下痢[とんりゅうこうせいげり]は子豚[こぶた]の死亡率[しぼうりつ]が高[たか]いです。",
+   "contoh_id": "Diare epidemik babi memiliki angka kematian tinggi pada anak babi."
+  },
+  {
+   "kanji": "豚丹毒",
+   "furigana": "とんたんどく",
+   "arti": "Erisipelas babi (bercak merah)",
+   "kategori": "Babi",
+   "contoh_ja": "豚丹毒[とんたんどく]になると皮膚[ひふ]に菱形[ひしがた]の斑点[はんてん]が出[で]ます。",
+   "contoh_id": "Jika terkena erisipelas babi, muncul bercak belah ketupat di kulit."
+  },
+  {
+   "kanji": "ウインドレス豚舎",
+   "furigana": "ういんどれすとんしゃ",
+   "arti": "Kandang babi tertutup (closed house)",
+   "kategori": "Babi",
+   "contoh_ja": "ウインドレス豚舎[とんしゃ]は換気扇[かんきせん]で温度[おんど]を管理[かんり]します。",
+   "contoh_id": "Kandang tertutup mengatur suhu menggunakan kipas ventilasi."
+  },
+  {
+   "kanji": "開放豚舎",
+   "furigana": "かいほうとんしゃ",
+   "arti": "Kandang babi terbuka",
+   "kategori": "Babi",
+   "contoh_ja": "開放豚舎[かいほうとんしゃ]はカーテンで風通[かぜとお]しを調整[ちょうせい]します。",
+   "contoh_id": "Kandang terbuka mengatur sirkulasi udara dengan tirai."
+  },
+  {
+   "kanji": "スノコ床",
+   "furigana": "すのこゆか",
+   "arti": "Lantai berlubang / slat",
+   "kategori": "Babi",
+   "contoh_ja": "スノコ床[ゆか]はふん尿[にょう]が下[した]に落[お]ちて清潔[せいけつ]です。",
+   "contoh_id": "Lantai slat menjaga kebersihan karena kotoran jatuh ke bawah."
+  },
+  {
+   "kanji": "不断給餌",
+   "furigana": "ふだんきゅうじ",
+   "arti": "Pemberian pakan ad libitum (terus-menerus)",
+   "kategori": "Babi",
+   "contoh_ja": "肥育豚[ひいくとん]には不断給餌[ふだんきゅうじ]でえさを与[あた]えます。",
+   "contoh_id": "Babi penggemukan diberi pakan secara terus-menerus."
+  },
+  {
+   "kanji": "制限給餌",
+   "furigana": "せいげんきゅうじ",
+   "arti": "Pemberian pakan terbatas",
+   "kategori": "Babi",
+   "contoh_ja": "妊娠豚[にんしんとん]には肥満防止[ひまんぼうし]のため制限給餌[せいげんきゅうじ]をします。",
+   "contoh_id": "Induk bunting diberi pakan terbatas untuk mencegah kegemukan."
+  },
+  {
+   "kanji": "背脂肪厚",
+   "furigana": "はいしぼうあつ",
+   "arti": "Ketebalan lemak punggung",
+   "kategori": "Babi",
+   "contoh_ja": "背脂肪厚[はいしぼうあつ]を測[はか]って肉質[にくしつ]を判断[はんだん]します。",
+   "contoh_id": "Mengukur ketebalan lemak punggung untuk menilai kualitas daging."
+  },
+  {
+   "kanji": "ロース芯面積",
+   "furigana": "ろーすしんめんせき",
+   "arti": "Luas area daging has luar (loin)",
+   "kategori": "Babi",
+   "contoh_ja": "ロース芯面積[しんめんせき]が広[ひろ]いと高[たか]く評価[ひょうか]されます。",
+   "contoh_id": "Luas area daging loin yang lebar mendapat penilaian tinggi."
+  },
+  {
+   "kanji": "繁殖豚",
+   "furigana": "はんしょくとん",
+   "arti": "Babi bibit / indukan",
+   "kategori": "Babi",
+   "contoh_ja": "繁殖豚[はんしょくとん]の管理[かんり]は記録[きろく]がとても大切[たいせつ]です。",
+   "contoh_id": "Pencatatan sangat penting dalam pengelolaan babi indukan."
+  },
+  {
+   "kanji": "種雄豚",
+   "furigana": "しゅおすとん",
+   "arti": "Babi pejantan pemacek",
+   "kategori": "Babi",
+   "contoh_ja": "種雄豚[しゅおすとん]から精液[せいえき]を採取[さいしゅ]します。",
+   "contoh_id": "Mengambil semen dari babi pejantan pemacek."
+  },
+  {
+   "kanji": "経産豚",
+   "furigana": "けいさんとん",
+   "arti": "Induk babi yang pernah beranak",
+   "kategori": "Babi",
+   "contoh_ja": "経産豚[けいさんとん]は初産豚[しょさんとん]より産子数[さんしすう]が多[おお]いです。",
+   "contoh_id": "Induk yang sudah pernah beranak jumlah anaknya lebih banyak."
+  },
+  {
+   "kanji": "初産豚",
+   "furigana": "しょさんとん",
+   "arti": "Induk babi beranak pertama kali",
+   "kategori": "Babi",
+   "contoh_ja": "初産豚[しょさんとん]は丁寧[ていねい]に分娩介助[ぶんべんかいじょ]をします。",
+   "contoh_id": "Membantu kelahiran induk pertama kali dengan cermat."
+  },
+  {
+   "kanji": "換気",
+   "furigana": "かんき",
+   "arti": "Ventilasi udara kandang",
+   "kategori": "Babi",
+   "contoh_ja": "アンモニアガスを抜[ぬ]くため換気[かんき]をよくします。",
+   "contoh_id": "Memperbaiki ventilasi untuk membuang gas amonia."
+  },
+  {
+   "kanji": "密飼い",
+   "furigana": "みつがい",
+   "arti": "Kepadatan ternak berlebih (overcrowding)",
+   "kategori": "Babi",
+   "contoh_ja": "密飼[みつが]いはストレスや病気[びょうき]の原因[げんいん]になります。",
+   "contoh_id": "Kepadatan berlebih menyebabkan stres dan penyakit."
+  },
+  {
+   "kanji": "肉豚",
+   "furigana": "にくとん",
+   "arti": "Babi potong / pedaging",
+   "kategori": "Babi",
+   "contoh_ja": "肉豚[にくとん]は生後[せいご]約[やく]6か月[げつ]で出荷[しゅっか]されます。",
+   "contoh_id": "Babi potong dikirim pada usia sekitar 6 bulan."
+  },
+  {
+   "kanji": "水飲み場",
+   "furigana": "みずのみば",
+   "arti": "Tempat minum (nipple drinker)",
+   "kategori": "Babi",
+   "contoh_ja": "ウォーターカップの水[みず]が出[で]るか毎日[まいにち]点検[てんけん]します。",
+   "contoh_id": "Memeriksa setiap hari apakah air minum keluar lancar."
+  },
+  {
+   "kanji": "ふん尿処理",
+   "furigana": "ふんにょうしょり",
+   "arti": "Pengolahan limbah kotoran & urin",
+   "kategori": "Babi",
+   "contoh_ja": "適切[てきせつ]なふん尿処理[にょうしょり]で環境[かんきょう]を守[まも]ります。",
+   "contoh_id": "Menjaga lingkungan dengan pengolahan limbah yang tepat."
+  },
+  {
+   "kanji": "SPF豚",
+   "furigana": "えすぴーえふとん",
+   "arti": "Babi bebas patogen spesifik",
+   "kategori": "Babi",
+   "contoh_ja": "SPF豚[とん]は特定[とくてい]の病原体[びょうげんたい]を持[も]たない豚[ぶた]です。",
+   "contoh_id": "Babi SPF adalah babi yang bebas dari patogen tertentu."
+  },
+  {
+   "kanji": "養鶏",
+   "furigana": "ようけい",
+   "arti": "Peternakan unggas / ayam",
+   "kategori": "Ayam",
+   "contoh_ja": "採卵鶏[さいらんけい]と肉用鶏[にくようけい]の養鶏場[ようけいじょう]があります。",
+   "contoh_id": "Ada peternakan ayam petelur dan ayam pedaging."
+  },
+  {
+   "kanji": "採卵鶏",
+   "furigana": "さいらんけい",
+   "arti": "Ayam petelur (layer)",
+   "kategori": "Ayam",
+   "contoh_ja": "採卵鶏[さいらんけい]の卵[たまご]を集卵[しゅうらん]ベルトで集[あつ]めます。",
+   "contoh_id": "Mengumpulkan telur ayam petelur dengan ban berjalan."
+  },
+  {
+   "kanji": "肉用鶏",
+   "furigana": "にくようけい",
+   "arti": "Ayam pedaging (broiler)",
+   "kategori": "Ayam",
+   "contoh_ja": "肉用鶏[にくようけい]は平飼[ひらが]いで育[そだ]てるのが一般的[いっぱんてき]です。",
+   "contoh_id": "Ayam pedaging umumnya dipelihara dengan sistem umbaran lantai."
+  },
+  {
+   "kanji": "ブロイラー",
+   "furigana": null,
+   "arti": "Ayam ras pedaging cepat tumbuh",
+   "kategori": "Ayam",
+   "contoh_ja": "ブロイラーは約[やく]50日[にち]で出荷[しゅっか]サイズになります。",
+   "contoh_id": "Ayam broiler mencapai ukuran panen dalam waktu sekitar 50 hari."
+  },
+  {
+   "kanji": "白色レグホーン種",
+   "furigana": "はくしょくれぐほーんしゅ",
+   "arti": "Ayam ras White Leghorn",
+   "kategori": "Ayam",
+   "contoh_ja": "白色[はくしょく]レグホーン種[しゅ]は白[しろ]い卵[たまご]をたくさん産[う]みます。",
+   "contoh_id": "Ayam White Leghorn menghasilkan banyak telur putih."
+  },
+  {
+   "kanji": "ロードアイランドレッド種",
+   "furigana": "ろーどあいらんどれっどしゅ",
+   "arti": "Ayam ras Rhode Island Red",
+   "kategori": "Ayam",
+   "contoh_ja": "ロードアイランドレッド種[しゅ]は赤玉[あかだま]を産[う]みます。",
+   "contoh_id": "Ayam Rhode Island Red menghasilkan telur cangkang cokelat."
+  },
+  {
+   "kanji": "ひな",
+   "furigana": null,
+   "arti": "Anak ayam (DOC / chick)",
+   "kategori": "Ayam",
+   "contoh_ja": "孵化場[ふかじょう]から初生[しょせい]ひなを導入[どうにゅう]します。",
+   "contoh_id": "Mendatangkan anak ayam umur sehari dari penetasan."
+  },
+  {
+   "kanji": "育雛",
+   "furigana": "いくすう",
+   "arti": "Pemeliharaan anak ayam (brooding)",
+   "kategori": "Ayam",
+   "contoh_ja": "育雛期[いくすうき]は温度管理[おんどかんり]が最[もっと]も重要[じゅうよう]です。",
+   "contoh_id": "Pengaturan suhu sangat penting pada masa brooding anak ayam."
+  },
+  {
+   "kanji": "平飼い",
+   "furigana": "ひらがい",
+   "arti": "Sistem kandang lantai (litter)",
+   "kategori": "Ayam",
+   "contoh_ja": "平飼[ひらが]いは床[ゆか]にもみ殻[がら]を敷[し]いて飼[か]います。",
+   "contoh_id": "Sistem litter memelihara ayam di lantai beralas sekam padi."
+  },
+  {
+   "kanji": "ケージ飼い",
+   "furigana": "けーじがい",
+   "arti": "Sistem kandang baterai / sangkar",
+   "kategori": "Ayam",
+   "contoh_ja": "採卵鶏[さいらんけい]は多段式[ただんしき]ケージ飼[が]いが多[おお]いです。",
+   "contoh_id": "Ayam petelur banyak dipelihara dengan kandang baterai bertingkat."
+  },
+  {
+   "kanji": "産卵率",
+   "furigana": "さんらんりつ",
+   "arti": "Persentase produksi telur (Hen-day)",
+   "kategori": "Ayam",
+   "contoh_ja": "産卵率[さんらんりつ]は産卵個数[さんらんこすう]÷飼育羽数[しいくはすう]×100です。",
+   "contoh_id": "Persentase bertelur adalah jumlah telur ÷ jumlah ayam × 100."
+  },
+  {
+   "kanji": "集卵",
+   "furigana": "しゅうらん",
+   "arti": "Pengumpulan telur",
+   "kategori": "Ayam",
+   "contoh_ja": "割[わ]れ卵[たまご]を取[と]り除[のぞ]きながら集卵[しゅうらん]します。",
+   "contoh_id": "Mengumpulkan telur sambil memisahkan telur yang retak."
+  },
+  {
+   "kanji": "破卵",
+   "furigana": "はらん",
+   "arti": "Telur retak / pecah",
+   "kategori": "Ayam",
+   "contoh_ja": "破卵[はらん]は細菌[さいきん]が入[はい]りやすいので出荷[しゅっか]できません。",
+   "contoh_id": "Telur retak tidak bisa dikirim karena mudah dimasuki bakteri."
+  },
+  {
+   "kanji": "汚卵",
+   "furigana": "おらん",
+   "arti": "Telur kotor terkena feses",
+   "kategori": "Ayam",
+   "contoh_ja": "汚卵[おらん]はGPセンターで洗卵[せんらん]・殺菌[さっきん]されます。",
+   "contoh_id": "Telur kotor dicuci dan disterilkan di pusat pengemasan (GP)."
+  },
+  {
+   "kanji": "点灯管理",
+   "furigana": "てんとうかんり",
+   "arti": "Pengaturan pencahayaan (lighting)",
+   "kategori": "Ayam",
+   "contoh_ja": "点灯管理[てんとうかんり]で日照時間[にっしょうじかん]を調整[ちょうせい]し産卵[さんらん]を促[うなが]します。",
+   "contoh_id": "Mengatur pencahayaan untuk merangsang produksi telur."
+  },
+  {
+   "kanji": "強制換羽",
+   "furigana": "きょうせいかんう",
+   "arti": "Perontokan bulu terprogram (molting)",
+   "kategori": "Ayam",
+   "contoh_ja": "換羽[かんう]の間[あいだ]は産卵[さんらん]が一時的[いちじてき]に止[と]まります。",
+   "contoh_id": "Selama masa ganti bulu produksi telur berhenti sementara."
+  },
+  {
+   "kanji": "デビーク",
+   "furigana": null,
+   "arti": "Pemotongan ujung paruh (beak trimming)",
+   "kategori": "Ayam",
+   "contoh_ja": "尻[しり]つつきを防[ふせ]ぐためひなの時[とき]にデビークします。",
+   "contoh_id": "Memotong ujung paruh saat kecil untuk mencegah kanibalisme."
+  },
+  {
+   "kanji": "つつき",
+   "furigana": null,
+   "arti": "Perilaku mematuk sesama (pecking)",
+   "kategori": "Ayam",
+   "contoh_ja": "明[あか]るすぎるとつつきが発生[はっせい]しやすくなります。",
+   "contoh_id": "Jika kandang terlalu terang mudah terjadi perilaku saling patuk."
+  },
+  {
+   "kanji": "高病原性鳥インフルエンザ",
+   "furigana": "こうびょうげんせいとりいんふるえんざ",
+   "arti": "Flu burung patogenitas tinggi (HPAI)",
+   "kategori": "Ayam",
+   "contoh_ja": "高病原性鳥[こうびょうげんせいとり]インフルエンザは野鳥[やちょう]から運[はこ]ばれます。",
+   "contoh_id": "Flu burung patogenitas tinggi dibawa oleh burung liar."
+  },
+  {
+   "kanji": "防鳥ネット",
+   "furigana": "ぼうちょうねっと",
+   "arti": "Jaring pencegah burung liar",
+   "kategori": "Ayam",
+   "contoh_ja": "鶏舎[けいしゃ]の窓[まど]に防鳥[ぼうちょう]ネットを張[は]ります。",
+   "contoh_id": "Memasang jaring pencegah burung liar di jendela kandang ayam."
+  },
+  {
+   "kanji": "消石灰",
+   "furigana": "しょうせっかい",
+   "arti": "Kapur tohor / kalsium hidroksida",
+   "kategori": "Ayam",
+   "contoh_ja": "鶏舎[けいしゃ]の周囲[しゅうい]に消石灰[しょうせっかい]を散布[さんぷ]して消毒[しょうどく]します。",
+   "contoh_id": "Menaburkan kapur disinfektan di sekeliling kandang ayam."
+  },
+  {
+   "kanji": "そ嚢",
+   "furigana": "そのう",
+   "arti": "Tembolok ayam (crop)",
+   "kategori": "Ayam",
+   "contoh_ja": "飲[の]み込[こ]んだえさはまずそ嚢[のう]にたまります。",
+   "contoh_id": "Pakan yang ditelan ayam pertama kali disimpan di tembolok."
+  },
+  {
+   "kanji": "筋胃",
+   "furigana": "きんい",
+   "arti": "Ampela ayam (gizzard)",
+   "kategori": "Ayam",
+   "contoh_ja": "筋胃[きんい]（砂肝[すなぎも]）で硬[かた]い穀物[こくもつ]をすりつぶします。",
+   "contoh_id": "Ampela menggiling biji-bijian keras hingga halus."
+  },
+  {
+   "kanji": "腺胃",
+   "furigana": "せんい",
+   "arti": "Proventrikulus (lambung kelenjar)",
+   "kategori": "Ayam",
+   "contoh_ja": "腺胃[せんい]から消化液[しょうかえき]が分泌[ぶんぴつ]されます。",
+   "contoh_id": "Cairan pencernaan disekresikan dari proventrikulus."
+  },
+  {
+   "kanji": "総排泄腔",
+   "furigana": "そうはいせつくう",
+   "arti": "Kloaka (saluran pembuangan & bertelur)",
+   "kategori": "Ayam",
+   "contoh_ja": "鶏[にわとり]は総排泄腔[そうはいせつくう]からふん尿[にょう]と卵[たまご]を出[だ]します。",
+   "contoh_id": "Ayam mengeluarkan kotoran dan telur melalui kloaka."
+  },
+  {
+   "kanji": "とさか",
+   "furigana": null,
+   "arti": "Jengger ayam (comb)",
+   "kategori": "Ayam",
+   "contoh_ja": "健康[けんこう]な鶏[にわとり]のとさかは鮮[あざ]やかな赤色[あかいろ]です。",
+   "contoh_id": "Jengger ayam yang sehat berwarna merah cerah."
+  },
+  {
+   "kanji": "羽毛",
+   "furigana": "うもう",
+   "arti": "Bulu unggas",
+   "kategori": "Ayam",
+   "contoh_ja": "羽毛[うもう]のツヤで健康状態[けんこうじょうたい]を観察[かんさつ]します。",
+   "contoh_id": "Mengamati kondisi kesehatan dari kilau bulu ayam."
+  },
+  {
+   "kanji": "飼料要求率",
+   "furigana": "しりょうようきゅうりつ",
+   "arti": "Rasio konversi pakan (FCR)",
+   "kategori": "Ayam",
+   "contoh_ja": "飼料要求率[しりょうようきゅうりつ]が低[ひく]いほど効率[こうりつ]よく育[そだ]ちます。",
+   "contoh_id": "Semakin rendah rasio FCR, semakin efisien pertumbuhan ternak."
+  },
+  {
+   "kanji": "ワクモ",
+   "furigana": null,
+   "arti": "Tungau merah ayam (red mite)",
+   "kategori": "Ayam",
+   "contoh_ja": "ワクモは夜[よる]に鶏[にわとり]から吸血[きゅうけつ]する害虫[がいちゅう]です。",
+   "contoh_id": "Tungau merah adalah hama yang mengisap darah ayam di malam hari."
+  },
+  {
+   "kanji": "鶏ふん",
+   "furigana": "けいふん",
+   "arti": "Kotoran ayam",
+   "kategori": "Ayam",
+   "contoh_ja": "鶏[けい]ふんを発酵[はっこう]させて有機肥料[ゆうきひりょう]にします。",
+   "contoh_id": "Memfermentasi kotoran ayam menjadi pupuk organik."
+  },
+  {
+   "kanji": "ニューカッスル病",
+   "furigana": "にゅーかっするびょう",
+   "arti": "Penyakit Tetelo (Newcastle Disease)",
+   "kategori": "Ayam",
+   "contoh_ja": "ニューカッスル病[びょう]のワクチンを接種[せっしゅ]します。",
+   "contoh_id": "Memberikan vaksinasi penyakit Newcastle (Tetelo)."
+  },
+  {
+   "kanji": "マレック病",
+   "furigana": "まれっくびょう",
+   "arti": "Penyakit Marek pada ayam",
+   "kategori": "Ayam",
+   "contoh_ja": "孵化場[ふかじょう]でマレック病[びょう]のワクチンを打[う]ちます。",
+   "contoh_id": "Vaksin penyakit Marek disuntikkan di tempat penetasan."
+  },
+  {
+   "kanji": "コクシジウム症",
+   "furigana": "こくしじうむしょう",
+   "arti": "Koksidiosis (berak darah)",
+   "kategori": "Ayam",
+   "contoh_ja": "コクシジウム症[しょう]は血便[けつべん]が出[で]る病気[びょうき]です。",
+   "contoh_id": "Koksidiosis adalah penyakit yang menyebabkan berak darah."
+  },
+  {
+   "kanji": "サルモネラ菌",
+   "furigana": "さるもねらきん",
+   "arti": "Bakteri Salmonella",
+   "kategori": "Ayam",
+   "contoh_ja": "卵[たまご]のサルモネラ菌対策[きんたいさく]を徹底[てってい]します。",
+   "contoh_id": "Menegakkan pengendalian bakteri Salmonella pada telur."
+  },
+  {
+   "kanji": "卵殻",
+   "furigana": "らんかく",
+   "arti": "Cangkang telur",
+   "kategori": "Ayam",
+   "contoh_ja": "カルシウムが不足[ふそく]すると卵殻[らんかく]が薄[うす]くなります。",
+   "contoh_id": "Jika kekurangan kalsium, cangkang telur menjadi tipis."
+  },
+  {
+   "kanji": "卵黄",
+   "furigana": "らんおう",
+   "arti": "Kuning telur",
+   "kategori": "Ayam",
+   "contoh_ja": "トウモロコシを与[あた]えると卵黄[らんおう]の色[いろ]が濃[こ]くなります。",
+   "contoh_id": "Pemberian jagung membuat warna kuning telur lebih pekat."
+  },
+  {
+   "kanji": "卵白",
+   "furigana": "らんぱく",
+   "arti": "Putih telur",
+   "kategori": "Ayam",
+   "contoh_ja": "新鮮[しんせん]な卵[たまご]は濃厚卵白[のうこうらんぱく]が盛[も]り上[あ]がっています。",
+   "contoh_id": "Telur segar memiliki putih telur kental yang menjulang."
+  },
+  {
+   "kanji": "淘汰",
+   "furigana": "とうた",
+   "arti": "Afkir / seleksi ternak tidak produktif",
+   "kategori": "Ayam",
+   "contoh_ja": "産卵[さんらん]しなくなった鶏[にわとり]を淘汰[とうた]します。",
+   "contoh_id": "Mengafkir ayam yang sudah tidak lagi bertelur."
+  },
+  {
+   "kanji": "成鶏",
+   "furigana": "せいけい",
+   "arti": "Ayam dewasa siap bertelur",
+   "kategori": "Ayam",
+   "contoh_ja": "生後[せいご]150日[にち]ごろから成鶏[せいけい]になります。",
+   "contoh_id": "Menjadi ayam dewasa mulai sekitar umur 150 hari."
+  },
+  {
+   "kanji": "地鶏",
+   "furigana": "じどり",
+   "arti": "Ayam kampung khas Jepang (Jidori)",
+   "kategori": "Ayam",
+   "contoh_ja": "地鶏[じどり]は歯[は]ごたえと旨味[うまみ]があります。",
+   "contoh_id": "Ayam Jidori memiliki tekstur kenyal dan rasa gurih."
+  },
+  {
+   "kanji": "飼料",
+   "furigana": "しりょう",
+   "arti": "Pakan ternak",
+   "kategori": "Pakan",
+   "contoh_ja": "家畜[かちく]の成長[せいちょう]に合[あ]わせて飼料[しりょう]を配合[はいごう]します。",
+   "contoh_id": "Meramu pakan sesuai tahap pertumbuhan ternak."
+  },
+  {
+   "kanji": "粗飼料",
+   "furigana": "そしりょう",
+   "arti": "Pakan hijauan berserat (roughage)",
+   "kategori": "Pakan",
+   "contoh_ja": "牧草[ぼくそう]やサイレージは粗飼料[そしりょう]に分類[ぶんるい]されます。",
+   "contoh_id": "Rumput dan silase diklasifikasikan sebagai pakan hijauan."
+  },
+  {
+   "kanji": "濃厚飼料",
+   "furigana": "のうこうしりょう",
+   "arti": "Pakan konsentrat (biji-bijian)",
+   "kategori": "Pakan",
+   "contoh_ja": "トウモロコシや大豆[だいず]かすは濃厚飼料[のうこうしりょう]です。",
+   "contoh_id": "Jagung dan bungkil kedelai adalah pakan konsentrat."
+  },
+  {
+   "kanji": "サイレージ",
+   "furigana": null,
+   "arti": "Silase (hijauan fermentasi)",
+   "kategori": "Pakan",
+   "contoh_ja": "嫌気性発酵[けんきせいはっこう]で良質[りょうしつ]なサイレージを作[つく]ります。",
+   "contoh_id": "Membuat silase berkualitas melalui fermentasi anaerob."
+  },
+  {
+   "kanji": "乾草",
+   "furigana": "かんそう",
+   "arti": "Rumput kering (hay)",
+   "kategori": "Pakan",
+   "contoh_ja": "カビの生[は]えた乾草[かんそう]は絶対[ぜったい]に与[あた]えません。",
+   "contoh_id": "Jangan pernah memberikan rumput kering yang berjamur."
+  },
+  {
+   "kanji": "混合飼料",
+   "furigana": "こんごうしりょう",
+   "arti": "Pakan campur lengkap (TMR)",
+   "kategori": "Pakan",
+   "contoh_ja": "混合飼料[こんごうしりょう](TMR)は栄養[えいよう]バランスが均一[きんいつ]です。",
+   "contoh_id": "Pakan campur lengkap (TMR) memiliki keseimbangan nutrisi merata."
+  },
+  {
+   "kanji": "乾物",
+   "furigana": "かんぶつ",
+   "arti": "Bahan kering (Dry Matter / DM)",
+   "kategori": "Pakan",
+   "contoh_ja": "飼料[しりょう]から水分[すいぶん]を除[のぞ]いたものが乾物[かんぶつ]です。",
+   "contoh_id": "Bahan kering adalah pakan setelah dikurangi kadar airnya."
+  },
+  {
+   "kanji": "粗蛋白質",
+   "furigana": "そたんぱくしつ",
+   "arti": "Protein kasar (Crude Protein / CP)",
+   "kategori": "Pakan",
+   "contoh_ja": "筋肉[きんにく]や牛乳[ぎゅうにゅう]をつくるため粗蛋白質[そたんぱくしつ]が必要[ひつよう]です。",
+   "contoh_id": "Protein kasar dibutuhkan untuk membentuk otot dan susu."
+  },
+  {
+   "kanji": "可消化養分総量",
+   "furigana": "かしょうかようぶんそうりょう",
+   "arti": "Total Nutrien Tercerna (TDN)",
+   "kategori": "Pakan",
+   "contoh_ja": "TDNは飼料[しりょう]のエネルギー価[か]を表[あらわ]します。",
+   "contoh_id": "TDN menyatakan nilai energi yang terkandung dalam pakan."
+  },
+  {
+   "kanji": "鉱塩",
+   "furigana": "こうえん",
+   "arti": "Garam mineral jilat (mineral block)",
+   "kategori": "Pakan",
+   "contoh_ja": "牛[うし]がいつでもなめられるよう鉱塩[こうえん]を置[お]きます。",
+   "contoh_id": "Menaruh garam mineral agar sapi dapat menjilatnya kapan saja."
+  },
+  {
+   "kanji": "飼料添加物",
+   "furigana": "しりょうてんかぶつ",
+   "arti": "Imbuhan pakan (feed additive)",
+   "kategori": "Pakan",
+   "contoh_ja": "ビタミンやミネラルなどの飼料添加物[しりょうてんかぶつ]を使[つか]います。",
+   "contoh_id": "Menggunakan imbuhan pakan seperti vitamin dan mineral."
+  },
+  {
+   "kanji": "餌寄せ",
+   "furigana": "えさよせ",
+   "arti": "Merapikan / mendorong pakan mendekat",
+   "kategori": "Pakan",
+   "contoh_ja": "牛[うし]が食[た]べやすいように餌寄[えさよ]せをします。",
+   "contoh_id": "Mendorong pakan mendekat agar mudah dimakan sapi."
+  },
+  {
+   "kanji": "残飼",
+   "furigana": "ざんし",
+   "arti": "Sisa pakan",
+   "kategori": "Pakan",
+   "contoh_ja": "残飼[ざんし]の量[りょう]を見[み]て食欲[しょくよく]を確認[かくにん]します。",
+   "contoh_id": "Mengecek nafsu makan ternak dengan melihat jumlah sisa pakan."
+  },
+  {
+   "kanji": "牧草",
+   "furigana": "ぼくそう",
+   "arti": "Rumput pakan ternak",
+   "kategori": "Pakan",
+   "contoh_ja": "チモシーやイタリアンライグラスなどの牧草[ぼくそう]を育[そだ]てます。",
+   "contoh_id": "Menanam rumput pakan seperti Timothy dan Italian Ryegrass."
+  },
+  {
+   "kanji": "発酵",
+   "furigana": "はっこう",
+   "arti": "Fermentasi",
+   "kategori": "Pakan",
+   "contoh_ja": "乳酸菌[にゅうさんきん]の働[はたら]きで飼料[しりょう]が発酵[はっこう]します。",
+   "contoh_id": "Pakan terfermentasi berkat kerja bakteri asam laktat."
+  },
+  {
+   "kanji": "飼養衛生管理基準",
+   "furigana": "しようえいせいかんりきじゅん",
+   "arti": "Standar Manajemen Higiene Pemeliharaan",
+   "kategori": "Kesehatan",
+   "contoh_ja": "飼養衛生管理基準[しようえいせいかんりきじゅん]を守[まも]る義務[ぎむ]があります。",
+   "contoh_id": "Ada kewajiban mematuhi Standar Manajemen Higiene Pemeliharaan."
+  },
+  {
+   "kanji": "衛生管理区域",
+   "furigana": "えいせいかんりくいき",
+   "arti": "Zona manajemen sanitasi (biosekuriti)",
+   "kategori": "Kesehatan",
+   "contoh_ja": "衛生管理区域[えいせいかんりくいき]に入[はい]るときは専用[せんよう]の長靴[ながぐつ]に履[は]き替[か]えます。",
+   "contoh_id": "Saat masuk zona sanitasi wajib ganti sepatu bot khusus."
+  },
+  {
+   "kanji": "踏み込み消毒槽",
+   "furigana": "ふみこみしょうどくそう",
+   "arti": "Bak celup disinfektan sepatu",
+   "kategori": "Kesehatan",
+   "contoh_ja": "長靴[ながぐつ]の泥[どろ]を落[お]としてから踏[ふ]み込[こ]み消毒槽[しょうどくそう]に入[はい]ります。",
+   "contoh_id": "Bersihkan lumpur dari bot lalu masuk ke bak disinfektan."
+  },
+  {
+   "kanji": "車両消毒",
+   "furigana": "しゃりょうしょうどく",
+   "arti": "Disinfeksi kendaraan",
+   "kategori": "Kesehatan",
+   "contoh_ja": "農場[のうじょう]に入[はい]るトラックは必[かなら]ず車両消毒[しゃりょうしょうどく]をします。",
+   "contoh_id": "Truk yang masuk ke peternakan wajib didisinfeksi."
+  },
+  {
+   "kanji": "防疫",
+   "furigana": "ぼうえき",
+   "arti": "Pencegahan wabah penyakit (biosekuriti)",
+   "kategori": "Kesehatan",
+   "contoh_ja": "口蹄疫[こうていえき]などの侵入[しんにゅう]を防[ふせ]ぐため防疫[ぼうえき]を徹底[てってい]します。",
+   "contoh_id": "Memperketat biosekuriti untuk mencegah masuknya PMK."
+  },
+  {
+   "kanji": "口蹄疫",
+   "furigana": "こうていえき",
+   "arti": "Penyakit Mulut dan Kuku (PMK)",
+   "kategori": "Kesehatan",
+   "contoh_ja": "口蹄疫[こうていえき]は牛[うし]や豚[ぶた]に強[つよ]い感染力[かんせんりょく]を持[も]ちます。",
+   "contoh_id": "PMK memiliki daya tular sangat kuat pada sapi dan babi."
+  },
+  {
+   "kanji": "牛海綿状脳症",
+   "furigana": "うしかいめんじょうのうしょう",
+   "arti": "Penyakit Sapi Gila (BSE)",
+   "kategori": "Kesehatan",
+   "contoh_ja": "BSEは肉骨粉[にくこっぷん]の給餌[きゅうじ]が原因[げんいん]で発生[はっせい]しました。",
+   "contoh_id": "BSE terjadi akibat pemberian pakan tepung daging dan tulang."
+  },
+  {
+   "kanji": "家畜伝染病予防法",
+   "furigana": "かちくでんせんびょうよぼうほう",
+   "arti": "UU Pencegahan Penyakit Menular Ternak",
+   "kategori": "Kesehatan",
+   "contoh_ja": "異常[いじょう]があれば家畜保健衛生所[かちくほけんえいせいじょ]へ通報[つうほう]します。",
+   "contoh_id": "Jika ada kelainan segera lapor ke Balai Kesehatan Ternak."
+  },
+  {
+   "kanji": "家畜保健衛生所",
+   "furigana": "かちくほけんえいせいじょ",
+   "arti": "Balai Kesehatan Hewan & Higiene Ternak",
+   "kategori": "Kesehatan",
+   "contoh_ja": "定期的[ていきてき]に家畜保健衛生所[かちくほけんえいせいじょ]の検査[けんさ]を受[う]けます。",
+   "contoh_id": "Menjalani pemeriksaan berkala dari Balai Kesehatan Ternak."
+  },
+  {
+   "kanji": "ワクチン接種",
+   "furigana": "わくちんせっしゅ",
+   "arti": "Vaksinasi ternak",
+   "kategori": "Kesehatan",
+   "contoh_ja": "感染症[かんせんしょう]を予防[よぼう]するためにワクチン接種[せっしゅ]をします。",
+   "contoh_id": "Melakukan vaksinasi untuk mencegah penyakit menular."
+  },
+  {
+   "kanji": "隔離",
+   "furigana": "かくり",
+   "arti": "Isolasi / karantina ternak sakit",
+   "kategori": "Kesehatan",
+   "contoh_ja": "病気[びょうき]の疑[うたが]いがある家畜[かちく]はすぐに隔離[かくり]します。",
+   "contoh_id": "Ternak yang dicurigai sakit segera diisolasi."
+  },
+  {
+   "kanji": "休薬期間",
+   "furigana": "きゅうやくきかん",
+   "arti": "Masa henti obat sebelum panen",
+   "kategori": "Kesehatan",
+   "contoh_ja": "抗生物質[こうせいぶっしつ]を使[つか]ったら休薬期間[きゅうやくきかん]を必[かなら]ず守[まも]ります。",
+   "contoh_id": "Jika memakai antibiotik wajib mematuhi masa henti obat."
+  },
+  {
+   "kanji": "獣医師",
+   "furigana": "じゅういし",
+   "arti": "Dokter hewan",
+   "kategori": "Kesehatan",
+   "contoh_ja": "獣医師[じゅういし]の指示[しじ]に従[したが]って治療[ちりょう]を行[おこな]います。",
+   "contoh_id": "Melakukan pengobatan sesuai instruksi dokter hewan."
+  },
+  {
+   "kanji": "体温測定",
+   "furigana": "たいおんそくてい",
+   "arti": "Pengukuran suhu tubuh ternak",
+   "kategori": "Kesehatan",
+   "contoh_ja": "元気[げんき]がないときは直腸[ちょくちょう]で体温測定[たいおんそくてい]をします。",
+   "contoh_id": "Jika ternak tampak lemas, ukur suhu tubuh lewat rektal."
+  },
+  {
+   "kanji": "下痢",
+   "furigana": "げり",
+   "arti": "Diare",
+   "kategori": "Kesehatan",
+   "contoh_ja": "子牛[こうし]の下痢[げり]は脱水症状[だっすいしょうじょう]になりやすいです。",
+   "contoh_id": "Diare pada pedet mudah menyebabkan dehidrasi."
+  },
+  {
+   "kanji": "肺炎",
+   "furigana": "はいえん",
+   "arti": "Radang paru-paru (pneumonia)",
+   "kategori": "Kesehatan",
+   "contoh_ja": "換気不良[かんきふりょう]や冷[ひ]えから肺炎[はいえん]になります。",
+   "contoh_id": "Ventilasi buruk dan kedinginan menyebabkan pneumonia."
+  },
+  {
+   "kanji": "熱中症",
+   "furigana": "ねっちゅうしょう",
+   "arti": "Heatstroke (serangan panas)",
+   "kategori": "Kesehatan",
+   "contoh_ja": "夏[なつ]は家畜[かちく]も作業者[さぎょうしゃ]も熱中症[ねっちゅうしょう]に注意[ちゅうい]します。",
+   "contoh_id": "Di musim panas ternak dan pekerja harus waspada heatstroke."
+  },
+  {
+   "kanji": "害虫駆除",
+   "furigana": "がいちゅうくじょ",
+   "arti": "Pembasmian hama (lalat/tikus)",
+   "kategori": "Kesehatan",
+   "contoh_ja": "ハエやネズミの害虫駆除[がいちゅうくじょ]を定期的[ていきてき]にします。",
+   "contoh_id": "Membasmi hama lalat dan tikus secara berkala."
+  },
+  {
+   "kanji": "堆肥",
+   "furigana": "たいひ",
+   "arti": "Pupuk kompos",
+   "kategori": "Kesehatan",
+   "contoh_ja": "家畜[かちく]のふんを発酵[はっこう]させて堆肥[たいひ]を作[つく]ります。",
+   "contoh_id": "Memfermentasi kotoran ternak untuk membuat kompos."
+  },
+  {
+   "kanji": "悪臭防止",
+   "furigana": "あくしゅうぼうし",
+   "arti": "Pencegahan bau tidak sedap",
+   "kategori": "Kesehatan",
+   "contoh_ja": "周辺地域[しゅうへんちいき]のために悪臭防止[あくしゅうぼうし]に努[つと]めます。",
+   "contoh_id": "Berupaya mencegah bau tidak sedap demi lingkungan sekitar."
+  },
+  {
+   "kanji": "水質汚濁",
+   "furigana": "すいしつおだく",
+   "arti": "Pencemaran air",
+   "kategori": "Kesehatan",
+   "contoh_ja": "汚水[おすい]をそのまま川[かわ]に流[なが]すと水質汚濁[すいしつおだく]になります。",
+   "contoh_id": "Membuang air limbah langsung ke sungai mencemari air."
+  },
+  {
+   "kanji": "アニマルウェルフェア",
+   "furigana": null,
+   "arti": "Kesejahteraan hewan (Animal Welfare)",
+   "kategori": "Kesehatan",
+   "contoh_ja": "快適[かいてき]な環境[かんきょう]で飼[か]うアニマルウェルフェアが重視[じゅうし]されています。",
+   "contoh_id": "Kesejahteraan hewan dengan kandang nyaman sangat diutamakan."
+  },
+  {
+   "kanji": "記録簿",
+   "furigana": "きろくぼ",
+   "arti": "Buku catatan / logbook",
+   "kategori": "Kesehatan",
+   "contoh_ja": "入場者[にゅうじょうしゃ]の記録簿[きろくぼ]を1年間[ねんかん]保存[ほぞん]します。",
+   "contoh_id": "Menyimpan buku catatan pengunjung selama 1 tahun."
+  },
+  {
+   "kanji": "埋却地",
+   "furigana": "まいきゃくち",
+   "arti": "Lahan penguburan darurat wabah",
+   "kategori": "Kesehatan",
+   "contoh_ja": "伝染病発生時[でんせんびょうはっせいじ]のための埋却地[まいきゃくち]を確保[かくほ]します。",
+   "contoh_id": "Menyiapkan lahan penguburan jika terjadi wabah menular."
+  },
+  {
+   "kanji": "洗浄",
+   "furigana": "せんじょう",
+   "arti": "Pencucian / pembilasan",
+   "kategori": "Kesehatan",
+   "contoh_ja": "消毒薬[しょうどくやく]をまく前[まえ]に水洗[すいせん]・洗浄[せんじょう]をします。",
+   "contoh_id": "Mencuci dengan air terlebih dahulu sebelum menyemprot disinfektan."
+  },
+  {
+   "kanji": "トラクター",
+   "furigana": null,
+   "arti": "Traktor pertanian",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "トラクターを運転[うんてん]するときはシートベルトを締[し]めます。",
+   "contoh_id": "Kencangkan sabuk pengaman saat mengemudikan traktor."
+  },
+  {
+   "kanji": "安全フレーム",
+   "furigana": "あんぜんふれーむ",
+   "arti": "Rangka pelindung terguling (ROPS)",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "転倒時[てんとうじ]の怪我[けが]を防[ふせ]ぐため安全[あんぜん]フレームを立[た]てます。",
+   "contoh_id": "Tegakkan rangka pengaman untuk mencegah cedera saat terguling."
+  },
+  {
+   "kanji": "巻き込まれ事故",
+   "furigana": "まきこまれじこ",
+   "arti": "Kecelakaan terlilit mesin berputar",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "PTO軸[じく]の巻[ま]き込[こ]まれ事故[じこ]に注意[ちゅうい]します。",
+   "contoh_id": "Waspadai kecelakaan terlilit pada poros PTO mesin."
+  },
+  {
+   "kanji": "挟まれ事故",
+   "furigana": "はさまれじこ",
+   "arti": "Kecelakaan terjepit",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "牛[うし]と柵[さく]の間[あいだ]の挟[はさ]まれ事故[じこ]に気[き]をつけます。",
+   "contoh_id": "Hati-hati kecelakaan terjepit di antara sapi dan pagar."
+  },
+  {
+   "kanji": "転倒事故",
+   "furigana": "てんとうじこ",
+   "arti": "Kecelakaan tergelincir / jatuh",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "濡[ぬ]れた床[ゆか]での転倒事故[てんとうじこ]を防[ふせ]ぎます。",
+   "contoh_id": "Mencegah kecelakaan terpeleset di lantai yang basah."
+  },
+  {
+   "kanji": "酸欠",
+   "furigana": "さんけつ",
+   "arti": "Kekurangan oksigen (asfiksia)",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "サイロやスラリー槽[そう]の中[なか]は酸欠[さんけつ]の危険[きけん]があります。",
+   "contoh_id": "Di dalam silo atau tangki limbah berisiko kekurangan oksigen."
+  },
+  {
+   "kanji": "硫化水素",
+   "furigana": "りゅうかすいそ",
+   "arti": "Gas hidrogen sulfida beracun (H2S)",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "ふん尿槽[にょうそう]をかき混[ま]ぜると硫化水素[りゅうかすいそ]が発生[はっせい]します。",
+   "contoh_id": "Mengaduk tangki kotoran menghasilkan gas hidrogen sulfida."
+  },
+  {
+   "kanji": "保護具",
+   "furigana": "ほごぐ",
+   "arti": "Alat Pelindung Diri (APD)",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "農薬[のうやく]や消毒薬[しょうどくやく]を使[つか]うときは保護具[ほごぐ]をつけます。",
+   "contoh_id": "Kenakan APD saat menggunakan pestisida atau disinfektan."
+  },
+  {
+   "kanji": "エンジン停止",
+   "furigana": "えんじんていし",
+   "arti": "Mematikan mesin sebelum perbaikan",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "点検[てんけん]や詰[つ]まりを直[なお]す前[まえ]は必[かなら]ずエンジン停止[ていし]します。",
+   "contoh_id": "Wajib matikan mesin sebelum memeriksa atau membersihkan sumbatan."
+  },
+  {
+   "kanji": "始業前点検",
+   "furigana": "しぎょうまえてんけん",
+   "arti": "Pemeriksaan mesin sebelum kerja",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "毎日[まいにち]の始業前点検[しぎょうまえてんけん]で故障[こしょう]を防[ふせ]ぎます。",
+   "contoh_id": "Mencegah kerusakan dengan pemeriksaan rutin sebelum mulai kerja."
+  },
+  {
+   "kanji": "労働基準法",
+   "furigana": "ろうどうきじゅんほう",
+   "arti": "Undang-Undang Standar Ketenagakerjaan",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "労働基準法[ろうどうきじゅんほう]は働[はたら]く人[ひと]の最低基準[さいていきじゅん]を定[さだ]めています。",
+   "contoh_id": "UU Standar Ketenagakerjaan menetapkan standar minimum pekerja."
+  },
+  {
+   "kanji": "法定労働時間",
+   "furigana": "ほうていろうどうじかん",
+   "arti": "Jam kerja standar undang-undang (8 jam/hari)",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "原則[げんそく]として1日[にち]8時間[じかん]、1週[しゅう]40時間[じかん]が法定労働時間[ほうていろうどうじかん]です。",
+   "contoh_id": "Pada prinsipnya jam kerja standar adalah 8 jam/hari, 40 jam/minggu."
+  },
+  {
+   "kanji": "休憩時間",
+   "furigana": "きゅうけいじかん",
+   "arti": "Waktu istirahat kerja",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "8時間[じかん]を超[こ]える労働[ろうどう]には60分以上[ぷんいじょう]の休憩時間[きゅうけいじかん]が必要[ひつよう]です。",
+   "contoh_id": "Kerja lebih dari 8 jam wajib diberi istirahat minimal 60 menit."
+  },
+  {
+   "kanji": "割増賃金",
+   "furigana": "わりましちんぎん",
+   "arti": "Upah lembur / tunjangan tambahan",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "時間外労働[じかんがいろうどう]には25%以上[いじょう]の割増賃金[わりましちんぎん]が支払[しはら]われます。",
+   "contoh_id": "Kerja lembur dibayar upah tambahan minimal 25%."
+  },
+  {
+   "kanji": "深夜業",
+   "furigana": "しんやぎょう",
+   "arti": "Kerja larut malam (22:00 – 05:00)",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "午後[ごご]10時[じ]から午前[ごぜん]5時[じ]までの深夜業[しんやぎょう]は25%以上[いじょう]割増[わりまし]です。",
+   "contoh_id": "Kerja malam pukul 22:00–05:00 mendapat tambahan upah minimal 25%."
+  },
+  {
+   "kanji": "年次有給休暇",
+   "furigana": "ねんじゆうきゅうきゅうか",
+   "arti": "Cuti tahunan berbayar",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "6か月[げつ]継続勤務[けいぞくきんむ]し8割[わり]以上[いじょう]出勤[しゅっきん]すると有給休暇[ゆうきゅうきゅうか]がもらえます。",
+   "contoh_id": "Bekerja 6 bulan terus-menerus dengan kehadiran ≥80% berhak atas cuti berbayar."
+  },
+  {
+   "kanji": "労災保険",
+   "furigana": "ろうさいほけん",
+   "arti": "Asuransi kecelakaan kerja",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "仕事中[しごとちゅう]や通勤中[つうきんちゅう]の怪我[けが]は労災保険[ろうさいほけん]が適用[てきよう]されます。",
+   "contoh_id": "Cedera saat bekerja atau perjalanan kerja ditanggung asuransi kecelakaan kerja."
+  },
+  {
+   "kanji": "最低賃金",
+   "furigana": "さいていちんぎん",
+   "arti": "Upah minimum regional (UMR)",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "都道府県[とどうふけん]ごとの最低賃金[さいていちんぎん]以上[いじょう]の給料[きゅうりょう]が保証[ほしょう]されます。",
+   "contoh_id": "Gaji dijamin minimal sesuai upah minimum masing-masing prefektur."
+  },
+  {
+   "kanji": "雇用契約書",
+   "furigana": "こようけいやくしょ",
+   "arti": "Surat kontrak kerja",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "雇用契約書[こようけいやくしょ]の労働条件[ろうどうじょうけん]をよく確認[かくにん]します。",
+   "contoh_id": "Memeriksa syarat kerja dalam surat kontrak kerja dengan teliti."
+  },
+  {
+   "kanji": "健康診断",
+   "furigana": "けんこうしんだん",
+   "arti": "Pemeriksaan kesehatan (Medical Check-up)",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "会社[かいしゃ]は年[ねん]1回[かい]、健康診断[けんこうしんだん]を実施[じっし]します。",
+   "contoh_id": "Perusahaan mengadakan pemeriksaan kesehatan 1 kali setahun."
+  },
+  {
+   "kanji": "指導・監督",
+   "furigana": "しどうかんとく",
+   "arti": "Membimbing dan mengawasi (Peran TG2)",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "特定技能[とくていぎのう]2号[ごう]は後輩[こうはい]スタッフを指導[しどう]・監督[かんとく]します。",
+   "contoh_id": "Pekerja Tokutei Ginou 2 membimbing dan mengawasi staf junior."
+  },
+  {
+   "kanji": "熟練した技能",
+   "furigana": "じゅくれんしたぎのう",
+   "arti": "Keterampilan tingkat mahir / ahli",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "2号[ごう]試験[しけん]では熟練[じゅくれん]した技能[ぎのう]と判断力[はんだんりょく]が問[と]われます。",
+   "contoh_id": "Ujian TG2 menguji keterampilan mahir dan kemampuan mengambil keputusan."
+  },
+  {
+   "kanji": "生産計画",
+   "furigana": "せいさんけいかく",
+   "arti": "Rencana produksi peternakan",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "年間[ねんかん]の出荷[しゅっか]と生産計画[せいさんけいかく]を立[た]てます。",
+   "contoh_id": "Menyusun rencana produksi dan pengiriman tahunan."
+  },
+  {
+   "kanji": "原価管理",
+   "furigana": "げんかかんり",
+   "arti": "Pengelolaan biaya produksi",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "飼料費[しりょうひ]の無駄[むだ]を減[へ]らして原価管理[げんかかんり]をします。",
+   "contoh_id": "Mengelola biaya produksi dengan mengurangi pemborosan pakan."
+  },
+  {
+   "kanji": "ヒヤリハット",
+   "furigana": null,
+   "arti": "Kejadian hampir celaka (Near-miss)",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "ヒヤリハット事例[じれい]を共有[きょうゆう]して重大事故[じゅうだいじこ]を防[ふせ]ぎます。",
+   "contoh_id": "Berbagi kejadian hampir celaka untuk mencegah kecelakaan fatal."
+  },
+  {
+   "kanji": "指差し呼称",
+   "furigana": "ゆびさしこしょう",
+   "arti": "Menunjuk dan menyebut (Pointing & Calling)",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "安全確認[あんぜんかくにん]のため指差[ゆびさ]し呼称[こしょう]を行[おこな]います。",
+   "contoh_id": "Melakukan tunjuk-sebut demi memastikan keselamatan kerja."
+  },
+  {
+   "kanji": "腰痛予防",
+   "furigana": "ようつうよぼう",
+   "arti": "Pencegahan sakit pinggang",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "重[おも]い飼料袋[しりょうぶくろ]は膝[ひざ]を曲[ま]げて持[も]ち腰痛予防[ようつうよぼう]をします。",
+   "contoh_id": "Tekuk lutut saat mengangkat karung pakan berat untuk cegah sakit pinggang."
+  },
+  {
+   "kanji": "輪止め",
+   "furigana": "わどめ",
+   "arti": "Ganjal roda kendaraan",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "坂道[さかみち]に駐車[ちゅうしゃ]するときは必[かなら]ず輪止[わど]めをします。",
+   "contoh_id": "Selalu pasang ganjal roda saat parkir di jalan menanjak."
+  },
+  {
+   "kanji": "警報装置",
+   "furigana": "けいほうそうち",
+   "arti": "Perangkat alarm darurat",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "停電[ていでん]や温度異常[おんどいじょう]を知[し]らせる警報装置[けいほうそうち]を点検[てんけん]します。",
+   "contoh_id": "Memeriksa perangkat alarm tanda mati listrik atau suhu abnormal."
+  },
+  {
+   "kanji": "非常用発電機",
+   "furigana": "ひじょうようはつでんき",
+   "arti": "Genset listrik darurat",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "ウインドレス鶏舎[けいしゃ]には非常用発電機[ひじょうようはつでんき]が不可欠[ふかけつ]です。",
+   "contoh_id": "Kandang tertutup wajib dilengkapi genset listrik darurat."
+  },
+  {
+   "kanji": "トレーサビリティ",
+   "furigana": null,
+   "arti": "Sistem ketertelusuran asal daging",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "牛肉[ぎゅうにく]トレーサビリティ法[ほう]で生産履歴[せいさんりれき]を追跡[ついせき]できます。",
+   "contoh_id": "Riwayat produksi daging sapi dapat dilacak dengan UU ketertelusuran."
+  },
+  {
+   "kanji": "農場HACCP",
+   "furigana": "のうじょうはさっぷ",
+   "arti": "Sistem keamanan pangan peternakan HACCP",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "農場[のうじょう]HACCPで安全[あんぜん]な畜産物[ちくさんぶつ]を生産[せいさん]します。",
+   "contoh_id": "Memproduksi hasil ternak aman dengan sistem HACCP peternakan."
+  },
+  {
+   "kanji": "死角",
+   "furigana": "しかく",
+   "arti": "Titik buta pandangan (blind spot)",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "牛[うし]の真後[まうし]ろは死角[しかく]なので蹴[け]られる危険[きけん]があります。",
+   "contoh_id": "Tepat di belakang sapi adalah titik buta sehingga berisiko ditendang."
+  },
+  {
+   "kanji": "フライトゾーン",
+   "furigana": null,
+   "arti": "Zona aman jarak personal ternak",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "牛[うし]のフライトゾーンを理解[りかい]して静[しず]かに誘導[ゆうどう]します。",
+   "contoh_id": "Pahami zona aman sapi dan giring dengan tenang."
+  },
+  {
+   "kanji": "バランスポイント",
+   "furigana": null,
+   "arti": "Titik keseimbangan arah gerak ternak",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "肩[かた]のバランスポイントより後[うし]ろに立[た]つと牛[うし]は前進[ぜんしん]します。",
+   "contoh_id": "Berdiri di belakang titik keseimbangan bahu membuat sapi maju."
+  },
+  {
+   "kanji": "フォークリフト",
+   "furigana": null,
+   "arti": "Kendaraan forklift",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "フォークリフトの運転[うんてん]には特別教育[とくべつきょういく]や技能講習[ぎのうこうしゅう]が必要[ひつよう]です。",
+   "contoh_id": "Mengoperasikan forklift memerlukan pelatihan khusus atau lisensi."
+  },
+  {
+   "kanji": "高圧洗浄機",
+   "furigana": "こうあつせんじょうき",
+   "arti": "Mesin semprot air bertekanan tinggi",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "高圧洗浄機[こうあつせんじょうき]のノズルを人[ひと]に向[む]けないでください。",
+   "contoh_id": "Jangan arahkan nosel mesin semprot bertekanan tinggi ke orang."
+  },
+  {
+   "kanji": "36協定",
+   "furigana": "さぶろくきょうてい",
+   "arti": "Perjanjian lembur Pasal 36",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "残業[ざんぎょう]させるには労使間[ろうしかん]で36協定[さぶろくきょうてい]を結[むす]ぶ必要[ひつよう]があります。",
+   "contoh_id": "Untuk menyuruh lembur wajib ada perjanjian Pasal 36 pekerja-pengusaha."
+  },
+  {
+   "kanji": "休日労働",
+   "furigana": "きゅうじつろうどう",
+   "arti": "Kerja di hari libur resmi",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "法定休日[ほうていきゅうじつ]の休日労働[きゅうじつろうどう]には35%以上[いじょう]の割増賃金[わりましちんぎん]が必要[ひつよう]です。",
+   "contoh_id": "Kerja pada hari libur wajib mendapat tambahan upah minimal 35%."
+  },
+  {
+   "kanji": "品質管理",
+   "furigana": "ひんしつかんり",
+   "arti": "Pengendalian mutu (Quality Control)",
+   "kategori": "Mesin & Hukum",
+   "contoh_ja": "高[たか]い品質管理[ひんしつかんり]で信頼[しんらい]される畜産物[ちくさんぶつ]を届[とど]けます。",
+   "contoh_id": "Menghadirkan produk peternakan terpercaya melalui kendali mutu tinggi."
+  }
+ ]
+}

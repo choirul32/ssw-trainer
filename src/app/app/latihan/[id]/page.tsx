@@ -10,10 +10,10 @@ export default async function LatihanPage({ params }: { params: Promise<{ id: st
   // RLS menyaring soal sesuai akses; kunci tidak ada di tabel ini.
   const { data: soal } = await supabase
     .from("questions")
-    .select("id, teks_ja, opsi")
+    .select("id, teks_ja, opsi, gambar_url")
     .eq("package_id", id)
     .order("urutan");
-  const daftar = (soal ?? []) as { id: string; teks_ja: string; opsi: string[] }[];
+  const daftar = (soal ?? []) as { id: string; teks_ja: string; opsi: string[]; gambar_url: string | null }[];
   // Terjemahan dibuat saat impor (ADR-04), bukan saat diklik; RLS mengikuti akses soal.
   const { data: terj } = daftar.length
     ? await supabase.from("translations").select("question_id, teks, opsi").eq("lang", "id").in("question_id", daftar.map((q) => q.id))

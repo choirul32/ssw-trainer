@@ -2,14 +2,25 @@
 
 import { createClient } from "@/lib/supabase/server";
 
-export type Kartu = { term_id: string; kanji: string; furigana: string | null; opsi: string[]; baru: boolean };
-export type HasilKartu = { benar: boolean; arti: string; kotak: number; jatuh_tempo: string };
+// Mode balik: arti + contoh ikut dikirim (dinilai sendiri). Pilihan ganda: arti/contoh null sampai dijawab.
+export type Kartu = {
+  term_id: string; kanji: string; furigana: string | null; opsi: string[]; baru: boolean;
+  arti: string | null; contoh_ja: string | null; contoh_id: string | null;
+};
+export type HasilKartu = { benar: boolean; arti: string; kotak: number; jatuh_tempo: string; contoh_ja: string | null; contoh_id: string | null };
+export type Sektor = { id: string; nama: string; jumlah: number };
 
-export async function ambilKartu(limit = 20): Promise<{ kartu?: Kartu[]; error?: string }> {
+export async function ambilKartu(limit = 20, sektor: string | null = null, balik = false): Promise<{ kartu?: Kartu[]; error?: string }> {
   const supabase = await createClient();
-  const { data, error } = await supabase.rpc("next_cards", { p_limit: limit });
+  const { data, error } = await supabase.rpc("next_cards", { p_limit: limit, p_sektor: sektor, p_balik: balik });
   if (error) return { error: "Kartu tidak bisa dimuat." };
   return { kartu: (data ?? []) as Kartu[] };
+}
+
+export async function ambilSektor(): Promise<Sektor[]> {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("sektor_kartu");
+  return (data ?? []) as Sektor[];
 }
 
 export async function jawabKartu(termId: string, arti: string): Promise<{ hasil?: HasilKartu; error?: string }> {
@@ -18,4 +29,11 @@ export async function jawabKartu(termId: string, arti: string): Promise<{ hasil?
   const row = Array.isArray(data) ? data[0] : data;
   if (error || !row) return { error: "Jawaban tidak bisa disimpan." };
   return { hasil: row as HasilKartu };
+}
+
+export async function nilaiKartu(termId: string, hafal: boolean): Promise<{ ok?: true; error?: string }> {
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("nilai_kartu", { p_term: termId, p_hafal: hafal });
+  if (error) return { error: "Nilai tidak bisa disimpan." };
+  return { ok: true };
 }

@@ -9,7 +9,7 @@ import SoalView, { type Terjemahan } from "../app/latihan/[id]/soal-view";
 import type { Hasil } from "../app/latihan/actions";
 import { jawabCoba } from "./actions";
 
-type Soal = { id: string; teks_ja: string; opsi: string[] };
+type Soal = { id: string; teks_ja: string; opsi: string[]; gambar_url: string | null };
 const redup = "text-light-on-surface-variant dark:text-dark-on-surface-variant";
 
 export default function Coba({ soal, terjemahan, wa }: { soal: Soal[]; terjemahan: Record<string, Terjemahan>; wa: string }) {
@@ -109,6 +109,7 @@ export default function Coba({ soal, terjemahan, wa }: { soal: Soal[]; terjemaha
       <main className="flex flex-1 flex-col gap-gutter-md">
         <SoalView
           teks={s.teks_ja}
+          gambar={s.gambar_url}
           opsi={s.opsi}
           terjemahan={terjemahan[s.id]}
           tampilTerjemahan={tampilTerj}
