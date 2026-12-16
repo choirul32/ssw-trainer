@@ -45,7 +45,7 @@ Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti 
         6. Uji di browser: login 2 perangkat, /coba, 360 px (beranda, /admin, /admin/review, /app/harian, /app/simulasi).
     Data soal (693) masih disusun user; rilis BERTAHAP per paket. Ditunda setelah rilis: audit 5 (pemisah CSV + tes parser), 6 (script check/CI), 7 (middleware 3 panggilan), 9 (README/SVG bawaan), 10 (streak per hari), 11 (start_daily dobel).
 
-14. [x] UI ikut Stitch: SELESAI per konfirmasi user 2026-12-16 (sisa maskot asli + uji 360 px tidak lagi dikejar).
+14. [~] UI ikut Stitch: dibandingkan dengan mockup 2026-12-16 (akun uji stitch.uji, lokal). Token+tata letak dasar sama. BEDA: Progres (kartu perkiraan kesiapan, target minggu ini Sen-Min, akurasi per topik, tombol tema), Akun (avatar+target, daftar pengaturan: target harian, furigana, pengingat, mode gelap, unduh Wi-Fi), Paket (banner offline, ikon status, bilah progres, judul kanji+furigana, tombol Lanjutkan paket, tombol tema), Kartu (tombol tema, chip Offline, contoh penggunaan, arti), Beranda (ikon di kartu statistik). Maskot asli belum.
 
 15. [x] PWA 2026-12-16 (commit 5c61d97 + lanjutan): manifest (id, shortcuts, ?source=pwa), SW cache dibatasi 120 entri (v2), toast pasang/versi baru/offline di sw-register.tsx (tidak tampil di halaman sesi soal). Diuji di Chrome (build produksi). Sisa: Lighthouse di situs deploy, screenshots manifest (butuh akun uji), toast versi baru (butuh 2 deploy), APK Bubblewrap.
 
