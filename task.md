@@ -27,7 +27,7 @@ Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti 
     - [~] L5 Daftar langkah rilis DITULIS 2026-12-16 (belum dijalankan; jalankan tepat sebelum paket pertama terbit, urut):
         (Langkah 1-3: user sedang mengerjakan di dashboard, 2026-12-16; belum ada admin = tidak ada yang bisa login ke /admin sampai langkah 2 selesai.)
         1. Supabase Auth settings: matikan "Allow new users to sign up" (sisa L2).
-        2. Buat akun admin sungguhan (email + password kuat) di dashboard Supabase, set profiles.role = admin; login dan cek /admin.
+        2. [~] 2026-12-16: akun admin dibuat user di dashboard (email asli); profil role=admin dibuat lewat SQL (tidak ada trigger profil). Login sekarang menerima email asli apa adanya (input tanpa @ tetap jadi @ssw.invalid). SISA: user login + buka /admin (setelah deploy).
         3. Isi NEXT_PUBLIC_ADMIN_WA (format 62812...) di .env.local DAN Vercel env, lalu redeploy.
         4. [x] 2026-12-16: akun siswa.uji + admin.uji (+1 baris admin_audit yang menahan FK) dan sektor [CONTOH] (paket + 3 soal) DIHAPUS dari produksi. Sisa: 0 user, sektor 畜産業, 5 paket, 60 soal, 240 istilah. AKIBAT: 9 tes `supabase/tests/*.sql` tidak bisa lagi jalan di produksi; jalankan di Supabase lokal dengan `seed.sql` (keputusan user).
         5. Impor paket pertama lewat /admin/impor, review di /admin/review, tandai paket gratis, terbitkan.
