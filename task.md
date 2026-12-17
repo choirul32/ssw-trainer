@@ -13,6 +13,8 @@ Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti 
 
 ## Berikutnya (urut usulan)
 
+**TODO USER (mendesak): terapkan migrasi `supabase/migrations/0026_arah_kartu.sql` ke produksi** (SQL editor Supabase, atau izinkan `mcp__supabase__apply_migration` lalu minta Claude). Kode X.23 (arah kartu) sudah ter-deploy dan memanggil `p_arah`; sebelum migrasi terpasang `/app/kartu` error di produksi. CI 20/20 lolos. Setelah terpasang: coba 3 arah di browser, lalu hapus catatan ini.
+
 4. [~] X.02 SELESAI 2026-12-15 (/admin/impor, migrasi 0009; JSON+CSV, Excel belum, belum uji di browser). X.03 BELUM: pipeline terjemahan AI, butuh keputusan user: model + biaya (A18.02) dan glosarium (A18.03). Soal impor berstatus draft; halaman review/terbit (X.04) belum ada.
 5. [~] X.22 + X.24 SELESAI 2026-12-15 (migrasi 0010, /app/kartu, uji flashcard.sql; tombol di beranda). Sisa: X.21 ekstraksi istilah (tabel terms kosong, butuh keputusan AI), X.23 arah lain, X.25 sesi harian gabungan. 2026-12-15: X.28 streak + progres target di beranda selesai (migrasi 0011, uji beranda_streak.sql; belum uji visual 360 px).
 
