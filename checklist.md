@@ -29,7 +29,7 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | A02.02 | Logo | P1 | TODO | M3 | |
 | A02.03 | Favicon 32 px, apple-touch 180 px, PWA 192 dan 512 px (+ maskable) | P1 | WIP | M3 | |
 | A02.04 | Ikon Play Store 512 px + feature graphic 1024x500 | P1 | TODO | M5 | Cek ukuran di dokumentasi Play Console saat membuat |
-| A02.05 | Palet warna dan tipografi (termasuk font Jepang) | P1 | TODO | M0 | docs/design/style-guide.md |
+| A02.05 | Palet warna dan tipografi (termasuk font Jepang) | P1 | DONE | M0 | docs/design/style-guide.md |
 | A02.06 | Tone bahasa (santai, sederhana, untuk lulusan SMA) | P2 | TODO | M0 | |
 | A02.07 | Gambar Open Graph untuk dibagikan di WA/FB | P2 | TODO | M5 | Promosi utama kemungkinan lewat WA dan FB group |
 | A02.08 | Landing page | P1 | TODO | M3 | |
@@ -68,9 +68,9 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | A04.01 | Platform: PWA + TWA Play Store | P0 | DONE | M0 | Konfirmasi user 2026-12-12 |
 | A04.02 | Stack frontend, backend, DB dipilih dengan alasan | P0 | DONE | M0 | Disetujui user 2026-12-15: Next.js + Supabase (hosting Vercel). Detail di docs/tech/README.md |
 | A04.03 | Diagram arsitektur | P2 | TODO | M0 | |
-| A04.04 | Monolit modular | P1 | TODO | M1 | |
+| A04.04 | Monolit modular | P1 | DONE | M1 | |
 | A04.05 | Penilaian jawaban di server; kunci tidak dikirim sebelum dijawab | P0 | DONE | M1 | ADR-02 |
-| A04.06 | Konfigurasi dan secret (env) | P0 | TODO | M1 | |
+| A04.06 | Konfigurasi dan secret (env) | P0 | DONE | M1 | |
 | A04.07 | Estimasi biaya server, video, AI per bulan | P1 | TODO | M0 | Cek harga resmi saat memilih |
 | A04.08 | Hosting video dipilih (Bunny Stream / YouTube unlisted / lain) | P1 | TODO | M0 | [KEPUTUSAN DIBUTUHKAN] |
 | A04.09 | Target skala < 500 siswa | P2 | DONE | M0 | G-SCALE, konfirmasi user 2026-12-12 |
@@ -79,12 +79,12 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
-| A05.01 | Repository git dan strategi branch | P0 | TODO | M1 | |
-| A05.02 | Lint dan format otomatis | P1 | TODO | M1 | |
+| A05.01 | Repository git dan strategi branch | P0 | DONE | M1 | |
+| A05.02 | Lint dan format otomatis | P1 | DONE | M1 | |
 | A05.03 | CI menjalankan tes di setiap push | P1 | DONE | M1 | .github/workflows/ci.yml: tsc+eslint + tes DB (2026-12-17) |
-| A05.04 | README cara menjalankan | P1 | TODO | M1 | |
+| A05.04 | README cara menjalankan | P1 | DONE | M1 | |
 | A05.05 | Skrip dev satu perintah | P2 | TODO | M1 | |
-| A05.06 | Data seed (1 paket contoh, akun admin dan siswa uji) | P1 | TODO | M1 | |
+| A05.06 | Data seed (1 paket contoh, akun admin dan siswa uji) | P1 | DONE | M1 | |
 | A05.07 | Definisi "selesai" | P2 | TODO | M1 | |
 
 ## A06 Auth & Akun
@@ -93,7 +93,7 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | --- | --- | --- | --- | --- | --- |
 | A06.01 | Login (username/no WA + password) | P0 | DONE | M1 | Tanpa daftar mandiri. 0016 (L2): akun auth tanpa profil tidak bisa baca apa pun + claim_session ditolak; uji penjaga_signup.sql. User wajib matikan "Allow new users to sign up" di dashboard Supabase |
 | A06.02 | Akun dibuat admin, password awal wajib diganti | P1 | DONE | M1 | |
-| A06.03 | Lupa password = reset oleh admin | P1 | TODO | M3 | Tanpa email/SMS di rilis 1 |
+| A06.03 | Lupa password = reset oleh admin | P1 | DONE | M3 | Tanpa email/SMS di rilis 1 |
 | A06.04 | Sesi dan refresh token | P0 | DONE | M1 | |
 | A06.05 | Masa aktif akun; kedaluwarsa menutup konten berbayar | P0 | DONE | M2 | RLS has_paid_access + start_attempt sejak 0001; UI paket berbayar terkunci; uji supabase/tests/akses_kedaluwarsa.sql (2026-12-15) |
 | A06.06 | 2FA untuk akun admin | P1 | TODO | M3 | Naik dari P2/M4 (2026-12-15): admin bisa ubah masa aktif = kontrol akses berbayar |
@@ -116,23 +116,23 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
-| A08.01 | Skema dan relasi | P0 | TODO | M1 | Draft di docs/tech/README.md |
-| A08.02 | Migrasi berversi | P0 | TODO | M1 | |
+| A08.01 | Skema dan relasi | P0 | DONE | M1 | Draft di docs/tech/README.md |
+| A08.02 | Migrasi berversi | P0 | DONE | M1 | |
 | A08.03 | Indeks untuk query utama | P2 | TODO | M2 | |
-| A08.04 | Format furigana di data diputuskan | P0 | TODO | M0 | ADR-01, butuh contoh data user |
+| A08.04 | Format furigana di data diputuskan | P0 | DONE | M0 | ADR-01, butuh contoh data user |
 | A08.05 | Cadangan otomatis | P0 | TODO | M5 | Soal adalah aset utama bisnis |
 | A08.06 | Uji pemulihan cadangan | P1 | TODO | M5 | |
-| A08.07 | Salinan master konten di luar DB (repo/drive) | P0 | TODO | M1 | |
+| A08.07 | Salinan master konten di luar DB (repo/drive) | P0 | DONE | M1 | |
 | A08.08 | Kebijakan retensi data siswa | P2 | TODO | M5 | |
 
 ## A09 API & Backend
 
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
-| A09.01 | Endpoint: paket, soal per halaman, jawab, hasil, terjemahan | P0 | TODO | M2 | |
+| A09.01 | Endpoint: paket, soal per halaman, jawab, hasil, terjemahan | P0 | DONE | M2 | |
 | A09.02 | Validasi input | P0 | TODO | M2 | |
 | A09.03 | Format error konsisten | P2 | TODO | M2 | |
-| A09.04 | Soal dikirim satu per satu / per halaman, bukan seluruh bank soal | P1 | TODO | M2 | Mempersulit scraping |
+| A09.04 | Soal dikirim satu per satu / per halaman, bukan seluruh bank soal | P1 | DONE | M2 | Mempersulit scraping |
 | A09.05 | Rate limit endpoint soal (anti-scraping) | P1 | TODO | M4 | |
 | A09.06 | Upload video/gambar aman (hanya admin/editor) | P1 | TODO | M3 | |
 
@@ -172,7 +172,7 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | X.30 | Semua paket terbuka + saran paket berikutnya | P1 | DONE | M2 | Keputusan user 2026-12-12 (tanpa kunci nilai lulus) |
 | X.31 | Flashcard termasuk dalam 20 soal gratis? | P1 | DONE | M0 | Disetujui user 2026-12-15: TIDAK; gratis hanya 20 soal, flashcard untuk pelanggan |
 | X.32 | Analitik siswa lengkap: tren per topik, prediksi siap ujian | P3 | TODO | M6 | |
-| X.33 | Pengingat belajar harian (push) | P3 | TODO | M6 | Keputusan user 2026-12-12: rilis 2; mengubah G-NOTIF |
+| X.33 | Pengingat belajar harian (push) | P3 | DONE | M6 | Keputusan user 2026-12-12: rilis 2; mengubah G-NOTIF |
 | X.34 | Dek kosakata umum N4/JFT | P3 | TODO | M6 | |
 | X.35 | Migrasi jadwal ke FSRS memakai data card_reviews | P4 | TODO | M6 | |
 
@@ -180,12 +180,12 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
-| A11.01 | Routing | P0 | TODO | M1 | |
-| A11.02 | Loading skeleton | P2 | TODO | M2 | |
+| A11.01 | Routing | P0 | DONE | M1 | |
+| A11.02 | Loading skeleton | P2 | DONE | M2 | |
 | A11.03 | Error boundary | P1 | TODO | M2 | |
 | A11.04 | SEO landing + halaman coba gratis | P1 | TODO | M5 | G-PUBLIC (asumsi) |
 | A11.05 | Halaman ringan di 3G: JS awal kecil, font Jepang di-subset | P0 | TODO | M4 | HP murah, kuota terbatas |
-| A11.06 | PWA: manifest, service worker, ikon, installable | P0 | WIP | M3 | Syarat TWA |
+| A11.06 | PWA: manifest, service worker, ikon, installable | P0 | DONE | M3 | Syarat TWA |
 | A11.07 | Uji Chrome Android, Samsung Internet, browser bawaan WA/FB | P1 | TODO | M4 | Link sering dibuka dari WA |
 | A11.08 | Pencegahan salin teks (best effort) | P3 | TODO | M4 | Tidak bisa mencegah screenshot di PWA/TWA |
 
@@ -260,7 +260,7 @@ N/A (G-REALTIME dan G-OFFLINE: tidak)
 | A19.01 | Panel admin terlindungi | P0 | DONE | M2 | /admin: middleware + cek role di halaman; fungsi SQL menolak non-admin |
 | A19.02 | Buat/nonaktifkan akun, atur masa aktif | P0 | DONE | M2 | Migrasi 0008; tanpa service-role key. Reset password ikut ada |
 | A19.03 | Reset perangkat siswa | P0 | DONE | M2 | Tombol memanggil admin_kill_session |
-| A19.04 | Reset password siswa | P1 | TODO | M3 | |
+| A19.04 | Reset password siswa | P1 | DONE | M3 | |
 | A19.05 | Kelola paket, soal, terjemahan, video | P0 | TODO | M3 | |
 | A19.06 | Lihat progres siswa | P2 | TODO | M3 | Berguna untuk LPK |
 | A19.07 | Deteksi akun berbagi (banyak reset/perangkat) | P3 | TODO | M6 | |
@@ -273,8 +273,8 @@ N/A (G-REALTIME dan G-OFFLINE: tidak)
 | A20.02 | OWASP Top 10 dicek | P0 | TODO | M4 | |
 | A20.03 | HTTPS dan HSTS | P0 | TODO | M5 | |
 | A20.04 | Header keamanan (CSP dan lainnya) | P1 | TODO | M4 | |
-| A20.05 | RLS di setiap tabel; service key tidak di klien | P0 | TODO | M1 | Bila Supabase dipakai |
-| A20.06 | Uji: siswa tanpa akses tidak bisa mengambil soal/kunci/video berbayar lewat API | P0 | TODO | M4 | |
+| A20.05 | RLS di setiap tabel; service key tidak di klien | P0 | DONE | M1 | Bila Supabase dipakai |
+| A20.06 | Uji: siswa tanpa akses tidak bisa mengambil soal/kunci/video berbayar lewat API | P0 | DONE | M4 | |
 | A20.07 | Pemindaian dependency | P2 | TODO | M4 | |
 | A20.08 | Rencana respons insiden | P2 | TODO | M5 | |
 
@@ -307,7 +307,7 @@ N/A (G-REALTIME dan G-OFFLINE: tidak)
 | A23.02 | Unit test penilaian, timer, batas soal gratis, kedaluwarsa | P0 | DONE | M2 | |
 | A23.09 | Unit test jadwal kartu, streak (hari libur, pergantian minggu), batas hari WIB | P0 | DONE | M2 | Logika tanggal rawan bug |
 | A23.03 | E2E: coba gratis, login, latihan, simulasi, terjemahan | P0 | TODO | M4 | |
-| A23.04 | Uji perangkat ganda (1 akun 1 HP) | P0 | TODO | M4 | |
+| A23.04 | Uji perangkat ganda (1 akun 1 HP) | P0 | DONE | M4 | |
 | A23.05 | Cek kunci jawaban semua soal (sampling manual) | P0 | TODO | M3 | Kunci salah merusak kepercayaan |
 | A23.06 | UAT dengan siswa LPK | P1 | TODO | M3 | |
 | A23.07 | Triase bug | P2 | TODO | M3 | |
@@ -317,8 +317,8 @@ N/A (G-REALTIME dan G-OFFLINE: tidak)
 
 | ID | Item | Prio | Status | MS | Catatan |
 | --- | --- | --- | --- | --- | --- |
-| A24.01 | Hosting | P0 | TODO | M1 | |
-| A24.02 | Deploy otomatis | P1 | TODO | M1 | |
+| A24.01 | Hosting | P0 | DONE | M1 | |
+| A24.02 | Deploy otomatis | P1 | DONE | M1 | |
 | A24.03 | Staging terpisah | P1 | TODO | M1 | |
 | A24.04 | Domain dan SSL | P0 | TODO | M5 | |
 | A24.05 | Migrasi saat deploy | P1 | TODO | M1 | |
