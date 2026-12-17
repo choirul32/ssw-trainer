@@ -81,7 +81,7 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | --- | --- | --- | --- | --- | --- |
 | A05.01 | Repository git dan strategi branch | P0 | TODO | M1 | |
 | A05.02 | Lint dan format otomatis | P1 | TODO | M1 | |
-| A05.03 | CI menjalankan tes di setiap push | P1 | TODO | M1 | |
+| A05.03 | CI menjalankan tes di setiap push | P1 | DONE | M1 | .github/workflows/ci.yml: tsc+eslint + tes DB (2026-12-17) |
 | A05.04 | README cara menjalankan | P1 | TODO | M1 | |
 | A05.05 | Skrip dev satu perintah | P2 | TODO | M1 | |
 | A05.06 | Data seed (1 paket contoh, akun admin dan siswa uji) | P1 | TODO | M1 | |
@@ -146,18 +146,18 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | X.04 | Review terjemahan oleh manusia; hanya status published tampil | P0 | DONE | M3 | /admin/review, migrasi 0013; terjemahan AI belum ada jadi filter reviewed_by belum dipakai siswa |
 | X.05 | Daftar paket dengan status terkunci/terbuka/skor terakhir | P0 | DONE | M2 | Skor terakhir + label belum dicoba (2026-12-15); belum uji visual 360 px |
 | X.06 | Tampilan soal Jepang + furigana | P0 | DONE | M2 | Parser 漢字[かんじ] → ruby; seed contoh soal 1 |
-| X.07 | Mode Latihan: jawab, kunci langsung, skor Benar/Salah berjalan | P0 | TODO | M2 | |
+| X.07 | Mode Latihan: jawab, kunci langsung, skor Benar/Salah berjalan | P0 | DONE | M2 | halaman latihan + kunci langsung + skor (2026-12-17) |
 | X.08 | Mode Simulasi: timer sesuai A01.07, nomor soal, hasil di akhir | P0 | DONE | M2 | |
 | X.09 | Timer tahan refresh/tutup tab (waktu mulai di server) | P1 | DONE | M2 | |
 | X.10 | Tombol terjemahan Indonesia untuk soal dan pilihan | P0 | DONE | M2 | Tombol per soal; semua terjemahan baris translations tampil, filter review manusia menunggu X.04 |
-| X.11 | Lanjutkan paket yang belum selesai | P1 | TODO | M3 | |
-| X.12 | Riwayat skor per paket | P1 | TODO | M3 | |
+| X.11 | Lanjutkan paket yang belum selesai | P1 | DONE | M3 | migrasi 0022 lanjut latihan (2026-12-17) |
+| X.12 | Riwayat skor per paket | P1 | DONE | M3 | skor per paket di /app/progres (2026-12-17) |
 | X.13 | 20 soal gratis tanpa login, dibatasi di server | P0 | DONE | M2 | ADR-05; migrasi 0006 (trial_questions/trial_answer, anon), uji coba_gratis.sql, halaman /coba. Nomor WA admin: env NEXT_PUBLIC_ADMIN_WA (belum diisi) |
 | X.14 | Halaman video pembelajaran (khusus akun) | P1 | TODO | M3 | |
 | X.15 | Ajakan membeli tidak tampil di versi Play Store bila dilarang kebijakan | P0 | TODO | M3 | Terbuka (A24.09 selesai): ajakan beli/harga/WA hanya di versi web; versi Play Store login-only |
 | X.16 | Bank soal salah + ulang | P2 | TODO | M6 | Fitur pembeda |
 | X.17 | Progres per topik | P3 | TODO | M6 | |
-| X.18 | Penjelasan jawaban (mengapa benar) | P3 | TODO | M6 | |
+| X.18 | Penjelasan jawaban (mengapa benar) | P3 | DONE | M6 | penjelasan tampil setelah jawab + di pembahasan simulasi (2026-12-17) |
 | X.19 | Sektor SSW kedua | P4 | TODO | M6 | |
 | X.20 | Flashcard: isi dari istilah di soal | P1 | DONE | M0 | Keputusan user 2026-12-12 |
 | X.21 | Istilah kartu kanji + furigana + arti ID diimpor dari file (tanpa AI) | P0 | DONE | M2 | /admin/impor-istilah, migrasi 0014, uji impor_istilah.sql. CSV: kanji,furigana,arti,kategori. Langsung terbit; belum uji di browser; butuh file istilah dari user |
