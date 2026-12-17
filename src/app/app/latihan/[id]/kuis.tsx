@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { btnPrimary, btnSecondary, card, Icon, Konfeti, Spinner } from "@/components/ui";
 import { GagalNote } from "@/components/gagal-note";
 import { KoneksiLambat, PESAN_OFFLINE } from "@/components/pending";
+import { LaporSoal } from "@/components/lapor-soal";
 import SoalView, { type Terjemahan } from "./soal-view";
 import { jawab, mulaiLatihan, selesaiLatihan, type Hasil } from "../actions";
 
@@ -182,6 +183,7 @@ export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/pa
             <p className={`text-body-md ${redup}`}>{hasil.penjelasan}</p>
           </aside>
         )}
+        {hasil && <LaporSoal key={s.id} questionId={s.id} />}
       </main>
 
       <footer className="pt-gutter-sm">

@@ -1,5 +1,6 @@
 import { card, Chip, Icon, muted } from "@/components/ui";
 import { Furigana } from "@/lib/furigana";
+import { LaporSoal } from "@/components/lapor-soal";
 import type { Terjemahan } from "../../latihan/[id]/soal-view";
 import type { Bahas } from "../actions";
 
@@ -53,6 +54,7 @@ export default function Pembahasan({ soal, bahas, terjemahan }: { soal: Soal[]; 
                   <Icon name="info" className="mt-0.5 shrink-0 text-[18px] text-light-primary dark:text-dark-primary" /> <span>{b.penjelasan}</span>
                 </p>
               )}
+              <LaporSoal questionId={s.id} />
             </div>
           </details>
         );

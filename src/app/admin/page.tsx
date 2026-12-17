@@ -15,6 +15,7 @@ const MENU: { href: string; ikon: IconName; judul: string; ket: string }[] = [
   { href: "/admin/impor", ikon: "upload", judul: "Impor soal", ket: "JSON / CSV, masuk sebagai draft" },
   { href: "/admin/impor-istilah", ikon: "menu_book", judul: "Impor istilah", ket: "Kosakata untuk kartu hafalan" },
   { href: "/admin/review", ikon: "check_circle", judul: "Review & terbit", ket: "Setujui soal, terbitkan paket" },
+  { href: "/admin/laporan", ikon: "flag", judul: "Laporan soal", ket: "Soal yang dilaporkan siswa" },
 ];
 
 export default async function Admin() {
