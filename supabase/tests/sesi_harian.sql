@@ -1,4 +1,5 @@
 -- Uji X.25. Selalu di-rollback; hasil di pesan "HASIL: ...".
+-- HARAPAN-PERSIS: jumlah=10; lanjut=true; jawab_ok=true; luar_sesi=ditolak;
 -- Harapan: jumlah=10 (atau semua soal bila <10); lanjut=true (panggilan kedua memakai sesi yang sama);
 -- jawab_ok=true; luar_sesi=ditolak
 do $$

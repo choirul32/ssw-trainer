@@ -1,4 +1,5 @@
 -- Uji A23.02 + A23.09: penilaian, interval kotak, streak lintas minggu, batas hari WIB. Selalu di-rollback; hasil di "HASIL: ...".
+-- HARAPAN-PERSIS: skor=2; selesai_lagi=ditolak; interval=1:1,2:3,3:7,4:12,5:19,5:19,; salah_kotak=1; streak_libur_ke2_setelah_7hari=9; streak_libur_ke2_dalam_6hari=6; wib_tengah_malam=true;
 -- Harapan: skor=2; selesai_lagi=ditolak; interval=1:1,2:3,3:7,4:12,5:19,5:19; salah_kotak=1;
 --          streak_libur_ke2_setelah_7hari=9; streak_libur_ke2_dalam_6hari=6; wib_tengah_malam=true
 do $$

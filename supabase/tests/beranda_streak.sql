@@ -1,4 +1,5 @@
 -- Uji X.26 + X.28. Selalu di-rollback; hasil di pesan "HASIL: ...".
+-- HARAPAN-PERSIS: kosong=0; tiga_hari=3; libur_1=5; libur_2=4;
 -- Harapan: kosong=0; tiga_hari=3; libur_1=5 (1 hari kosong dimaafkan); libur_2=4 (kosong kedua dalam 7 hari memutus)
 do $$
 declare r text := ''; v_sid uuid := (select id from auth.users where email = 'siswa.uji@ssw.invalid'); s record;

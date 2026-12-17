@@ -1,4 +1,5 @@
 -- Uji L5 (b) attempt_review. Selalu di-rollback; hasil di pesan "HASIL: ...".
+-- HARAPAN-PERSIS: belum_selesai=ditolak; baris=2; dijawab_ok=true; kosong_ok=true; orang_lain=ditolak; anon=ditolak;
 -- Harapan: belum_selesai=ditolak; baris=2; dijawab_ok=true; kosong_ok=true; orang_lain=ditolak; anon=ditolak
 do $$
 declare r text := ''; v_sec uuid; v_pg uuid; q1 uuid; q2 uuid; a1 uuid; n int; x record;

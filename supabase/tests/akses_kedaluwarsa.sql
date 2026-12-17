@@ -1,4 +1,5 @@
 -- Uji A06.05 / A15.05 / A06.10. Selalu di-rollback; hasil di pesan "HASIL: ...".
+-- HARAPAN-PERSIS: expired_paid_q=0; expired_start=ditolak; touch_ok=true; touch_wrong=false; active_paid_q=1; touch_killed=false;
 -- Harapan: expired_paid_q=0; expired_start=ditolak; active_paid_q=1; touch_ok=true; touch_wrong=false; touch_killed=false
 do $$
 declare r text := ''; n int; v_sec uuid; v_pg uuid; v_sid uuid := (select id from auth.users where email = 'siswa.uji@ssw.invalid'); v_s uuid := gen_random_uuid(); b boolean;

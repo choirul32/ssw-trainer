@@ -1,4 +1,5 @@
 -- Uji coba gratis (X.13, ADR-05) sebagai anon. Aman diulang (rollback lewat exception).
+-- HARAPAN-PERSIS: q=12; keys_direct=0; answer=(true,0); bad_choice=pilihan tidak valid; foreign=soal tidak termasuk coba gratis;
 -- Harapan: q<=20; keys_direct=0; answer=(benar, kunci 0); bad_choice=pilihan tidak valid;
 -- foreign=soal tidak termasuk coba gratis
 do $$

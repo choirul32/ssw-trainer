@@ -1,6 +1,7 @@
 -- Uji RLS + alur penilaian sebagai siswa uji (A04.05, A07.02). Aman dijalankan ulang:
+-- HARAPAN-PERSIS: keys_visible=0; questions_visible=12; direct_insert=blocked; direct_attempt=blocked; self_promote_rows=0; self_extend_rows=0; bad_choice=pilihan tidak valid; answer=(benar true, kunci 0); resubmit=soal sudah dijawab; skor=1; after_finish=attempt sudah selesai;
 -- selalu di-rollback lewat raise exception di akhir; hasil ada di pesan "HASIL: ...".
--- Harapan: keys_visible=0; questions_visible=jumlah soal terbit (63 per 2026-12-16); direct_insert=blocked; direct_attempt=blocked;
+-- Harapan: keys_visible=0; questions_visible=jumlah soal terbit (12 di seed lokal); direct_insert=blocked; direct_attempt=blocked;
 -- self_promote_rows=0; self_extend_rows=0; bad_choice=pilihan tidak valid;
 -- answer=(benar true, kunci 0); resubmit=soal sudah dijawab; skor=1; after_finish=attempt sudah selesai
 -- v_sid diambil dari email siswa uji (siswa.uji@ssw.invalid).

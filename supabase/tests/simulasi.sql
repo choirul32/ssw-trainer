@@ -1,4 +1,5 @@
 -- Uji X.08 / X.09. Selalu di-rollback; hasil di pesan "HASIL: ...".
+-- HARAPAN-PERSIS: resume_sama=true; kunci_tersembunyi=true; sisa_ok=true; dijawab=1; telat=ditolak; baru_beda=true;
 -- Harapan: resume_sama=true; kunci_tersembunyi=true; sisa_ok=true; dijawab=1; telat=ditolak; baru_beda=true
 do $$
 declare r text := ''; v_sec uuid; v_pg uuid; v_q uuid; v_sid uuid := (select id from auth.users where email = 'siswa.uji@ssw.invalid');

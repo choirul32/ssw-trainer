@@ -1,4 +1,5 @@
 -- Uji migrasi 0020 (kartu per sektor, mode balik, contoh kalimat). Selalu di-rollback; hasil di pesan "HASIL: ...".
+-- HARAPAN-PERSIS: sektor_tampil=true; hanya_sektor=true; mc_tanpa_arti=true; mc_opsi=4; pengecoh_sektor=true; balik_arti=satu; balik_contoh=true; jawab_contoh=true; hafal_kotak=2; belum_kotak=1; review=3; anon=ditolak;
 -- Harapan: sektor_tampil=true; hanya_sektor=true; mc_tanpa_arti=true; mc_opsi=4; pengecoh_sektor=true;
 --          balik_arti=satu; balik_contoh=true; jawab_contoh=true; hafal_kotak=2; belum_kotak=1; review=3; anon=ditolak
 do $$

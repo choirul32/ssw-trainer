@@ -1,4 +1,5 @@
 -- Uji X.04. Di-rollback; hasil di pesan "HASIL: ...". Harapan: siswa_daftar=ditolak; siswa_set=ditolak; siswa_terbit=ditolak
+-- HARAPAN-PERSIS: siswa_daftar=ditolak; siswa_set=ditolak; siswa_terbit=ditolak;
 do $$
 declare r text := ''; v_sid uuid := (select id from auth.users where email = 'siswa.uji@ssw.invalid');
 begin
