@@ -333,7 +333,7 @@ N/A (G-REALTIME dan G-OFFLINE: tidak)
 | --- | --- | --- | --- | --- | --- |
 | A25.01 | FAQ / cara pakai | P1 | TODO | M5 | |
 | A25.02 | Kanal support (WA admin) | P1 | TODO | M5 | |
-| A25.03 | Pengumpulan masukan + laporan soal salah dari siswa | P1 | TODO | M5 | Tombol "laporkan soal" |
+| A25.03 | Pengumpulan masukan + laporan soal salah dari siswa | P1 | WIP | M5 | 2026-12-17: tombol Laporkan soal (latihan, harian, pembahasan simulasi) + /admin/laporan, migrasi 0023, tes laporan_soal.sql lolos di CI. Belum diterapkan ke produksi + belum uji browser |
 | A25.04 | Tinjauan KPI mingguan | P2 | TODO | M6 | |
 | A25.05 | Pantau perubahan format ujian resmi | P2 | TODO | M6 | |
 | A25.06 | Rencana bahasa tambahan (6 bahasa) | P3 | TODO | M6 | |

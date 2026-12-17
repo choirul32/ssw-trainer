@@ -40,6 +40,8 @@ Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti 
 
 15. [x] PWA 2026-12-16 (commit 5c61d97 + lanjutan): manifest (id, shortcuts, ?source=pwa), SW cache dibatasi 120 entri (v2), toast pasang/versi baru/offline di sw-register.tsx (tidak tampil di halaman sesi soal). Diuji di Chrome (build produksi). Sisa: Lighthouse di situs deploy, screenshots manifest (butuh akun uji), toast versi baru (butuh 2 deploy), APK Bubblewrap.
 
+16. [~] A25.03 Laporkan soal 2026-12-17: migrasi 0023 (question_reports, lapor_soal maks 20/24 jam, admin_daftar_laporan, admin_selesai_laporan), komponen `components/lapor-soal.tsx` (muncul setelah menjawab di latihan/harian + per soal di pembahasan simulasi), /admin/laporan. CI 18/18. SISA: terapkan 0023 ke produksi (MCP apply_migration butuh izin user), uji browser 360 px. Catatan: X.04 ternyata sudah DONE (migrasi 0013); checklist.md banyak item basi (X.07, X.11, X.12, X.18, A05.03).
+
 Urutan boleh diubah; tanya user bila ragu.
 
 ## Konten KotobaMaster TG2 畜産業 (grill 2026-12-16; KONTEN SELESAI 2026-12-16 di branch konten-kotobamaster-tg2, fitur belum)
