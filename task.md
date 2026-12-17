@@ -13,7 +13,7 @@ Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti 
 
 ## Berikutnya (urut usulan)
 
-[x] 2026-12-17 migrasi 0026 (X.23 arah kartu) DITERAPKAN ke produksi lewat apply_migration. SISA: coba 3 arah kartu di browser (butuh akun siswa).
+[x] 2026-12-17 migrasi 0026 (X.23 arah kartu) DITERAPKAN ke produksi lewat apply_migration. [x] 2026-12-17 uji browser 3 arah (dev, akun kartu.uji sementara, SUDAH dihapus): kanji->arti, arti->kanji, kanji->furigana jalan, tanpa error konsol. Bug diperbaiki: arah kanji->furigana membocorkan jawaban (furigana + tombol suara tampil di soal); kini disembunyikan sampai dijawab (kartu-bagian.tsx `samarkan`). Belum: uji 360 px arah baru.
 
 4. [~] X.02 SELESAI 2026-12-15 (/admin/impor, migrasi 0009; JSON+CSV, Excel belum, belum uji di browser). X.03 BELUM: pipeline terjemahan AI, butuh keputusan user: model + biaya (A18.02) dan glosarium (A18.03). Soal impor berstatus draft; halaman review/terbit (X.04) belum ada.
 5. [~] X.22 + X.24 SELESAI 2026-12-15 (migrasi 0010, /app/kartu, uji flashcard.sql; tombol di beranda). Sisa: X.21 ekstraksi istilah (tabel terms kosong, butuh keputusan AI), X.23 arah lain, X.25 sesi harian gabungan. 2026-12-15: X.28 streak + progres target di beranda selesai (migrasi 0011, uji beranda_streak.sql; belum uji visual 360 px).

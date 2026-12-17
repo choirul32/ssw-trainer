@@ -179,7 +179,7 @@ export default function KartuView({ awal, error: errAwal, balik, arah, sektor, d
 
       <main className="flex flex-1 flex-col gap-gutter-md">
         <section aria-label="Istilah" className={`${card} flex flex-col gap-gutter-md`}>
-          <Istilah k={k} />
+          <Istilah k={k} samarkan={arah === "kanji_furigana" && !hasil} />
           {hasil && <Contoh ja={hasil.contoh_ja} id={hasil.contoh_id} />}
         </section>
 

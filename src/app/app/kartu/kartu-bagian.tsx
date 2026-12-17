@@ -71,14 +71,15 @@ export function Contoh({ ja, id }: { ja: string | null; id: string | null }) {
   );
 }
 
-export function Istilah({ k }: { k: Kartu }) {
+// samarkan: arah kanji->furigana, bacaan adalah jawaban, jadi disembunyikan sampai dijawab.
+export function Istilah({ k, samarkan = false }: { k: Kartu; samarkan?: boolean }) {
   return (
     <div className="flex flex-col items-center gap-gutter-xs text-center">
       {k.baru && <span className={`font-label text-label-sm ${redup}`}>Kartu baru</span>}
       {k.tanya ? <p lang="id" className="font-headline text-headline-lg">{k.tanya}</p> : <p lang="ja" className="font-jp text-jp-question">
-        {k.furigana ? <ruby>{k.kanji}<rp>(</rp><rt>{k.furigana}</rt><rp>)</rp></ruby> : k.kanji}
+        {k.furigana && !samarkan ? <ruby>{k.kanji}<rp>(</rp><rt>{k.furigana}</rt><rp>)</rp></ruby> : k.kanji}
       </p>}
-      {!k.tanya && <TombolSuara teks={k.furigana || k.kanji} label="Dengarkan istilah" />}
+      {!k.tanya && !samarkan && <TombolSuara teks={k.furigana || k.kanji} label="Dengarkan istilah" />}
     </div>
   );
 }
