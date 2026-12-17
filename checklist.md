@@ -162,7 +162,7 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | X.20 | Flashcard: isi dari istilah di soal | P1 | DONE | M0 | Keputusan user 2026-12-12 |
 | X.21 | Istilah kartu kanji + furigana + arti ID diimpor dari file (tanpa AI) | P0 | DONE | M2 | /admin/impor-istilah, migrasi 0014, uji impor_istilah.sql. CSV: kanji,furigana,arti,kategori. Langsung terbit; belum uji di browser; butuh file istilah dari user |
 | X.22 | Flashcard pilihan ganda, dinilai sistem, pengecoh dari kategori yang sama | P0 | DONE | M2 | Migrasi 0010, /app/kartu, uji flashcard.sql. Arah kanji→arti saja; belum diuji di browser; tabel terms masih kosong (X.21) |
-| X.23 | Arah latihan kartu: kanji→arti, arti→kanji, kanji→furigana | P1 | TODO | M2 | Usulan, terinspirasi rs-nihongo |
+| X.23 | Arah latihan kartu: kanji→arti, arti→kanji, kanji→furigana | P1 | DONE | M2 | Migrasi 0026 (next_cards/answer_card p_arah), chip Arah di /app/kartu (?arah=), uji arah_kartu.sql; mode balik tetap kanji→arti; belum dicoba di browser |
 | X.24 | Jadwal ulang kotak bertingkat (0,1,3,7,12,19 hari), angka bisa diatur admin | P0 | DONE | M2 | Tabel srs_interval (admin ubah lewat SQL/dashboard; UI admin belum) |
 | X.25 | Sesi harian: kartu jatuh tempo + 10 soal, ±1/4 dari yang paling sering salah | P0 | DONE | M2 | Migrasi 0012, /app/harian, uji sesi_harian.sql (hanya 3 soal terbit, uji soal di luar sesi belum bisa) |
 | X.26 | Beranda = sesi hari ini + progres target | P0 | DONE | M2 | US-08. Migrasi 0011: progres kartu/soal + streak tampil; sesi gabungan (X.25) belum |
