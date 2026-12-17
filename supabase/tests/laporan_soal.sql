@@ -31,7 +31,7 @@ begin
   select * into x from admin_daftar_laporan() where question_id = q1;
   r := r || 'admin_jumlah=' || x.jumlah || '; admin_catatan=' || array_to_string(x.catatan, '|') || '; ';
   perform admin_selesai_laporan(q1);
-  r := r || 'selesai_kosong=' || not exists (select 1 from admin_daftar_laporan() where question_id = q1) || '; ';
+  r := r || 'selesai_kosong=' || (not exists (select 1 from admin_daftar_laporan() where question_id = q1)) || '; ';
 
   perform set_config('request.jwt.claims', json_build_object('sub', v_sid, 'role','authenticated')::text, true);
   perform lapor_soal(q1, 'lain', null);
