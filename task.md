@@ -7,16 +7,15 @@ Item selesai dipindah ke `docs/arsip/2026-12.md` (urutan nomor asli dipertahanka
 
 Aturan kerja: satu task per sesi; selesai → tsc + eslint → commit + push → sarankan `/clear`. Aturan skill: `docs/rules/tokens.md`.
 
-## Posisi sekarang (2026-12-15)
+## Posisi sekarang (2026-12-17)
 
 Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti password awal, RLS siswa, alur attempt via fungsi server, halaman latihan (daftar paket, kuis, skor), design system Stitch, furigana, tombol terjemahan, audit 360 px.
 
 ## Berikutnya (urut usulan)
 
-[x] 2026-12-17 migrasi 0026 (X.23 arah kartu) DITERAPKAN ke produksi lewat apply_migration. [x] 2026-12-17 uji browser 3 arah (dev, akun kartu.uji sementara, SUDAH dihapus): kanji->arti, arti->kanji, kanji->furigana jalan, tanpa error konsol. Bug diperbaiki: arah kanji->furigana membocorkan jawaban (furigana + tombol suara tampil di soal); kini disembunyikan sampai dijawab (kartu-bagian.tsx `samarkan`). [x] 2026-12-17 uji 360 px 3 arah (iframe, akun kartu360.uji sementara, SUDAH dihapus): tanpa overflow-x (scrollWidth <= 358), tanpa target sentuh < 32 px, jawaban kanji->furigana tetap tersembunyi sebelum dijawab.
+Selesai dipindah ke arsip 2026-12-17: X.23 arah kartu, item 4-5, PWA/APK (item 15, sisa APK = user: Bubblewrap + SHA256), konten KotobaMaster TG2 (sisa: review terjemahan AI di /admin/review, uji kartu di HP sungguhan).
 
-4. [x] X.02 impor selesai; X.03/A18.02/A18.03 = N/A (keputusan user 2026-12-15: tanpa AI); X.04 review/terbit DONE. Sisa pekerjaan user: review terjemahan sumber 'ai' di /admin/review.
-5. [x] X.21-X.25 + X.28 SELESAI (240 istilah terbit; X.25 sesi harian = migrasi 0012, /app/harian, sudah DONE di checklist).
+
 
 
 
@@ -40,29 +39,13 @@ Milestone M2 (Fitur inti). Sudah jadi: login + sesi tunggal + rate limit, ganti 
 14. [~] UI ikut Stitch: 2026-12-16 disamakan dengan mockup (akun uji stitch.uji di Supabase, hapus saat L5): Progres (kesiapan, target 7 hari, akurasi per topik, tombol tema), Akun (avatar + saklar furigana/mode gelap, tersimpan di perangkat), Paket (ikon status, bilah skor, tombol tema), Kartu (tombol tema), Beranda (ikon statistik). Target harian bisa diubah (Akun, user_settings) dan "Lanjutkan paket" + bilah kemajuan di Paket SELESAI. SENGAJA BELUM (butuh keputusan/fitur besar): banner/chip Offline + unduh Wi-Fi (konten soal tidak disimpan offline, kunci jawaban di server), pengingat harian (butuh web push + VAPID + cron), kartu flip + contoh penggunaan (tabel terms tanpa kolom contoh; butuh migrasi + impor), judul kanji furigana di paket (packages tanpa kolom), maskot asli (user ekspor PNG).
 
 
-15. [x] PWA 2026-12-16 (commit 5c61d97 + lanjutan): manifest (id, shortcuts, ?source=pwa), SW cache dibatasi 120 entri (v2), toast pasang/versi baru/offline di sw-register.tsx (tidak tampil di halaman sesi soal). Diuji di Chrome (build produksi). [x] Lighthouse mobile 2026-12-17 (ssw-trainer.vercel.app): beranda 100/100/100/100, /login 100/100/100/90 (meta description ada di HTML; peringatan diabaikan), /coba perf 93 (CLS 0.103 dari gambar soal tanpa ukuran, diperbaiki: aspect-[4/3], tanpa lazy; ukur ulang setelah deploy). [x] 2026-12-17 screenshots manifest (4 PNG narrow di public/screenshots, akun shot.uji sementara SUDAH dihapus; middleware mengecualikan /screenshots/). [~] 2026-12-17 APK disiapkan: android/twa-manifest.json (id.sswtrainer.app) + android/README.md + public/.well-known/assetlinks.json (placeholder SHA256) + middleware mengecualikan .well-known. SISA (user, mesin ini tanpa JDK/Android SDK): jalankan build Bubblewrap, buat keystore, isi SHA256 ke assetlinks.json, deploy. Sisa lain: toast versi baru (butuh 2 deploy).
 
 16. [~] A25.03 Laporkan soal 2026-12-17: migrasi 0023 (question_reports, lapor_soal maks 20/24 jam, admin_daftar_laporan, admin_selesai_laporan), komponen `components/lapor-soal.tsx` (muncul setelah menjawab di latihan/harian + per soal di pembahasan simulasi), /admin/laporan. CI 18/18. [x] 2026-12-17 migrasi 0023 diterapkan ke produksi; uji browser (dev, iframe 360 px, akun siswa.uji sementara, SUDAH dihapus): tombol Laporkan muncul setelah menjawab di latihan Paket 1, Kirim nonaktif sampai alasan dipilih, laporan tersimpan (alasan+catatan benar), siswa ke /admin/laporan dialihkan ke /app; tanpa overflow-x, target sentuh >= 32 px, tanpa error konsol. [x] 2026-12-17 tombol lapor di pembahasan simulasi diuji (dev, akun lapor.uji sementara, SUDAH dihapus): 12 tombol di 12 soal, Kirim nonaktif sampai alasan dipilih, laporan tersimpan (alasan terjemahan + catatan), pesan terima kasih tampil, tanpa overflow-x. SISA: user buka /admin/laporan dengan akun admin asli (menaikkan akun uji jadi admin ditolak pengaman izin). Catatan: X.04 ternyata sudah DONE (migrasi 0013); checklist.md banyak item basi (X.07, X.11, X.12, X.18, A05.03).
 
 Urutan boleh diubah; tanya user bila ragu.
 
-## Konten KotobaMaster TG2 畜産業 (grill 2026-12-16; KONTEN SELESAI 2026-12-16 di branch konten-kotobamaster-tg2, fitur belum)
-
-Status: [x] konten termuat di Supabase: sektor 畜産業, 5 paket × 12 soal terbit (Paket 1 gratis), kunci + penjelasan, terjemahan ID (sumber 'ai', perlu dicek di /admin/review), 2 diagram di bucket `gambar-soal/tg2/`, 240 istilah terbit dengan `contoh_ja`/`contoh_id`/`sector_id`. Furigana opsi + kanji yang terlewat ditambahkan (bacaan 豚丹毒=とんたんどく, 密飼い=みつがい, 10日=とおか dikoreksi). Gambar soal kini tampil di latihan/simulasi/harian/coba/admin review.
-- Alur: `scripts/konten-tg2/ekstrak.mjs` (HTML -> mentah.json + svg) -> suntingan-*.json (furigana/terjemahan) -> `buat-konten.mjs` -> `supabase/content/tg2-chikusan.json` -> `muat.mjs` (RPC `admin_muat_konten`, migrasi 0019, login admin). Migrasi 0018: kolom terms + bucket + fungsi membawa gambar_url.
-- [x] Fitur (a)-(d) SELESAI 2026-12-16 (migrasi 0020 diterapkan, uji kartu_sektor_balik.sql lolos, tsc+eslint lolos; BELUM dicoba di browser/HP): /app/kartu punya pilihan mode (Pilihan ganda / Kartu balik) + chip sektor lewat URL (?mode=balik&sektor=uuid); contoh kalimat tampil setelah menjawab (PG) atau di sisi belakang (balik); TTS `components/suara.tsx` (Web Speech, baca furigana, pesan bila tidak ada suara ja); flip 3D (reduced-motion tanpa animasi), nilai sendiri Hafal/Belum = RPC nilai_kartu. Pengecoh: sektor sama dulu, lalu kategori.
-- [x] Tes SQL 2026-12-16: 8 file tes memakai email siswa.uji (bukan id lama); flashcard.sql pakai sektor uji (240 istilah asli menenggelamkan kartu tes). Semua lolos saat dijalankan ulang.
-- [x] Uji browser 2026-12-16 (Chrome desktop + iframe 360 px, akun siswa.uji; password uji di-reset lewat SQL): kartu PG (contoh kalimat setelah jawab), kartu balik (flip, Hafal -> kartu 2), chip sektor, TTS (membaca furigana, suara Google 日本語), diagram Paket 1 & 3 di latihan; tanpa overflow-x, tanpa error konsol. Diperbaiki: furigana terpotong di tengah kata saat ganti baris (ruby nowrap, globals.css); diagram bisa diketuk untuk dibuka ukuran penuh (teks kecil diagram ayam).
 - Belum: review terjemahan AI, uji kartu di HP sungguhan (TTS Android/iOS, flip, pesan tanpa suara ja), diagram di simulasi/coba/harian (komponen sama, soal-view.tsx).
 
-
-Sumber: `C:\Users\lenovo\Downloads\Ini fix flascar 14 desember.html` (HTML lepas: `KOTOBA_240` = 240 istilah {day, cat, kanji, hira, idMean, exJp ruby, exId}; `CBT_BANK_60` = 60 soal, 5 paket × 12 {type MCQ/TF, q ruby, svg?, opts, ans, exp}; SVG `SVG_COW_MEASURE`, `SVG_CHICKEN_DIGEST`). Keputusan user:
-- Masuk SSW Trainer; pengguna = peserta/murid; gaya bersih, sedikit kawaii.
-- Konten LANGSUNG lewat migrasi SQL (bukan alur impor admin), sektor 畜産業, terbit. Diagram SVG disimpan jadi file di storage → `questions.gambar_url`.
-- Urutan: konten dulu, lalu fitur.
-- Fitur baru: (a) contoh kalimat JP furigana + ID di kartu (kolom baru `terms`), (b) TTS Jepang untuk kanji + kalimat, dengan pesan bila HP tidak punya suara ja-JP, (c) mode kartu balik (flip 3D, nilai sendiri hafal/belum) selain pilihan ganda, (d) kartu per sektor (`terms` belum punya sector_id; `next_cards` harus menyaring sektor).
-- Cek dulu: format furigana ADR-01 vs `<ruby>` di HTML; format opsi "A. ..." perlu dibuang hurufnya bila UI sudah menomori; soal TF (○/×) = 2 opsi.
-- Bug di HTML lepas (login palsu, crash kartu kosong, dst.) tidak perlu diperbaiki di file itu; versi SSW Trainer sudah menanganinya.
 
 ## Audit skill (belum dikerjakan, belum ada catatan sebelumnya)
 
