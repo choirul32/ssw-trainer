@@ -14,10 +14,11 @@ if (!url) throw new Error("URL proyek wajib");
 const KOREKSI = [
   ["豚丹毒[ぶたたんどく]", "豚丹毒[とんたんどく]"],
   ["密飼[みっし]い", "密飼[みつが]い"],
-  ["10日間[にちかん]", "10日間[とおかかん]"],
-  ["10日[にち]", "10日[とおか]"],
+  // 10日 = とおか hanya bila tidak didahului angka lain (210日 tetap にち).
+  [/(?<![0-9０-９])10日間\[にちかん\]/g, "10日間[とおかかん]"],
+  [/(?<![0-9０-９])10日\[にち\]/g, "10日[とおか]"],
 ];
-const kor = (s) => KOREKSI.reduce((t, [a, b]) => t.split(a).join(b), s);
+const kor = (s) => KOREKSI.reduce((t, [a, b]) => (typeof a === "string" ? t.split(a).join(b) : t.replace(a, b)), s);
 const FURIGANA_ISTILAH = { 116: "みつがい", 129: "ひらがい" };
 const adaKanji = (s) => /[々一-鿿]/.test(s);
 
