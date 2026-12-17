@@ -16,19 +16,19 @@ begin
   set local role authenticated;
 
   select * into c from next_cards(100, s, false, 'arti_kanji') where tanya = 'satu';
-  r := r || 'ak_tanya=' || c.tanya || '; ak_opsi=' || jsonb_array_length(c.opsi) || '; ';
-  r := r || 'ak_opsi_kanji=' || (c.opsi ? '[TES]一') || '; ak_kanji_kosong=' || (c.kanji = '' and c.furigana is null) || '; ';
-  r := r || 'ak_furi_jumlah=' || (select count(*) from next_cards(100, s, false, 'kanji_furigana') where kanji = '[TES]五') || '; ';
+  r := r || format('ak_tanya=%s; ak_opsi=%s; ak_opsi_kanji=%s; ak_kanji_kosong=%s; ',
+    c.tanya, jsonb_array_length(c.opsi), c.opsi ? '[TES]一', (c.kanji = '' and c.furigana is null));
+  r := r || format('ak_furi_jumlah=%s; ', (select count(*) from next_cards(100, s, false, 'kanji_furigana') where kanji = '[TES]五'));
   select * into c from next_cards(100, s, false, 'kanji_furigana') where kanji = '[TES]一';
-  r := r || 'ak_furi_opsi=' || (c.opsi ?& array['いち','に','さん','よん']) || '; ';
+  r := r || format('ak_furi_opsi=%s; ', c.opsi ?& array['いち','に','さん','よん']);
 
-  select * into a from answer_card(t1, '[TES]一', 'arti_kanji'); r := r || 'ak_benar=' || a.benar || '; ';
-  select * into a from answer_card(t1, '[TES]二', 'arti_kanji'); r := r || 'ak_salah=' || a.benar || '; ';
-  select * into a from answer_card(t1, 'に', 'kanji_furigana'); r := r || 'ak_jawaban=' || a.jawaban || '; ';
+  select * into a from answer_card(t1, '[TES]一', 'arti_kanji'); r := r || format('ak_benar=%s; ', a.benar);
+  select * into a from answer_card(t1, '[TES]二', 'arti_kanji'); r := r || format('ak_salah=%s; ', a.benar);
+  select * into a from answer_card(t1, 'に', 'kanji_furigana'); r := r || format('ak_jawaban=%s; ', a.jawaban);
   begin perform next_cards(5, null, false, 'ngawur'); r := r || 'ak_arah_buruk=DITERIMA(BAD); ';
   exception when others then r := r || 'ak_arah_buruk=ditolak; '; end;
   select * into c from next_cards(100, s, true, 'arti_kanji') where kanji = '[TES]一';
-  r := r || 'ak_balik_arti=' || (c.arti = 'satu') || '; ';
+  r := r || format('ak_balik_arti=%s; ', c.arti = 'satu');
   reset role;
   raise exception 'HASIL: %', r;
 end $$;
