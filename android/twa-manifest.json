@@ -1,0 +1,23 @@
+{
+  "packageId": "id.sswtrainer.app",
+  "host": "ssw-trainer.vercel.app",
+  "name": "SSW Trainer",
+  "launcherName": "SSW Trainer",
+  "display": "standalone",
+  "orientation": "portrait",
+  "themeColor": "#2F7A4A",
+  "navigationColor": "#2F7A4A",
+  "backgroundColor": "#F6F7F4",
+  "startUrl": "/app?source=pwa",
+  "iconUrl": "https://ssw-trainer.vercel.app/icons/icon-512.png",
+  "maskableIconUrl": "https://ssw-trainer.vercel.app/icons/maskable-512.png",
+  "webManifestUrl": "https://ssw-trainer.vercel.app/manifest.webmanifest",
+  "appVersionName": "1.0.0",
+  "appVersion": "1",
+  "enableNotifications": false,
+  "signingKey": { "path": "./ssw-trainer.keystore", "alias": "ssw-trainer" },
+  "fallbackType": "customtabs",
+  "features": {},
+  "isChromeOSOnly": false,
+  "isMetaQuest": false
+}

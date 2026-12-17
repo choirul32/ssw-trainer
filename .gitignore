@@ -45,3 +45,11 @@ next-env.d.ts
 !.env.example
 
 AKUN-UJI.md
+
+# TWA
+*.keystore
+android/*.apk
+android/*.aab
+android/app/
+android/build/
+android/.gradle/
