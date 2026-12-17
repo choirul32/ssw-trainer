@@ -1,9 +1,13 @@
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import type { Bahas } from "../actions";
 import Simulasi from "./simulasi";
 
-export default async function SimulasiPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function SimulasiPage({
+  params, searchParams,
+}: { params: Promise<{ id: string }>; searchParams: Promise<{ hasil?: string }> }) {
   const { id } = await params;
+  const { hasil: hasilId } = await searchParams;
   const supabase = await createClient();
   const { data: paket } = await supabase.from("packages").select("id, judul, durasi_menit").eq("id", id).maybeSingle();
   if (!paket) notFound();
@@ -19,6 +23,22 @@ export default async function SimulasiPage({ params }: { params: Promise<{ id: s
   const terjemahan = Object.fromEntries(
     (terj ?? []).map((t) => [t.question_id, { teks: t.teks, opsi: t.opsi as string[] | null }]),
   );
+
+  // ?hasil=<attempt>: hasil + pembahasan tetap tampil setelah muat ulang (attempt_review hanya attempt sendiri yang selesai).
+  if (hasilId) {
+    const { data: a } = await supabase
+      .from("attempts")
+      .select("skor")
+      .eq("id", hasilId)
+      .eq("package_id", id)
+      .not("selesai", "is", null)
+      .maybeSingle();
+    if (a) {
+      const { data: bahas } = await supabase.rpc("attempt_review", { p_attempt: hasilId });
+      const hasil = { skor: a.skor as number, bahas: (bahas ?? []) as Bahas[] };
+      return <Simulasi packageId={paket.id} judul={paket.judul} durasiMenit={paket.durasi_menit} soal={daftar} terjemahan={terjemahan} lanjut={null} hasil={hasil} />;
+    }
+  }
 
   // X.09: simulasi yang sedang berjalan dilanjutkan; sisa waktu dihitung server (attempt_state).
   let lanjut: { id: string; sisa: number; dijawab: Record<string, number> } | null = null;
@@ -37,5 +57,5 @@ export default async function SimulasiPage({ params }: { params: Promise<{ id: s
     if (row && row.sisa_detik > 0) lanjut = { id: buka.id, sisa: row.sisa_detik, dijawab: row.dijawab };
   }
 
-  return <Simulasi packageId={paket.id} judul={paket.judul} durasiMenit={paket.durasi_menit} soal={daftar} terjemahan={terjemahan} lanjut={lanjut} />;
+  return <Simulasi packageId={paket.id} judul={paket.judul} durasiMenit={paket.durasi_menit} soal={daftar} terjemahan={terjemahan} lanjut={lanjut} hasil={null} />;
 }

@@ -12,24 +12,26 @@ import Pembahasan from "./pembahasan";
 
 type Soal = { id: string; teks_ja: string; opsi: string[]; gambar_url: string | null };
 type Lanjut = { id: string; sisa: number; dijawab: Record<string, number> };
+type Hasil = { skor: number; bahas: Bahas[] };
 
 const redup = "text-light-on-surface-variant dark:text-dark-on-surface-variant";
 const mmss = (d: number) => `${Math.floor(d / 60)}:${String(d % 60).padStart(2, "0")}`;
 
 export default function Simulasi({
-  packageId, judul, durasiMenit, soal, terjemahan, lanjut,
-}: { packageId: string; judul: string; durasiMenit: number; soal: Soal[]; terjemahan: Record<string, Terjemahan>; lanjut: Lanjut | null }) {
+  packageId, judul, durasiMenit, soal, terjemahan, lanjut, hasil,
+}: { packageId: string; judul: string; durasiMenit: number; soal: Soal[]; terjemahan: Record<string, Terjemahan>; lanjut: Lanjut | null; hasil: Hasil | null }) {
   const [attempt, setAttempt] = useState<string | null>(lanjut?.id ?? null);
   const [dijawab, setDijawab] = useState<Record<string, number>>(lanjut?.dijawab ?? {});
   const [sisa, setSisa] = useState<number>(lanjut?.sisa ?? durasiMenit * 60);
   const [i, setI] = useState(0);
-  const [skor, setSkor] = useState<number | null>(null);
-  const [bahas, setBahas] = useState<Bahas[]>([]);
+  const [skor, setSkor] = useState<number | null>(hasil?.skor ?? null);
+  const [bahas, setBahas] = useState<Bahas[]>(hasil?.bahas ?? []);
   const [tampilTerj, setTampilTerj] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const [ulang, setUlang] = useState<(() => void) | null>(null);
-  const [menunggu, setMenunggu] = useState<number | null>(null);
+  // Jawaban yang sedang disimpan, per soal: soal lain tetap bisa dijawab selama menunggu.
+  const [menyimpan, setMenyimpan] = useState<Record<string, number>>({});
   // Batas waktu dihitung dari jam perangkat + sisa dari server; sisa itu sendiri berasal dari waktu mulai di server (X.09).
   const batas = useRef<number | null>(lanjut ? Date.now() + lanjut.sisa * 1000 : null);
   const menutup = useRef(false);
@@ -41,6 +43,8 @@ export default function Simulasi({
     if (r.skor !== undefined) {
       setBahas(r.bahas ?? []);
       setSkor(r.skor);
+      // Muat ulang tetap menampilkan hasil + pembahasan (page.tsx membaca ?hasil=).
+      window.history.replaceState(null, "", `?hasil=${attempt}`);
     } else {
       menutup.current = false;
       setError(r.error ?? "Gagal menutup simulasi.");
@@ -74,22 +78,26 @@ export default function Simulasi({
       }
     });
 
-  const pilihJawaban = (n: number) =>
-    start(async () => {
-      if (!attempt || dijawab[soal[i].id] !== undefined) return;
-      setError(null);
-      setUlang(null);
-      setMenunggu(n);
-      try {
-        const r = await jawab(attempt, soal[i].id, n);
-        if (r.hasil) setDijawab((d) => ({ ...d, [soal[i].id]: n }));
-        else setError(r.error ?? "Gagal.");
-      } catch {
-        setError(PESAN_OFFLINE);
-        setUlang(() => () => pilihJawaban(n));
-      }
-      setMenunggu(null);
+  const pilihJawaban = async (q: string, n: number) => {
+    if (!attempt || dijawab[q] !== undefined || menyimpan[q] !== undefined) return;
+    const nomor = `Soal ${soal.findIndex((x) => x.id === q) + 1}: `;
+    setError(null);
+    setUlang(null);
+    setMenyimpan((m) => ({ ...m, [q]: n }));
+    try {
+      const r = await jawab(attempt, q, n);
+      if (r.hasil) setDijawab((d) => ({ ...d, [q]: n }));
+      else setError(nomor + (r.error ?? "Gagal."));
+    } catch {
+      setError(nomor + PESAN_OFFLINE);
+      setUlang(() => () => void pilihJawaban(q, n));
+    }
+    setMenyimpan((m) => {
+      const sisaSimpan = { ...m };
+      delete sisaSimpan[q];
+      return sisaSimpan;
     });
+  };
 
   const ganti = (j: number) => {
     setI(j);
@@ -115,7 +123,9 @@ export default function Simulasi({
           <p className="font-label text-label-md">Simulasi selesai</p>
           <p className="font-headline text-headline-lg tabular-nums">{skor} / {soal.length}</p>
           <p className={`text-body-md ${redup}`}>{judul}</p>
-          <p className={`text-body-md ${redup}`}>Tidak dijawab: {soal.length - Object.keys(dijawab).length}</p>
+          <p className={`text-body-md ${redup}`}>
+            Tidak dijawab: {bahas.length ? bahas.filter((b) => b.pilihan === null).length : soal.length - Object.keys(dijawab).length}
+          </p>
         </section>
         <Pembahasan soal={soal} bahas={bahas} terjemahan={terjemahan} />
         <Link href="/app/paket" className={btnPrimary}>Kembali ke paket</Link>
@@ -142,6 +152,8 @@ export default function Simulasi({
 
   const s = soal[i];
   const pilih = dijawab[s.id] ?? null;
+  const simpan = menyimpan[s.id];
+  const adaSimpan = Object.keys(menyimpan).length > 0;
   const terjawab = Object.keys(dijawab).length;
   const mepet = sisa <= 300;
   return (
@@ -169,13 +181,13 @@ export default function Simulasi({
           tampilTerjemahan={tampilTerj}
           onToggleTerjemahan={() => setTampilTerj((v) => !v)}
           hasil={null}
-          pilih={pilih ?? menunggu}
-          disabled={pending || pilih !== null}
-          menunggu={pending && pilih === null}
-          onPilih={pilihJawaban}
+          pilih={pilih ?? simpan ?? null}
+          disabled={pending || pilih !== null || simpan !== undefined}
+          menunggu={simpan !== undefined}
+          onPilih={(n) => void pilihJawaban(s.id, n)}
         />
         <GagalNote error={error} onUlang={ulang} />
-        <KoneksiLambat aktif={pending} />
+        <KoneksiLambat aktif={pending || adaSimpan} />
       </main>
 
       <footer className="flex gap-gutter-sm pt-gutter-sm">
@@ -183,7 +195,9 @@ export default function Simulasi({
         {i + 1 < soal.length ? (
           <button onClick={() => ganti(i + 1)} className={btnPrimary}>Berikutnya</button>
         ) : (
-          <button onClick={() => start(tutup)} disabled={pending} className={btnPrimary}>{pending && <Spinner />}Selesai</button>
+          <button onClick={() => start(tutup)} disabled={pending || adaSimpan} className={btnPrimary}>
+            {(pending || adaSimpan) && <Spinner />}Selesai
+          </button>
         )}
       </footer>
     </div>
