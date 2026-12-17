@@ -25,7 +25,8 @@ begin
 
   d := case when hari_ini_tercapai then v_wib else v_wib - 1 end;   -- hari ini yang belum selesai tidak memutus streak
   while v_min is not null and d >= v_min loop
-    if d = any(v_ok) or (v_tk = 0 and v_ts = 0) then               -- target 0+0: hari tanpa baris pun tercapai (sama dgn 0011) v_count := v_count + 1;
+    -- target 0+0: hari tanpa baris pun tercapai (sama dengan 0011)
+    if d = any(v_ok) or (v_tk = 0 and v_ts = 0) then v_count := v_count + 1;
     elsif v_skip is null or v_skip - d >= 7 then v_skip := d;       -- 1 libur per 7 hari
     else exit;
     end if;
