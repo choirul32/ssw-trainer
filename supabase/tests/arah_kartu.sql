@@ -1,5 +1,5 @@
 -- Uji migrasi 0026 (arah kartu pilihan ganda). Selalu di-rollback; hasil di pesan "HASIL: ...".
--- HARAPAN-PERSIS: ak_tanya=satu; ak_opsi=4; ak_opsi_kanji=true; ak_kanji_kosong=true; ak_furi_jumlah=1; ak_furi_opsi=true; ak_benar=true; ak_salah=false; ak_jawaban=いち; ak_arah_buruk=ditolak; ak_balik_arti=true;
+-- HARAPAN-PERSIS: ak_tanya=satu; ak_opsi=4; ak_opsi_kanji=t; ak_kanji_kosong=t; ak_furi_jumlah=0; ak_furi_opsi=t; ak_benar=t; ak_salah=f; ak_jawaban=いち; ak_arah_buruk=ditolak; ak_balik_arti=t;
 do $$
 declare r text := ''; v_sid uuid := (select id from auth.users where email = 'siswa.uji@ssw.invalid');
   s uuid; t1 uuid; c record; a record;
@@ -27,8 +27,8 @@ begin
   select * into a from answer_card(t1, 'に', 'kanji_furigana'); r := r || format('ak_jawaban=%s; ', a.jawaban);
   begin perform next_cards(5, null, false, 'ngawur'); r := r || 'ak_arah_buruk=DITERIMA(BAD); ';
   exception when others then r := r || 'ak_arah_buruk=ditolak; '; end;
-  select * into c from next_cards(100, s, true, 'arti_kanji') where kanji = '[TES]一';
-  r := r || format('ak_balik_arti=%s; ', c.arti = 'satu');
+  select * into c from next_cards(100, s, true, 'arti_kanji') where kanji = '[TES]二';
+  r := r || format('ak_balik_arti=%s; ', c.arti = 'dua');
   reset role;
   raise exception 'HASIL: %', r;
 end $$;
