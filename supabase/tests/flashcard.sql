@@ -1,5 +1,5 @@
 -- Uji X.22 + X.24. Selalu di-rollback; hasil di pesan "HASIL: ...".
--- HARAPAN-PERSIS: opsi=4; benar_kotak=1; benar_jadwal=1hari; tidak_muncul_lagi=true; benar2_kotak=2; salah_kotak=1 benar=false;
+-- HARAPAN-PERSIS: opsi=4; benar_kotak=1; benar_jadwal=1hari; tidak_muncul_lagi=true; benar2_kotak=2; salah_kotak=1 benar=false; anon=ditolak;
 -- Harapan: opsi=4; benar_kotak=1; benar_jadwal=besok; benar2_kotak=2; salah_kotak=1; tidak_muncul_lagi=true; anon=ditolak
 do $$
 declare r text := ''; v_sid uuid := (select id from auth.users where email = 'siswa.uji@ssw.invalid');
