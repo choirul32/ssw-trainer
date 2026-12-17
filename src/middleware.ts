@@ -46,7 +46,11 @@ export async function middleware(req: NextRequest) {
       out.cookies.delete("ssw_sid");
       return out;
     }
-    if (status === "ganti_password") return NextResponse.redirect(new URL("/ganti-password", req.url));
+    if (status === "ganti_password") {
+      const out = NextResponse.redirect(new URL("/ganti-password", req.url));
+      res.cookies.getAll().forEach((c) => out.cookies.set(c));
+      return out;
+    }
   }
   return res;
 }
