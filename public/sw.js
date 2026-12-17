@@ -1,6 +1,6 @@
 // Service worker: cache aset statis saja. Halaman & API (login, sesi tunggal, soal) TIDAK di-cache
 // supaya sesi dan jawaban selalu dari server. Offline: tampilkan /offline.html.
-const CACHE = "ssw-static-v2";
+const CACHE = "ssw-static-v3";
 const MAX_ENTRIES = 120;
 const PRECACHE = ["/offline.html", "/icons/icon-192.png"];
 
@@ -37,3 +37,15 @@ async function trim(c) {
     if (!PRECACHE.some((p) => k.url.endsWith(p))) await c.delete(k);
   }
 }
+
+// Pengingat harian (web push, dikirim cron /api/cron/pengingat).
+self.addEventListener("push", (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch {}
+  e.waitUntil(self.registration.showNotification(d.judul || "SSW Trainer", { body: d.isi || "", icon: "/icons/icon-192.png", badge: "/icons/icon-192.png", data: { url: d.url || "/app" } }));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || "/app";
+  e.waitUntil(clients.matchAll({ type: "window" }).then((cs) => { const c = cs.find((x) => x.url.includes("/app")); return c ? c.focus() : clients.openWindow(url); }));
+});

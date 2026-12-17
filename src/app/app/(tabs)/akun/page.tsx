@@ -3,6 +3,7 @@ import { btnSecondary, card, Icon } from "@/components/ui";
 import { SubmitButton } from "@/components/submit-button";
 import { logout } from "@/app/login/actions";
 import Pengaturan from "@/components/pengaturan";
+import Pengingat from "@/components/pengingat";
 import { inputCls } from "@/components/ui";
 import { simpanTarget } from "./actions";
 
@@ -10,7 +11,7 @@ export default async function Akun() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   const { data: p } = await supabase.from("profiles").select("nama, role, aktif_sampai").eq("id", user!.id).single();
-  const { data: st } = await supabase.from("user_settings").select("target_kartu, target_soal").eq("user_id", user!.id).maybeSingle();
+  const { data: st } = await supabase.from("user_settings").select("target_kartu, target_soal, pengingat_jam").eq("user_id", user!.id).maybeSingle();
   const aktif = p?.aktif_sampai
     ? new Date(p.aktif_sampai).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" })
     : null;
@@ -42,6 +43,7 @@ export default async function Akun() {
         </div>
         <SubmitButton className={btnSecondary} pendingLabel="Menyimpan…">Simpan target</SubmitButton>
       </form>
+      <Pengingat jamAwal={st?.pengingat_jam ?? null} />
       <Pengaturan />
       <form action={logout}>
         <SubmitButton className={btnSecondary} pendingLabel="Keluar…">
