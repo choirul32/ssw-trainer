@@ -12,9 +12,15 @@ type Soal = { id: string; teks_ja: string; opsi: string[]; gambar_url: string | 
 
 const redup = "text-light-on-surface-variant dark:text-dark-on-surface-variant";
 
-export default function Kuis({ packageId, attemptId, kembali = "/app/paket", judul, soal, terjemahan }: { packageId: string | null; attemptId?: string; kembali?: string; judul: string; soal: Soal[]; terjemahan: Record<string, Terjemahan> }) {
+// Indeks soal pertama yang belum dijawab (lanjut sesi yang terbuka).
+const awalDari = (soal: Soal[], dijawab: string[] = []) => {
+  const k = soal.findIndex((q) => !dijawab.includes(q.id));
+  return k < 0 ? Math.max(soal.length - 1, 0) : k;
+};
+
+export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/paket", judul, soal, terjemahan }: { packageId: string | null; attemptId?: string; dijawab?: string[]; kembali?: string; judul: string; soal: Soal[]; terjemahan: Record<string, Terjemahan> }) {
   const [attempt, setAttempt] = useState<string | null>(attemptId ?? null);
-  const [i, setI] = useState(0);
+  const [i, setI] = useState(() => awalDari(soal, dijawab));
   const [hasil, setHasil] = useState<Hasil | null>(null);
   const [pilih, setPilih] = useState<number | null>(null);
   const [skor, setSkor] = useState<number | null>(null);
@@ -29,8 +35,10 @@ export default function Kuis({ packageId, attemptId, kembali = "/app/paket", jud
       setUlang(null);
       try {
         const r = await mulaiLatihan(packageId!);
-        if (r.id) setAttempt(r.id);
-        else setError(r.error ?? "Gagal.");
+        if (r.id) {
+          setI(awalDari(soal, r.dijawab));
+          setAttempt(r.id);
+        } else setError(r.error ?? "Gagal.");
       } catch {
         setError(PESAN_OFFLINE);
         setUlang(() => mulai);

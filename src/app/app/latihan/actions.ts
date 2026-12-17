@@ -4,11 +4,13 @@ import { createClient } from "@/lib/supabase/server";
 
 export type Hasil = { benar: boolean; kunci: number; penjelasan: string | null };
 
-export async function mulaiLatihan(packageId: string): Promise<{ id?: string; error?: string }> {
+// Latihan terbuka dilanjutkan server (migrasi 0022); dijawab = soal yang sudah dijawab di attempt itu.
+export async function mulaiLatihan(packageId: string): Promise<{ id?: string; dijawab?: string[]; error?: string }> {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("start_attempt", { p_package: packageId, p_mode: "latihan" });
-  if (error) return { error: "Tidak bisa memulai latihan." };
-  return { id: data as string };
+  if (error || !data) return { error: "Tidak bisa memulai latihan." };
+  const { data: jwb } = await supabase.from("answers").select("question_id").eq("attempt_id", data as string);
+  return { id: data as string, dijawab: (jwb ?? []).map((w) => w.question_id as string) };
 }
 
 export async function jawab(

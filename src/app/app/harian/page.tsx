@@ -27,5 +27,7 @@ export default async function HarianPage() {
   const terjemahan = Object.fromEntries(
     (terj ?? []).map((t) => [t.question_id, { teks: t.teks, opsi: t.opsi as string[] | null }]),
   );
-  return <Kuis packageId={null} attemptId={aid as string} judul="Sesi harian" kembali="/app" soal={daftar} terjemahan={terjemahan} />;
+  const { data: jwb } = await supabase.from("answers").select("question_id").eq("attempt_id", aid as string);
+  const dijawab = (jwb ?? []).map((w) => w.question_id as string);
+  return <Kuis packageId={null} attemptId={aid as string} dijawab={dijawab} judul="Sesi harian" kembali="/app" soal={daftar} terjemahan={terjemahan} />;
 }
