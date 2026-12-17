@@ -21,6 +21,9 @@ export function parseCsv(teks: string): string[][] {
   const baris: string[][] = [];
   let sel = "", row: string[] = [], q = false;
   const t = teks.replace(/^\uFEFF/, "");
+  // Pemisah ditentukan dari baris header saja; karakter lain di isi sel tidak memecah kolom.
+  const head = t.split(/\r?\n/, 1)[0];
+  const sep = [",", ";", "\t"].reduce((a, b) => (head.split(b).length > head.split(a).length ? b : a));
   for (let i = 0; i < t.length; i++) {
     const c = t[i];
     if (q) {
@@ -28,7 +31,7 @@ export function parseCsv(teks: string): string[][] {
       else if (c === '"') q = false;
       else sel += c;
     } else if (c === '"') q = true;
-    else if (c === "," || c === ";" || c === "\t") { row.push(sel); sel = ""; }
+    else if (c === sep) { row.push(sel); sel = ""; }
     else if (c === "\n" || c === "\r") {
       if (c === "\r" && t[i + 1] === "\n") i++;
       row.push(sel); sel = "";
