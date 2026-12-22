@@ -52,7 +52,10 @@ Selesai dipindah ke arsip 2026-12-17: X.23 arah kartu, item 4-5, PWA/APK (item 1
     - Acuan HP 360 px; desktop = kolom tengah. Tanpa library baru (Tailwind + ui.tsx, animasi CSS, hormati reduced-motion).
     - Proses: prototype HTML statis di docs/design/prototype/ (bisa diklik), user setujui, lalu terapkan per route. Admin: rapikan saja, tanpa prototype.
     - [x] (1) 2026-12-22 prototype v1: `docs/design/prototype/v1/index.html` (16 layar, terang/gelap, panel lompat layar) + `screen-inventory.json`, `interaction-spec.md` (pola + alur + 3 token baru), `design-review.md`. Buka: `npx http-server docs/design/prototype` lalu /v1/. Perubahan alur utama: hero "Langkah berikutnya" di beranda, halaman detail paket baru (Latihan vs Simulasi), umpan balik lembar bawah, konfirmasi selesai simulasi sebut nomor kosong, pembahasan default saring Salah.
-    - NEXT: (2) review user atas v1 -> catat di design-review.md, revisi jadi v2 bila perlu. (3) setelah Approved: terapkan per route, satu route per sesi (urut usulan: token+ui.tsx, latihan, beranda, paket+detail, simulasi+hasil, harian/kartu, login/coba/ganti, progres/akun, admin).
+    - [x] (2) 2026-12-22 v1 DISETUJUI user tanpa revisi.
+    - [~] (3) terapkan per route, satu route per sesi. Urut: token+komponen, latihan/harian, beranda, paket+detail, simulasi+hasil, kartu, login/coba/ganti, progres/akun, admin.
+        - [x] 2026-12-22 token (paper/rule/ink-jp, .garis-buku, animate-naik) + `src/components/soal-view.tsx` (dipindah dari latihan, dipakai 4 route; KertasSoal 問n bergaris, opsi kotak huruf) + `src/components/sesi.tsx` (SesiBar, Lembar, UmpanBalik) + latihan/harian (`kuis.tsx`: bar sesi, umpan balik bawah, lembar "Berhenti dulu?", hasil + saran simulasi bila >= 80%). Simulasi & coba ikut dapat 問n. tsc+eslint lolos. Dicek di browser: /coba (kertas + opsi benar/salah, gelap). BELUM dilihat: latihan/harian (butuh login: UmpanBalik, Lembar).
+        - NEXT: beranda (hero Langkah berikutnya + jalur 1-2-3 + "Bedanya apa?").
 
 Urutan boleh diubah; tanya user bila ragu.
 

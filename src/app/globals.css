@@ -73,6 +73,14 @@
   --color-dark-warning-container: #593B02;
   --color-dark-on-warning-container: #FDF3DF;
 
+  /* Buku latihan (redesign v1): kertas soal, garis buku, tinta teks Jepang. */
+  --color-light-paper: #FBFAF6;
+  --color-light-rule: #E9E4D8;
+  --color-light-ink-jp: #1A1F1C;
+  --color-dark-paper: #171E1A;
+  --color-dark-rule: #25302A;
+  --color-dark-ink-jp: #EEF3EF;
+
   /* Aksen "sawah": matahari (streak, perayaan) dan daun muda (progres). */
   --color-sun: #F5B82E;
   --color-sun-shade: #C48A1A;
@@ -89,6 +97,7 @@
   --animate-denyut-pelan: kedip 1.4s ease-in-out infinite;
   --animate-konfeti: konfeti 1.6s cubic-bezier(0.2, 0.6, 0.4, 1) both;
   --animate-isi: isi 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-naik: naik 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -136,6 +145,10 @@ body {
 ruby { ruby-align: center; white-space: nowrap; }
 rt { font-size: 11px; line-height: 14px; font-weight: 500; }
 
+/* Garis buku per baris teks soal (line-height 44 px), jadi selalu sejajar dengan baris. */
+.garis-buku { background-image: repeating-linear-gradient(to bottom, transparent 0 43px, var(--color-light-rule) 43px 44px); }
+.dark .garis-buku { background-image: repeating-linear-gradient(to bottom, transparent 0 43px, var(--color-dark-rule) 43px 44px); }
+
 /* Animasi hanya memakai transform/opacity (ringan di HP kecil). */
 @keyframes tumbuh { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @keyframes goyang { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
@@ -151,6 +164,7 @@ rt { font-size: 11px; line-height: 14px; font-weight: 500; }
 @keyframes putar { to { transform: rotate(360deg); } }
 .tunda { opacity: 0; animation: tampil 0.01s linear 200ms forwards; }
 .spin-aman { animation: putar 0.7s linear infinite; }
+@keyframes naik { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 @keyframes isi { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 .tunas-daun { transform-box: fill-box; transform-origin: 50% 100%; }

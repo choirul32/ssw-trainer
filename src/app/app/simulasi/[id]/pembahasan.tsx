@@ -1,7 +1,7 @@
 import { card, Chip, Icon, muted } from "@/components/ui";
 import { Furigana } from "@/lib/furigana";
 import { LaporSoal } from "@/components/lapor-soal";
-import type { Terjemahan } from "../../latihan/[id]/soal-view";
+import type { Terjemahan } from "@/components/soal-view";
 import type { Bahas } from "../actions";
 
 type Soal = { id: string; teks_ja: string; opsi: string[] };

@@ -6,7 +6,8 @@ import { btnPrimary, btnSecondary, card, Icon, Konfeti, Spinner } from "@/compon
 import { GagalNote } from "@/components/gagal-note";
 import { KoneksiLambat, PESAN_OFFLINE } from "@/components/pending";
 import { LaporSoal } from "@/components/lapor-soal";
-import SoalView, { type Terjemahan } from "./soal-view";
+import { Lembar, SesiBar, UmpanBalik } from "@/components/sesi";
+import SoalView, { type Terjemahan } from "@/components/soal-view";
 import { jawab, mulaiLatihan, selesaiLatihan, type Hasil } from "../actions";
 
 type Soal = { id: string; teks_ja: string; opsi: string[]; gambar_url: string | null };
@@ -87,78 +88,72 @@ export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/pa
       }
     });
 
-  const shell = "mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-lg px-page-margin py-gutter-lg";
-  const back = (
-    <Link
-      href={kembali}
-      aria-label="Kembali ke Paket"
-      className="inline-flex min-h-touch-min min-w-touch-min items-center justify-center rounded-md border-2 border-b-4 border-light-outline-variant border-b-light-outline-shade bg-light-surface-container-lowest dark:border-dark-outline-variant dark:border-b-dark-outline-shade dark:bg-dark-surface-container-lowest"
-    >
-      <Icon name="arrow_back" className="text-[20px]" />
-    </Link>
-  );
+  const [berhenti, setBerhenti] = useState(false);
+  const harian = kembali === "/app";
+  const shell = "mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-lg px-page-margin pb-gutter-lg";
+  const tutupLabel = harian ? "Kembali ke beranda" : "Kembali ke paket";
 
   if (soal.length === 0)
     return (
       <div className={shell}>
-        <div>{back}</div>
+        <SesiBar href={kembali} labelTutup={tutupLabel} n={0} total={0} label="Kemajuan soal" />
         <p className={`text-body-md ${redup}`}>Paket ini belum punya soal.</p>
       </div>
     );
 
-  if (skor !== null)
+  if (skor !== null) {
+    const persen = Math.round((skor / soal.length) * 100);
+    const siapSimulasi = !harian && packageId && persen >= 80;
     return (
-      <div className={`${shell} justify-center`}>
-        <section className={`${card} relative flex flex-col items-center gap-gutter-md text-center`}>
+      <div className={`${shell} justify-center pt-gutter-lg`}>
+        <section className="relative flex flex-col items-center gap-gutter-xs text-center">
           <Konfeti />
-          <Icon name="emoji_events" className="animate-tumbuh text-[40px] text-warning-amber" />
-          <p className="font-label text-label-md">Latihan selesai</p>
-          <p className="font-headline text-headline-lg tabular-nums">{skor} / {soal.length}</p>
-          <p className={`text-body-md ${redup}`}>{judul}</p>
+          <p className={`font-label text-label-sm uppercase tracking-wider ${redup}`}>{judul} · selesai</p>
+          <p className="font-headline text-[56px] leading-[60px] tabular-nums">
+            {skor}<span className={`text-[28px] ${redup}`}>/{soal.length}</span>
+          </p>
+          <p className={`text-body-md ${redup}`}>{persen}% benar</p>
         </section>
-        <Link href={kembali} className={btnPrimary}>{kembali === "/app" ? "Kembali ke beranda" : "Kembali ke paket"}</Link>
+        {siapSimulasi ? (
+          <section className={`${card} flex flex-col gap-gutter-sm border-light-primary dark:border-dark-primary`}>
+            <span className={`font-label text-label-sm uppercase tracking-wider ${redup}`}>Langkah berikutnya</span>
+            <h2 className="font-title text-title-md">Coba simulasi paket ini</h2>
+            <p className={`text-body-md ${redup}`}>Latihanmu sudah 80% ke atas. Sekarang ukur dengan waktu, nilainya keluar di akhir.</p>
+            <Link href={`/app/simulasi/${packageId}`} className={btnPrimary}>Mulai simulasi</Link>
+          </section>
+        ) : !harian && (
+          <p className={`${card} text-body-md ${redup}`}>Ulangi latihan sampai 80% ke atas, lalu coba simulasinya.</p>
+        )}
+        <Link href={kembali} className={siapSimulasi ? btnSecondary : btnPrimary}>{tutupLabel}</Link>
       </div>
     );
+  }
 
   if (!attempt)
     return (
       <div className={shell}>
-        <div>{back}</div>
-        <section className={`${card} flex flex-col gap-gutter-md`}>
+        <SesiBar href={kembali} labelTutup={tutupLabel} n={0} total={soal.length} label="Kemajuan soal" />
+        <section className={`${card} flex flex-col gap-gutter-sm`}>
           <h1 className="font-headline text-headline-md">{judul}</h1>
-          <p className={`text-body-md ${redup}`}>{soal.length} soal. Kunci jawaban muncul setelah Anda menjawab.</p>
+          <p className={`text-body-md ${redup}`}>{soal.length} soal. Tiap soal langsung dinilai dan ada penjelasannya. Boleh berhenti kapan saja, jawabanmu tersimpan.</p>
         </section>
         <GagalNote error={error} onUlang={ulang} />
         <KoneksiLambat aktif={pending} />
         <button onClick={mulai} disabled={pending} className={btnPrimary}>
-          {pending ? <Spinner /> : <Icon name="play_arrow" className="text-[20px]" />} Mulai sesi
+          {pending ? <Spinner /> : <Icon name="play_arrow" className="text-[20px]" />} Mulai
         </button>
       </div>
     );
 
   const s = soal[i];
-  const persen = Math.round(((i + (hasil ? 1 : 0)) / soal.length) * 100);
+  const terjawab = i + (hasil ? 1 : 0);
   return (
-    <div className={`${shell} justify-between`}>
-      <header className="flex flex-col gap-gutter-md">
-        <div className="flex items-center justify-between gap-gutter-sm">
-          {back}
-          <div className="flex flex-col items-center">
-            <span className="font-title text-title-md tabular-nums">Soal {i + 1}/{soal.length}</span>
-            <span className={`font-label text-label-sm ${redup}`}>{judul}</span>
-          </div>
-          <span className="min-w-touch-min" />
-        </div>
-        <div
-          className="h-3.5 w-full overflow-hidden rounded-full bg-light-surface-container dark:bg-dark-surface-container"
-          role="progressbar" aria-label="Kemajuan soal" aria-valuenow={i + (hasil ? 1 : 0)} aria-valuemin={0} aria-valuemax={soal.length}
-        >
-          <div className="h-full rounded-full bg-light-primary transition-all duration-200 dark:bg-dark-primary" style={{ width: `${persen}%` }} />
-        </div>
-      </header>
+    <div className={shell}>
+      <SesiBar href={kembali} labelTutup="Berhenti" onTutup={() => setBerhenti(true)} n={terjawab} total={soal.length} label={`Kemajuan ${judul}`} />
 
       <main className="flex flex-1 flex-col gap-gutter-md">
         <SoalView
+          nomor={i + 1}
           teks={s.teks_ja}
           gambar={s.gambar_url}
           opsi={s.opsi}
@@ -171,32 +166,30 @@ export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/pa
           menunggu={pending}
           onPilih={pilihJawaban}
         />
-
-        <GagalNote error={error} onUlang={ulang} />
+        {!hasil && <GagalNote error={error} onUlang={ulang} />}
         <KoneksiLambat aktif={pending} />
-
-        {hasil?.penjelasan && (
-          <aside aria-label="Penjelasan singkat" className="animate-muncul flex flex-col gap-gutter-xs rounded-md border-2 border-light-outline-variant bg-light-surface-container-low p-gutter-md dark:border-dark-outline-variant dark:bg-dark-surface-container-low">
-            <span className="inline-flex items-center gap-gutter-xs font-label text-label-sm">
-              <Icon name="info" className="text-[16px] text-light-primary dark:text-dark-primary" /> Catatan ringkas
-            </span>
-            <p className={`text-body-md ${redup}`}>{hasil.penjelasan}</p>
-          </aside>
-        )}
-        {hasil && <LaporSoal key={s.id} questionId={s.id} />}
       </main>
 
-      <footer className="pt-gutter-sm">
-        {hasil ? (
+      {hasil && (
+        <UmpanBalik benar={hasil.benar}>
+          {hasil.penjelasan && <p className="text-body-md">{hasil.penjelasan}</p>}
+          <LaporSoal key={s.id} questionId={s.id} />
+          <GagalNote error={error} onUlang={ulang} />
           <button onClick={lanjut} disabled={pending} className={btnPrimary}>
             {pending && <Spinner />}
-            <span>{i + 1 < soal.length ? "Soal berikutnya" : "Selesai"}</span>
+            <span>{i + 1 < soal.length ? "Lanjut" : "Selesai"}</span>
             <Icon name="arrow_forward" className="text-[20px]" />
           </button>
-        ) : (
-          <button disabled className={btnSecondary}>Pilih satu jawaban</button>
-        )}
-      </footer>
+        </UmpanBalik>
+      )}
+
+      <Lembar buka={berhenti} onTutup={() => setBerhenti(false)} judul="Berhenti dulu?">
+        <p className={`text-body-md ${redup}`}>
+          {terjawab > 0 ? `${terjawab} jawaban sudah tersimpan. Nanti lanjut dari soal ${terjawab + 1 > soal.length ? soal.length : terjawab + 1}.` : "Belum ada jawaban di sesi ini."}
+        </p>
+        <button type="button" onClick={() => setBerhenti(false)} className={btnPrimary}>Terus mengerjakan</button>
+        <Link href={kembali} className={btnSecondary}>Berhenti</Link>
+      </Lembar>
     </div>
   );
 }

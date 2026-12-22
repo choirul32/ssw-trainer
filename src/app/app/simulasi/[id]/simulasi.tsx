@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { GagalNote } from "@/components/gagal-note";
 import { KoneksiLambat, PESAN_OFFLINE } from "@/components/pending";
 import { btnPrimary, btnSecondary, card, Icon, Konfeti, Spinner } from "@/components/ui";
-import SoalView, { type Terjemahan } from "../../latihan/[id]/soal-view";
+import SoalView, { type Terjemahan } from "@/components/soal-view";
 import { jawab } from "../../latihan/actions";
 import { type Bahas, mulaiSimulasi, selesaiSimulasi } from "../actions";
 import Pembahasan from "./pembahasan";
@@ -174,6 +174,7 @@ export default function Simulasi({
 
       <main className="flex flex-1 flex-col gap-gutter-md">
         <SoalView
+          nomor={i + 1}
           teks={s.teks_ja}
           gambar={s.gambar_url}
           opsi={s.opsi}

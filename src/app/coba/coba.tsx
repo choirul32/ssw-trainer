@@ -5,7 +5,7 @@ import { useState, useTransition } from "react";
 import { GagalNote } from "@/components/gagal-note";
 import { KoneksiLambat, PESAN_OFFLINE } from "@/components/pending";
 import { btnPrimary, btnSecondary, card, Icon } from "@/components/ui";
-import SoalView, { type Terjemahan } from "../app/latihan/[id]/soal-view";
+import SoalView, { type Terjemahan } from "@/components/soal-view";
 import type { Hasil } from "../app/latihan/actions";
 import { jawabCoba } from "./actions";
 
@@ -108,6 +108,7 @@ export default function Coba({ soal, terjemahan, wa }: { soal: Soal[]; terjemaha
 
       <main className="flex flex-1 flex-col gap-gutter-md">
         <SoalView
+          nomor={i + 1}
           teks={s.teks_ja}
           gambar={s.gambar_url}
           opsi={s.opsi}
