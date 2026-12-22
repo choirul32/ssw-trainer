@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { Icon } from "@/components/ui";
 
 const redup = "text-light-on-surface-variant dark:text-dark-on-surface-variant";
@@ -46,8 +47,9 @@ export function Lembar({ buka, onTutup, judul, children }: { buka: boolean; onTu
     return () => removeEventListener("keydown", esc);
   }, [buka, onTutup]);
   if (!buka) return null;
-  return (
-    <div className="fixed inset-0 z-30 flex items-end justify-center bg-black/45" onClick={(e) => e.target === e.currentTarget && onTutup()}>
+  // Portal ke body: induk ber-transform (animasi muncul) membuat `fixed` relatif ke induk itu.
+  return createPortal(
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/45" onClick={(e) => e.target === e.currentTarget && onTutup()}>
       <div
         ref={ref}
         role="dialog" aria-modal="true" aria-label={judul}
@@ -57,7 +59,8 @@ export function Lembar({ buka, onTutup, judul, children }: { buka: boolean; onTu
         <h2 className="font-headline text-headline-md">{judul}</h2>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

@@ -64,7 +64,7 @@ const CHIP = {
   netral: "bg-light-surface-container text-light-on-surface-variant dark:bg-dark-surface-container dark:text-dark-on-surface-variant",
 } as const;
 export function Chip({ tone = "netral", children }: { tone?: keyof typeof CHIP; children: ReactNode }) {
-  return <span className={`inline-flex items-center gap-gutter-xs rounded-full px-gutter-sm py-0.5 font-label text-label-sm tabular-nums ${CHIP[tone]}`}>{children}</span>;
+  return <span className={`inline-flex items-center gap-gutter-xs whitespace-nowrap rounded-full px-gutter-sm py-0.5 font-label text-label-sm tabular-nums ${CHIP[tone]}`}>{children}</span>;
 }
 
 // Tautan kembali (target sentuh 44 px).

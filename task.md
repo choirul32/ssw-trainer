@@ -55,8 +55,8 @@ Selesai dipindah ke arsip 2026-12-17: X.23 arah kartu, item 4-5, PWA/APK (item 1
     - [x] (2) 2026-12-22 v1 DISETUJUI user tanpa revisi.
     - [~] (3) terapkan per route, satu route per sesi. Urut: token+komponen, latihan/harian, beranda, paket+detail, simulasi+hasil, kartu, login/coba/ganti, progres/akun, admin.
         - [x] 2026-12-22 token (paper/rule/ink-jp, .garis-buku, animate-naik) + `src/components/soal-view.tsx` (dipindah dari latihan, dipakai 4 route; KertasSoal 問n bergaris, opsi kotak huruf) + `src/components/sesi.tsx` (SesiBar, Lembar, UmpanBalik) + latihan/harian (`kuis.tsx`: bar sesi, umpan balik bawah, lembar "Berhenti dulu?", hasil + saran simulasi bila >= 80%). Simulasi & coba ikut dapat 問n. tsc+eslint lolos. Dicek di browser: /coba (kertas + opsi benar/salah, gelap). [x] Uji browser latihan (dev, iframe 360 px, akun redesign.uji sementara, SUDAH dihapus): mulai, jawab salah -> panel merah di bawah (penjelasan, Laporkan, Lanjut), lembar "Berhenti dulu?" (1 jawaban tersimpan, lanjut dari soal 2); tanpa overflow-x, target sentuh >= 32 px, tanpa error konsol.
-        - [~] 2026-12-22 beranda: hero "Langkah berikutnya" (harian belum tercapai -> latihan berjalan -> paket belum dilatih -> simulasi paket latihan >= 80% yang belum disimulasi; kosong = buka kartu), 3 angka (hari ini, akurasi 7 hari, paket dilatih), jalur 1-2-3 bertitik (aktif/selesai), pintasan Kartu, lembar "Bedanya apa?" (`(tabs)/mode-info.tsx`, pakai Lembar). Tunas + gelembung sapa dihapus; query digabung Promise.all. tsc+eslint lolos. BELUM uji browser: membuat akun uji lewat execute_sql ditolak pengaman izin (perlu izin user / akun uji dari user).
-        - NEXT: uji browser beranda (360 px, terang/gelap, lembar Bedanya apa?), lalu paket + detail paket.
+        - [~] 2026-12-22 beranda: hero "Langkah berikutnya" (harian belum tercapai -> latihan berjalan -> paket belum dilatih -> simulasi paket latihan >= 80% yang belum disimulasi; kosong = buka kartu), 3 angka (hari ini, akurasi 7 hari, paket dilatih), jalur 1-2-3 bertitik (aktif/selesai), pintasan Kartu, lembar "Bedanya apa?" (`(tabs)/mode-info.tsx`, pakai Lembar). Tunas + gelembung sapa dihapus; query digabung Promise.all. tsc+eslint lolos. [x] Uji browser (dev, iframe 360 px, akun beranda.uji sementara atas izin user, SUDAH dihapus): hero "Sesi harian" + bilah, 3 angka, jalur, terang/gelap, tanpa overflow-x, target sentuh >= 32 px; lembar Bedanya apa (fokus ke Mengerti, Esc/Mengerti menutup). Diperbaiki saat uji: Chip kini nowrap ("0 hari" terlipat); `Lembar` kini portal ke body z-50 (di dalam section ber-animasi transform, `fixed` terkurung dan nav bawah tetap di atas).
+        - NEXT: paket + detail paket (halaman baru: Latihan vs Simulasi).
 
 Urutan boleh diubah; tanya user bila ragu.
 
@@ -75,6 +75,7 @@ Urutan boleh diubah; tanya user bila ragu.
 
 ## Catatan
 
+- Uji dev di localhost: bila perubahan komponen tidak muncul walau server sudah restart, lepas service worker lama (`ssw-static-v3` dari build produksi lokal menyajikan `/_next/static` dari cache; nama chunk dev tidak ber-hash). 2026-12-22.
 - `.mcp.json` di-commit (2026-12-16, hanya URL Supabase MCP, tanpa secret).
 - Lintas sesi: tandai item di `checklist.md` (DONE/WIP) saat selesai, bukan di sini.
 
