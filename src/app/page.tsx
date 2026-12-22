@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { btnPrimary, btnSecondary, Icon, Tunas } from "@/components/ui";
 import { createClient } from "@/lib/supabase/server";
+import { HARGA, MASA_AKTIF } from "@/lib/harga";
 
-// Harga & isi paket (keputusan 2026-12-22). Ubah di sini bila angka berganti.
-const HARGA = "Rp 99.000";
-const MASA_AKTIF = "6 bulan";
+// Isi paket (keputusan 2026-12-22). Harga & masa aktif di lib/harga.ts.
 const ISI_PAKET = [
   "5 paket soal peternakan (畜産業), Paket 1 gratis",
   "Simulasi ujian dengan timer + pembahasan tiap soal",

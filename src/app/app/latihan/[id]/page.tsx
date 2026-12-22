@@ -21,5 +21,5 @@ export default async function LatihanPage({ params }: { params: Promise<{ id: st
   const terjemahan = Object.fromEntries(
     (terj ?? []).map((t) => [t.question_id, { teks: t.teks, opsi: t.opsi as string[] | null }]),
   );
-  return <Kuis packageId={paket.id} judul={paket.judul} soal={daftar} terjemahan={terjemahan} />;
+  return <Kuis packageId={paket.id} kembali={`/app/paket/${paket.id}`} judul={paket.judul} soal={daftar} terjemahan={terjemahan} />;
 }
