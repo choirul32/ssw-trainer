@@ -55,7 +55,8 @@ Selesai dipindah ke arsip 2026-12-17: X.23 arah kartu, item 4-5, PWA/APK (item 1
     - [x] (2) 2026-12-22 v1 DISETUJUI user tanpa revisi.
     - [~] (3) terapkan per route, satu route per sesi. Urut: token+komponen, latihan/harian, beranda, paket+detail, simulasi+hasil, kartu, login/coba/ganti, progres/akun, admin.
         - [x] 2026-12-22 token (paper/rule/ink-jp, .garis-buku, animate-naik) + `src/components/soal-view.tsx` (dipindah dari latihan, dipakai 4 route; KertasSoal 問n bergaris, opsi kotak huruf) + `src/components/sesi.tsx` (SesiBar, Lembar, UmpanBalik) + latihan/harian (`kuis.tsx`: bar sesi, umpan balik bawah, lembar "Berhenti dulu?", hasil + saran simulasi bila >= 80%). Simulasi & coba ikut dapat 問n. tsc+eslint lolos. Dicek di browser: /coba (kertas + opsi benar/salah, gelap). [x] Uji browser latihan (dev, iframe 360 px, akun redesign.uji sementara, SUDAH dihapus): mulai, jawab salah -> panel merah di bawah (penjelasan, Laporkan, Lanjut), lembar "Berhenti dulu?" (1 jawaban tersimpan, lanjut dari soal 2); tanpa overflow-x, target sentuh >= 32 px, tanpa error konsol.
-        - NEXT: beranda (hero Langkah berikutnya + jalur 1-2-3 + "Bedanya apa?").
+        - [~] 2026-12-22 beranda: hero "Langkah berikutnya" (harian belum tercapai -> latihan berjalan -> paket belum dilatih -> simulasi paket latihan >= 80% yang belum disimulasi; kosong = buka kartu), 3 angka (hari ini, akurasi 7 hari, paket dilatih), jalur 1-2-3 bertitik (aktif/selesai), pintasan Kartu, lembar "Bedanya apa?" (`(tabs)/mode-info.tsx`, pakai Lembar). Tunas + gelembung sapa dihapus; query digabung Promise.all. tsc+eslint lolos. BELUM uji browser: membuat akun uji lewat execute_sql ditolak pengaman izin (perlu izin user / akun uji dari user).
+        - NEXT: uji browser beranda (360 px, terang/gelap, lembar Bedanya apa?), lalu paket + detail paket.
 
 Urutan boleh diubah; tanya user bila ragu.
 
