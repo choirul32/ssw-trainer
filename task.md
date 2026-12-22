@@ -44,6 +44,15 @@ Selesai dipindah ke arsip 2026-12-17: X.23 arah kartu, item 4-5, PWA/APK (item 1
 
 17. [~] Pengingat harian (web push) 2026-12-17: migrasi 0027 DITERAPKAN (user_settings.pengingat_jam, push_subscriptions, pengingat_tertunda khusus service_role), /api/cron/pengingat (web-push, auth CRON_SECRET), vercel.json cron "0 * * * *", sw.js v3 (push + notificationclick), komponen pengingat.tsx di Akun. tsc+eslint lolos. BELUM diuji browser/HP. SISA USER: isi env di Vercel (NEXT_PUBLIC_VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, CRON_SECRET dari .env.local; SUPABASE_SERVICE_ROLE_KEY dari dashboard, juga isi ke .env.local) lalu redeploy. Cron per jam butuh Vercel Pro (Hobby hanya 1x/hari). Tes supabase/tests/pengingat.sql [x] 2026-12-18 lolos di CI (3 run terakhir hijau). 2026-12-18 uji browser SEBAGIAN (dev, akun uji sementara, SUDAH dihapus): halaman Akun + saklar + pilih jam tampil; klik saklar memicu prompt izin Chrome yang tidak terjawab (otomasi tidak boleh menyetujui) -> langganan tidak tersimpan. SISA: user coba saklar di HP/Chrome sungguhan setelah deploy. Catatan: SW hanya didaftarkan di production, jadi saklar tidak bisa diuji di dev tanpa daftar manual.
 
+18. [ ] REDESIGN UI (grill 2026-12-22). Skill: ab-design (prototype) -> frontend-design (terapkan) -> web-design-guidelines + accessibility (audit akhir). Skill eksternal skills.sh dicek: semua <110 install, tidak dipasang.
+    - Cakupan: aplikasi siswa (tab, latihan, simulasi, harian, kartu) + login/coba/ganti-password + admin. Landing TIDAK.
+    - Masalah: terasa generik, alur membingungkan (bedanya 4 mode, saat mengerjakan soal, hasil & pembahasan, masuk & akses paket), kurang nyaman di HP.
+    - Kedalaman: POLISH di sistem Stitch (hijau, Nunito + Noto Sans JP, token globals.css). Mood: tenang & fokus seperti buku latihan Jepang, teks Jepang jadi pusat.
+    - Beranda: satu aksi utama "Lanjutkan" + progres ringkas di bawahnya. Mode: jalur belajar terpandu (harian -> latihan -> simulasi), tiap mode diberi satu kalimat "kapan dipakai".
+    - Acuan HP 360 px; desktop = kolom tengah. Tanpa library baru (Tailwind + ui.tsx, animasi CSS, hormati reduced-motion).
+    - Proses: prototype HTML statis di docs/design/prototype/ (bisa diklik), user setujui, lalu terapkan per route. Admin: rapikan saja, tanpa prototype.
+    - NEXT: (1) ab-design membuat screen inventory + prototype alur lengkap: beranda -> pilih mode -> kerjakan soal -> hasil/pembahasan -> login/coba/paket terkunci. (2) review user. (3) terapkan per route, satu route per sesi.
+
 Urutan boleh diubah; tanya user bila ragu.
 
 - Belum: review terjemahan AI, uji kartu di HP sungguhan (TTS Android/iOS, flip, pesan tanpa suara ja), diagram di simulasi/coba/harian (komponen sama, soal-view.tsx).
