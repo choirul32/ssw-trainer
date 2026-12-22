@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSW Trainer · Prototype v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Token = salinan dari src/app/globals.css (sistem Stitch). Tambahan v1: --paper, --rule, --ink-jp. */
+:root{
+  --primary:#2F7A4A; --primary-shade:#1F5633; --on-primary:#fff; --primary-c:#E4F0E8; --on-primary-c:#144024;
+  --bg:#F6F7F4; --surface:#FFFFFF; --s-low:#EFF2EC; --s:#E8ECE5; --s-high:#E0E5DD;
+  --on:#1C2420; --muted:#5D6A63; --outline:#707A70; --line:#DDE3DD; --line-shade:#C5CEC5;
+  --error:#C0392B; --error-c:#FCEAE8; --on-error-c:#7A1F16;
+  --warn:#8C5E08; --warn-c:#FDF3DF; --on-warn-c:#593B02; --sun:#F5B82E;
+  --paper:#FBFAF6; --rule:#E9E4D8; --ink-jp:#1A1F1C;
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:20px;
+}
+:root[data-theme=dark]{
+  --primary:#74C68E; --primary-shade:#4A9E66; --on-primary:#063518; --primary-c:#1E5231; --on-primary-c:#C8F2D4;
+  --bg:#0F1512; --surface:#151D19; --s-low:#1B2520; --s:#212D27; --s-high:#2A3730;
+  --on:#E4EBE6; --muted:#A8B5AD; --outline:#7B8880; --line:#2C3831; --line-shade:#1D2621;
+  --error:#F28B82; --error-c:#7A1F16; --on-error-c:#FAD2CF;
+  --warn:#F0B94D; --warn-c:#593B02; --on-warn-c:#FDF3DF;
+  --paper:#171E1A; --rule:#25302A; --ink-jp:#EEF3EF;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Nunito,sans-serif;font-weight:600;background:#D9DED6;color:var(--on);display:flex;justify-content:center;gap:24px;padding:24px 16px}
+:root[data-theme=dark] body{background:#070A08}
+.jp{font-family:"Noto Sans JP",sans-serif}
+ruby{ruby-align:center;white-space:nowrap} rt{font-size:11px;line-height:14px;font-weight:500;color:var(--muted)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:6px}
+
+/* Panel reviewer (hanya prototype) */
+.rev{width:240px;flex-shrink:0;font-size:13px;color:#2b332e;display:flex;flex-direction:column;gap:12px;position:sticky;top:24px;align-self:flex-start}
+:root[data-theme=dark] .rev{color:#c8d2cc}
+.rev h2{font-size:15px;font-weight:800}
+.rev ol{padding-left:18px;display:flex;flex-direction:column;gap:2px}
+.rev button{text-align:left;padding:3px 6px;border-radius:6px;width:100%}
+.rev button[aria-current=true]{background:var(--primary);color:var(--on-primary)}
+.rev .note{background:rgba(255,255,255,.6);border-radius:8px;padding:10px;line-height:1.45}
+:root[data-theme=dark] .rev .note{background:rgba(255,255,255,.06)}
+@media (max-width:720px){.rev{display:none} body{padding:0;background:var(--bg)} .phone{border-radius:0!important;border:0!important;height:100dvh!important;box-shadow:none!important}}
+
+/* Bingkai HP 360 px */
+.phone{width:360px;height:min(760px,calc(100vh - 48px));background:var(--bg);border-radius:28px;border:8px solid #1b1f1d;box-shadow:0 20px 50px rgba(0,0,0,.25);overflow:hidden;position:relative;flex-shrink:0}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;background:var(--bg)}
+.screen.on{display:flex}
+.scroll{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:16px}
+.scroll::-webkit-scrollbar{width:0}
+
+/* Tipografi */
+.h-lg{font-size:24px;line-height:32px;font-weight:800;letter-spacing:-.25px}
+.h-md{font-size:20px;line-height:28px;font-weight:800}
+.t-md{font-size:16px;line-height:24px;font-weight:700}
+.b-md{font-size:14px;line-height:20px}
+.l-sm{font-size:12px;line-height:16px;font-weight:700}
+.l-md{font-size:13px;line-height:18px;font-weight:700}
+.muted{color:var(--muted)} .num{font-variant-numeric:tabular-nums}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* Komponen */
+.card{background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);padding:16px}
+.tap{border-bottom-width:4px;border-bottom-color:var(--line-shade);transition:transform .12s,border-width .12s;text-align:left;width:100%;display:block}
+.tap:active{transform:translateY(2px);border-bottom-width:2px}
+.btn{min-height:48px;border-radius:var(--r-md);display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 20px;font-weight:800;font-size:15px;width:100%;transition:transform .12s}
+.btn:active{transform:translateY(2px)}
+.btn-p{background:var(--primary);color:var(--on-primary);box-shadow:0 4px 0 var(--primary-shade)}
+.btn-p:active{box-shadow:0 2px 0 var(--primary-shade)}
+.btn-s{background:var(--surface);border:2px solid var(--line);box-shadow:0 4px 0 var(--line-shade)}
+.btn-g{color:var(--primary);min-height:44px;width:auto;padding:0 8px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;line-height:16px}
+.chip-ok{background:var(--primary-c);color:var(--on-primary-c)}
+.chip-err{background:var(--error-c);color:var(--on-error-c)}
+.chip-warn{background:var(--warn-c);color:var(--on-warn-c)}
+.chip-n{background:var(--s);color:var(--muted)}
+.ico{width:1em;height:1em;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bar{height:8px;border-radius:99px;background:var(--s);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--primary);border-radius:99px;transition:width .4s}
+.row{display:flex;align-items:center;gap:12px}
+.between{justify-content:space-between}
+.stack{display:flex;flex-direction:column}
+.g4{gap:4px}.g8{gap:8px}.g12{gap:12px}.g16{gap:16px}
+
+/* Bar atas (sesi soal) */
+.topbar{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 4px;min-height:56px;border-bottom:2px solid var(--line);background:var(--bg)}
+.iconbtn{width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;color:var(--muted)}
+.iconbtn:active{background:var(--s)}
+
+/* Nav bawah */
+.nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--line);background:var(--surface);padding:6px 4px 10px}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:800;color:var(--muted);min-height:52px;justify-content:center;border-radius:12px}
+.nav button .ico{font-size:24px}
+.nav button[aria-current=page]{color:var(--primary)}
+.nav button[aria-current=page] .pill{background:var(--primary-c)}
+.nav .pill{padding:2px 16px;border-radius:99px;display:flex}
+
+/* Kertas soal: buku latihan Jepang */
+.paper{background:var(--paper);border:2px solid var(--line);border-radius:var(--r-lg);padding:16px 16px 12px;position:relative;
+}
+.mon{display:inline-flex;align-items:baseline;gap:6px;font-family:"Noto Sans JP";font-weight:700;color:var(--primary);font-size:15px}
+.mon b{font-size:22px}
+.qtext{font-family:"Noto Sans JP";font-size:22px;line-height:44px;font-weight:500;color:var(--ink-jp);margin-top:4px;background-image:repeating-linear-gradient(to bottom,transparent 0 43px,var(--rule) 43px 44px)}
+.trans{border-top:2px dashed var(--line);margin-top:8px;padding-top:8px;font-size:14px;line-height:20px;color:var(--muted);display:none}
+.trans.on{display:block}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{min-height:56px;border:2px solid var(--line);border-bottom-width:4px;border-radius:var(--r-md);background:var(--surface);display:flex;align-items:center;gap:12px;padding:8px 12px;text-align:left;width:100%;transition:transform .12s}
+.opt:active{transform:translateY(2px)}
+.opt .k{width:32px;height:32px;border-radius:10px;background:var(--s);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;font-size:14px}
+.opt .v{font-family:"Noto Sans JP";font-size:18px;font-weight:500;flex:1}
+.opt.sel{border-color:var(--primary);background:var(--primary-c)}
+.opt.sel .k{background:var(--primary);color:var(--on-primary)}
+.opt.ok{border-color:var(--primary);background:var(--primary-c);animation:pantul .4s}
+.opt.ok .k{background:var(--primary);color:var(--on-primary)}
+.opt.bad{border-color:var(--error);background:var(--error-c);animation:getar .4s}
+.opt.bad .k{background:var(--error);color:#fff}
+.opt.dim{opacity:.55}
+.opt .mark{font-size:20px}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tf .opt{justify-content:center;min-height:72px}
+.tf .opt .v{flex:none;font-size:30px}
+
+/* Lembar bawah */
+.sheet-wrap{position:absolute;inset:0;background:rgba(10,15,12,.45);display:none;align-items:flex-end;z-index:5}
+.sheet-wrap.on{display:flex}
+.sheet{background:var(--surface);width:100%;border-radius:24px 24px 0 0;padding:8px 16px 16px;display:flex;flex-direction:column;gap:12px;animation:naik .25s cubic-bezier(.2,.8,.2,1);max-height:88%;overflow-y:auto}
+.sheet .grab{width:40px;height:4px;border-radius:9px;background:var(--line-shade);align-self:center;margin-bottom:4px}
+.fb{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 16px;border-top:2px solid;display:none;flex-direction:column;gap:10px;animation:naik .25s cubic-bezier(.2,.8,.2,1);z-index:4}
+.fb.on{display:flex}
+.fb.ok{background:var(--primary-c);border-color:var(--primary);color:var(--on-primary-c)}
+.fb.bad{background:var(--error-c);border-color:var(--error);color:var(--on-error-c)}
+.fb .btn-p.bad{background:var(--error);box-shadow:0 4px 0 #7A1F16;color:#fff}
+
+/* Mode di jalur belajar */
+.path{position:relative;display:flex;flex-direction:column;gap:10px}
+.step{display:flex;gap:12px;align-items:flex-start}
+.dot{width:36px;height:36px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:800;background:var(--s);color:var(--muted);font-size:15px;position:relative;z-index:1}
+.dot.now{background:var(--primary);color:var(--on-primary)}
+.dot.done{background:var(--primary-c);color:var(--primary)}
+
+
+/* Hero Lanjutkan */
+.hero{background:var(--primary);color:var(--on-primary);border-radius:var(--r-xl);padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 4px 0 var(--primary-shade)}
+.hero .btn{background:var(--on-primary);color:var(--primary);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+:root[data-theme=dark] .hero .btn{background:#063518;color:#C8F2D4}
+.hero .bar{background:rgba(255,255,255,.25)} .hero .bar>i{background:#fff}
+:root[data-theme=dark] .hero .bar{background:rgba(0,0,0,.2)} :root[data-theme=dark] .hero .bar>i{background:#063518}
+
+/* Grid nomor simulasi */
+.grid-no{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.grid-no button{height:44px;border-radius:10px;border:2px solid var(--line);font-weight:800;font-size:14px;background:var(--surface)}
+.grid-no button.ans{background:var(--primary-c);border-color:var(--primary);color:var(--on-primary-c)}
+.grid-no button.cur{outline:3px solid var(--primary);outline-offset:1px}
+
+/* Kartu istilah */
+.flash{perspective:1000px;height:300px}
+.flash-in{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flash.flip .flash-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r-xl);border:2px solid var(--line);border-bottom-width:4px;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center}
+.face.back{transform:rotateY(180deg)}
+
+.skor{font-size:56px;line-height:60px;font-weight:800;letter-spacing:-1px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field input{min-height:48px;border:2px solid var(--line);border-radius:var(--r-md);padding:0 14px;font:inherit;background:var(--surface);color:var(--on)}
+.field input:focus{outline:none;border-color:var(--primary)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--s);border-radius:12px;padding:4px;gap:4px}
+.seg button{min-height:40px;border-radius:9px;font-size:13px;font-weight:800;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--on);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+details.pb{border:2px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+details.pb summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px;min-height:52px;cursor:pointer}
+details.pb summary::-webkit-details-marker{display:none}
+details.pb .in{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}
+.toggle{width:52px;height:32px;border-radius:99px;background:var(--s-high);position:relative;flex-shrink:0}
+.toggle::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.toggle[aria-checked=true]{background:var(--primary)} .toggle[aria-checked=true]::after{transform:translateX(20px)}
+
+@keyframes pantul{45%{transform:scale(1.04)}}
+@keyframes getar{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes naik{from{transform:translateY(40px);opacity:0}}
+@keyframes muncul{from{transform:translateY(10px);opacity:0}}
+.screen.on .scroll>*{animation:muncul .35s cubic-bezier(.2,.8,.2,1) both}
+.screen.on .scroll>*:nth-child(2){animation-delay:40ms}.screen.on .scroll>*:nth-child(3){animation-delay:80ms}.screen.on .scroll>*:nth-child(4){animation-delay:120ms}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-delay:0ms!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5zM4 19.5A1.5 1.5 0 0 0 5.5 21H20"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 21c-4 0-7-2.8-7-6.6 0-3.4 2.6-5.4 4-8.4.6 2 1.8 3 3 3.4C12 6 13 4 15 3c0 3.5 4 5.8 4 11.4C19 18.2 16 21 12 21z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24"><path d="M4 5h8M8 3v2M5.5 5c.8 3.5 3 6 6 7.5M10.5 5C9.8 8.5 7.5 11 4 12.5M13 21l4-10 4 10M14.5 17.5h5"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1-1.2 2 1-.5 1.7c-3.5.3-7.8-4-7.5-7.5L10.2 7l1 2z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+</svg>
+
+<aside class="rev" aria-label="Panel review prototype">
+  <h2>SSW Trainer · prototype v1</h2>
+  <div class="note">Klik di dalam HP seperti aplikasi sungguhan. Daftar ini untuk lompat langsung ke layar. Data contoh, bukan data asli.</div>
+  <ol id="revlist"></ol>
+  <button class="btn btn-s" style="min-height:40px;font-size:13px" onclick="toggleTheme()"><svg class="ico"><use href="#i-sun"/></svg> Ganti tema terang/gelap</button>
+</aside>
+
+<main class="phone" aria-label="Layar HP 360 px">
+
+<!-- ========== LOGIN ========== -->
+<section class="screen" id="login" data-name="Masuk">
+  <div class="scroll" style="justify-content:center;gap:24px">
+    <div class="stack g8" style="align-items:center;text-align:center">
+      <div style="width:64px;height:64px;border-radius:20px;background:var(--primary-c);display:flex;align-items:center;justify-content:center;font-size:30px" class="jp" aria-hidden="true">🌱</div>
+      <h1 class="h-lg">Masuk</h1>
+      <p class="b-md muted">Pakai email dan password dari admin.</p>
+    </div>
+    <form class="stack g16" onsubmit="event.preventDefault();go('ganti')">
+      <label class="field"><span class="l-md">Email</span><input type="email" value="siti@contoh.id" autocomplete="username"></label>
+      <label class="field"><span class="l-md">Password</span><input type="password" value="rahasia1" autocomplete="current-password"></label>
+      <button class="btn btn-p" type="submit">Masuk</button>
+    </form>
+    <div class="card stack g8" style="text-align:center">
+      <p class="b-md">Belum punya akun?</p>
+      <button class="btn btn-s" onclick="go('coba')">Coba 12 soal gratis</button>
+      <a class="btn btn-g l-md" href="#" onclick="event.preventDefault()" style="width:100%"><svg class="ico"><use href="#i-wa"/></svg> Tanya admin lewat WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GANTI PASSWORD ========== -->
+<section class="screen" id="ganti" data-name="Ganti password (login pertama)">
+  <div class="scroll" style="justify-content:center;gap:24px">
+    <div class="stack g8">
+      <span class="chip chip-warn" style="width:fit-content">Login pertama</span>
+      <h1 class="h-lg">Buat password sendiri</h1>
+      <p class="b-md muted">Password dari admin hanya untuk masuk pertama kali. Setelah ini, pakai password barumu.</p>
+    </div>
+    <form class="stack g16" onsubmit="event.preventDefault();go('beranda')">
+      <label class="field"><span class="l-md">Password baru</span><input type="password" value="kebunku2026"><span class="l-sm muted">Minimal 8 karakter.</span></label>
+      <label class="field"><span class="l-md">Ulangi password baru</span><input type="password" value="kebunku2026"></label>
+      <button class="btn btn-p" type="submit">Simpan dan mulai</button>
+    </form>
+  </div>
+</section>
+
+<!-- ========== COBA (trial) ========== -->
+<section class="screen" id="coba" data-name="Coba gratis (tanpa login)">
+  <div class="topbar">
+    <button class="iconbtn" aria-label="Keluar dari coba" onclick="go('login')"><svg class="ico"><use href="#i-x"/></svg></button>
+    <div class="bar" style="flex:1" role="progressbar" aria-label="Kemajuan coba" aria-valuenow="25"><i style="width:25%"></i></div>
+    <span class="l-md num muted">3/12</span>
+  </div>
+  <div class="scroll" style="padding-bottom:180px">
+    <div class="chip chip-n" style="width:fit-content">Mode coba · jawaban tidak disimpan</div>
+    <div class="paper">
+      <div class="row between"><span class="mon">問<b>3</b></span><button class="btn btn-g l-md" onclick="tr(this)" aria-expanded="false"><svg class="ico"><use href="#i-lang"/></svg> Terjemahan</button></div>
+      <p class="qtext" lang="ja"><ruby>鶏舎<rt>けいしゃ</rt></ruby>の<ruby>換気<rt>かんき</rt></ruby>は、<ruby>夏<rt>なつ</rt></ruby>だけ<ruby>行<rt>おこな</rt></ruby>えばよい。</p>
+      <p class="trans">Ventilasi kandang ayam cukup dilakukan pada musim panas saja.</p>
+    </div>
+    <div class="tf" data-quiz="coba">
+      <button class="opt" data-ok="0" aria-label="Benar (maru)"><span class="v jp">○</span></button>
+      <button class="opt" data-ok="1" aria-label="Salah (batsu)"><span class="v jp">×</span></button>
+    </div>
+  </div>
+  <div class="fb" id="fb-coba">
+    <div class="row g8"><span class="t-md fb-title"></span></div>
+    <p class="b-md fb-text">Ventilasi perlu sepanjang tahun. Di musim dingin juga, untuk membuang amonia dan kelembapan.</p>
+    <button class="btn btn-p" onclick="go('coba-akhir')">Lanjut</button>
+  </div>
+</section>
+
+<section class="screen" id="coba-akhir" data-name="Coba gratis: selesai">
+  <div class="scroll" style="justify-content:center;text-align:center;gap:20px">
+    <p class="eyebrow">Coba gratis selesai</p>
+    <div><p class="skor num">9<span class="muted" style="font-size:28px">/12</span></p><p class="b-md muted">jawaban benar</p></div>
+    <div class="card stack g12" style="text-align:left">
+      <p class="t-md">Mau lanjut latihan semua paket?</p>
+      <ul class="b-md muted stack g4" style="padding-left:18px">
+        <li>5 paket soal 畜産業 + simulasi berwaktu</li>
+        <li>240 kartu istilah dengan jadwal ulang otomatis</li>
+        <li>Rp 99.000, aktif 6 bulan</li>
+      </ul>
+      <button class="btn btn-p"><svg class="ico"><use href="#i-wa"/></svg> Daftar lewat WhatsApp</button>
+    </div>
+    <button class="btn btn-g l-md" style="width:100%" onclick="go('login')">Sudah punya akun? Masuk</button>
+  </div>
+</section>
+
+<!-- ========== BERANDA ========== -->
+<section class="screen" id="beranda" data-name="Beranda">
+  <div class="scroll">
+    <header class="row between">
+      <div class="stack"><span class="b-md muted">Selasa, 22 Desember</span><h1 class="h-md">Halo, Siti</h1></div>
+      <span class="chip chip-warn num"><svg class="ico"><use href="#i-fire"/></svg> 6 hari</span>
+    </header>
+
+    <section class="hero" aria-labelledby="h-lanjut">
+      <div class="stack g4">
+        <span class="eyebrow" style="color:inherit;opacity:.8">Langkah berikutnya</span>
+        <h2 id="h-lanjut" class="h-md">Sesi harian</h2>
+        <p class="b-md" style="opacity:.9">8 kartu + 5 soal · ±10 menit</p>
+      </div>
+      <div class="bar" role="progressbar" aria-label="Sesi hari ini" aria-valuenow="30"><i style="width:30%"></i></div>
+      <button class="btn" onclick="go('harian')"><svg class="ico"><use href="#i-play"/></svg> Lanjutkan</button>
+    </section>
+
+    <section class="row g8" aria-label="Progres ringkas">
+      <div class="card stack g4" style="flex:1;padding:12px"><span class="l-sm muted">Hari ini</span><span class="t-md num">4/13</span></div>
+      <div class="card stack g4" style="flex:1;padding:12px"><span class="l-sm muted">Akurasi</span><span class="t-md num">78%</span></div>
+      <div class="card stack g4" style="flex:1;padding:12px"><span class="l-sm muted">Kesiapan</span><span class="t-md num">2/5</span></div>
+    </section>
+
+    <section class="stack g12" aria-labelledby="h-jalur">
+      <div class="row between"><h2 id="h-jalur" class="t-md">Jalur belajar</h2><button class="btn btn-g l-md" onclick="go('mode-info')">Bedanya apa?</button></div>
+      <div class="path">
+        <button class="step card tap" onclick="go('harian')">
+          <span class="dot now">1</span>
+          <span class="stack g4" style="flex:1"><span class="t-md">Sesi harian</span><span class="b-md muted">Tiap hari. Kartu istilah + beberapa soal campuran.</span></span>
+        </button>
+        <button class="step card tap" onclick="go('paket')">
+          <span class="dot">2</span>
+          <span class="stack g4" style="flex:1"><span class="t-md">Latihan per paket</span><span class="b-md muted">Saat belajar topik. Langsung tahu benar/salah tiap soal.</span><span class="l-sm" style="color:var(--primary)">Paket 2 · 7/12 terjawab</span></span>
+        </button>
+        <button class="step card tap" onclick="go('paket')">
+          <span class="dot">3</span>
+          <span class="stack g4" style="flex:1"><span class="t-md">Simulasi ujian</span><span class="b-md muted">Saat ingin mengukur diri. Berwaktu, pembahasan di akhir.</span></span>
+        </button>
+      </div>
+      <button class="card tap row" onclick="go('kartu')" style="gap:12px">
+        <span class="dot" style="background:var(--primary-c);color:var(--primary)"><svg class="ico"><use href="#i-cards"/></svg></span>
+        <span class="stack g4" style="flex:1"><span class="t-md">Kartu istilah</span><span class="b-md muted">Kapan saja, untuk hafalan tambahan.</span></span>
+        <svg class="ico muted" style="font-size:20px"><use href="#i-next"/></svg>
+      </button>
+    </section>
+  </div>
+  <nav class="nav" aria-label="Menu utama"></nav>
+</section>
+
+<!-- ========== INFO MODE ========== -->
+<section class="screen" id="mode-info" data-name="Bedanya 4 mode">
+  <div class="topbar"><button class="iconbtn" aria-label="Kembali" onclick="back()"><svg class="ico"><use href="#i-back"/></svg></button><h1 class="t-md">Empat cara belajar</h1></div>
+  <div class="scroll">
+    <p class="b-md muted">Ikuti urutannya. Kalau bingung mulai dari mana, tekan <b>Lanjutkan</b> di beranda.</p>
+    <table class="card b-md" style="border-collapse:separate;border-spacing:0;padding:0;overflow:hidden">
+      <thead><tr style="background:var(--s-low)"><th class="l-sm" style="text-align:left;padding:10px">Mode</th><th class="l-sm" style="text-align:left;padding:10px">Kapan</th><th class="l-sm" style="text-align:left;padding:10px">Jawaban</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:10px;border-top:2px solid var(--line)"><b>Harian</b></td><td style="padding:10px;border-top:2px solid var(--line)">Tiap hari, 10 menit</td><td style="padding:10px;border-top:2px solid var(--line)">Langsung</td></tr>
+        <tr><td style="padding:10px;border-top:2px solid var(--line)"><b>Latihan</b></td><td style="padding:10px;border-top:2px solid var(--line)">Belajar satu paket</td><td style="padding:10px;border-top:2px solid var(--line)">Langsung + penjelasan</td></tr>
+        <tr><td style="padding:10px;border-top:2px solid var(--line)"><b>Simulasi</b></td><td style="padding:10px;border-top:2px solid var(--line)">Ukur kesiapan</td><td style="padding:10px;border-top:2px solid var(--line)">Di akhir, berwaktu</td></tr>
+        <tr><td style="padding:10px;border-top:2px solid var(--line)"><b>Kartu</b></td><td style="padding:10px;border-top:2px solid var(--line)">Hafalan bebas</td><td style="padding:10px;border-top:2px solid var(--line)">Balik kartu</td></tr>
+      </tbody>
+    </table>
+    <button class="btn btn-p" onclick="go('beranda')">Mengerti</button>
+  </div>
+</section>
+
+<!-- ========== PAKET ========== -->
+<section class="screen" id="paket" data-name="Paket (daftar)">
+  <div class="scroll">
+    <header class="stack g4"><h1 class="h-lg">Paket soal</h1><p class="b-md muted">畜産業 · 5 paket · aktif s/d 20 Jun 2027</p></header>
+    <button class="card tap stack g8" onclick="go('paket-detail')">
+      <div class="row between"><span class="t-md">Paket 1 · 基礎</span><span class="chip chip-ok"><svg class="ico"><use href="#i-check"/></svg> 10/12</span></div>
+      <div class="bar"><i style="width:83%"></i></div>
+      <span class="l-sm muted">12 soal · Gratis · skor terakhir 83%</span>
+    </button>
+    <button class="card tap stack g8" onclick="go('paket-detail')" style="border-color:var(--primary)">
+      <div class="row between"><span class="t-md">Paket 2 · 飼養管理</span><span class="chip chip-warn">Sedang</span></div>
+      <div class="bar"><i style="width:58%"></i></div>
+      <span class="l-sm muted">12 soal · 7 terjawab</span>
+    </button>
+    <button class="card tap stack g8" onclick="go('paket-detail')">
+      <div class="row between"><span class="t-md">Paket 3 · 衛生</span><span class="chip chip-n">Belum</span></div>
+      <span class="l-sm muted">12 soal · ada gambar/diagram</span>
+    </button>
+    <button class="card tap stack g8" onclick="sheet('sh-kunci')" style="opacity:.8">
+      <div class="row between"><span class="t-md">Paket 4 · 安全</span><span class="chip chip-n"><svg class="ico"><use href="#i-lock"/></svg> Terkunci</span></div>
+      <span class="l-sm muted">12 soal · contoh tampilan bila masa aktif habis</span>
+    </button>
+  </div>
+  <nav class="nav" aria-label="Menu utama"></nav>
+  <div class="sheet-wrap" id="sh-kunci" onclick="if(event.target===this)unsheet()">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="kunci-t">
+      <span class="grab"></span>
+      <div class="dot" style="width:48px;height:48px;font-size:22px;background:var(--warn-c);color:var(--on-warn-c)"><svg class="ico"><use href="#i-lock"/></svg></div>
+      <h2 id="kunci-t" class="h-md">Paket ini terkunci</h2>
+      <p class="b-md muted">Masa aktif akunmu habis 20 Des 2026. Perpanjang Rp 99.000 untuk 6 bulan, semua paket terbuka lagi. Riwayat latihanmu tetap tersimpan.</p>
+      <button class="btn btn-p"><svg class="ico"><use href="#i-wa"/></svg> Perpanjang lewat WhatsApp</button>
+      <button class="btn btn-s" onclick="unsheet()">Nanti saja</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PAKET DETAIL (pilih mode) ========== -->
+<section class="screen" id="paket-detail" data-name="Paket: pilih mode">
+  <div class="topbar"><button class="iconbtn" aria-label="Kembali" onclick="go('paket')"><svg class="ico"><use href="#i-back"/></svg></button><h1 class="t-md">Paket 2 · <span class="jp">飼養管理</span></h1></div>
+  <div class="scroll">
+    <div class="stack g8"><p class="b-md muted">12 soal tentang pemberian pakan, air minum, dan kandang.</p><div class="bar"><i style="width:58%"></i></div><span class="l-sm muted num">7 dari 12 terjawab di latihan</span></div>
+    <button class="card tap stack g8" onclick="go('latihan')" style="border-color:var(--primary)">
+      <div class="row g8"><span class="chip chip-ok">Disarankan</span></div>
+      <span class="h-md">Latihan</span>
+      <span class="b-md muted">Untuk belajar. Tiap soal langsung dinilai dan ada penjelasannya. Boleh berhenti kapan saja, lanjut lagi nanti.</span>
+      <span class="btn btn-p" style="margin-top:4px"><svg class="ico"><use href="#i-play"/></svg> Lanjutkan dari soal 8</span>
+    </button>
+    <button class="card tap stack g8" onclick="go('simulasi')">
+      <span class="h-md">Simulasi ujian</span>
+      <span class="b-md muted">Untuk mengukur kesiapan. Waktu 30 menit, jawaban dinilai setelah selesai. Kerjakan setelah latihan.</span>
+      <span class="row g12 l-sm muted"><span class="row g4"><svg class="ico"><use href="#i-clock"/></svg> 30 menit</span><span>12 soal</span><span>terbaik: –</span></span>
+    </button>
+  </div>
+</section>
+
+<!-- ========== LATIHAN ========== -->
+<section class="screen" id="latihan" data-name="Latihan: kerjakan soal">
+  <div class="topbar">
+    <button class="iconbtn" aria-label="Berhenti, simpan kemajuan" onclick="sheet('sh-stop')"><svg class="ico"><use href="#i-x"/></svg></button>
+    <div class="bar" style="flex:1" role="progressbar" aria-label="Kemajuan latihan" aria-valuenow="66"><i style="width:66%"></i></div>
+    <span class="l-md num muted">8/12</span>
+  </div>
+  <div class="scroll" style="padding-bottom:200px">
+    <div class="paper">
+      <div class="row between"><span class="mon">問<b>8</b></span><button class="btn btn-g l-md" onclick="tr(this)" aria-expanded="false"><svg class="ico"><use href="#i-lang"/></svg> Terjemahan</button></div>
+      <p class="qtext" lang="ja"><ruby>牛<rt>うし</rt></ruby>の<ruby>体温<rt>たいおん</rt></ruby>を<ruby>測<rt>はか</rt></ruby>るときは、どこで<ruby>測<rt>はか</rt></ruby>りますか。</p>
+      <p class="trans">Saat mengukur suhu tubuh sapi, di bagian mana diukur?</p>
+    </div>
+    <div class="opts" data-quiz="latihan">
+      <button class="opt" data-ok="0"><span class="k">A</span><span class="v" lang="ja"><ruby>口<rt>くち</rt></ruby></span></button>
+      <button class="opt" data-ok="1"><span class="k">B</span><span class="v" lang="ja"><ruby>直腸<rt>ちょくちょう</rt></ruby></span></button>
+      <button class="opt" data-ok="0"><span class="k">C</span><span class="v" lang="ja"><ruby>耳<rt>みみ</rt></ruby></span></button>
+      <button class="opt" data-ok="0"><span class="k">D</span><span class="v" lang="ja"><ruby>足<rt>あし</rt></ruby></span></button>
+    </div>
+  </div>
+  <div class="fb" id="fb-latihan" role="status">
+    <div class="row between"><span class="t-md fb-title"></span><button class="btn btn-g l-sm" style="color:inherit" onclick="sheet('sh-lapor')"><svg class="ico"><use href="#i-flag"/></svg> Laporkan</button></div>
+    <p class="b-md fb-text">Jawaban: <span class="jp">直腸</span> (rektum). Suhu sapi diukur dengan termometer di rektum, normalnya sekitar 38–39 °C.</p>
+    <button class="btn btn-p fb-btn" onclick="go('latihan-hasil')">Lanjut</button>
+  </div>
+  <div class="sheet-wrap" id="sh-stop" onclick="if(event.target===this)unsheet()">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="stop-t"><span class="grab"></span>
+      <h2 id="stop-t" class="h-md">Berhenti dulu?</h2>
+      <p class="b-md muted">7 jawaban sudah tersimpan. Nanti lanjut dari soal 8.</p>
+      <button class="btn btn-p" onclick="unsheet()">Terus latihan</button>
+      <button class="btn btn-s" onclick="go('beranda')">Berhenti</button>
+    </div>
+  </div>
+  <div class="sheet-wrap" id="sh-lapor" onclick="if(event.target===this)unsheet()">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lapor-t"><span class="grab"></span>
+      <h2 id="lapor-t" class="h-md">Laporkan soal 8</h2>
+      <div class="stack g8" role="radiogroup" aria-label="Alasan">
+        <button class="opt" onclick="pick(this)"><span class="v" style="font-family:Nunito;font-size:15px">Kunci jawaban salah</span></button>
+        <button class="opt" onclick="pick(this)"><span class="v" style="font-family:Nunito;font-size:15px">Terjemahan kurang tepat</span></button>
+        <button class="opt" onclick="pick(this)"><span class="v" style="font-family:Nunito;font-size:15px">Lainnya</span></button>
+      </div>
+      <button class="btn btn-p" onclick="unsheet()">Kirim</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="latihan-hasil" data-name="Latihan: selesai">
+  <div class="scroll" style="gap:20px">
+    <div class="stack g8" style="text-align:center;padding-top:24px">
+      <p class="eyebrow">Paket 2 · latihan selesai</p>
+      <p class="skor num">10<span class="muted" style="font-size:28px">/12</span></p>
+      <p class="b-md muted">83% benar · naik dari 67%</p>
+    </div>
+    <div class="card stack g8">
+      <span class="t-md">2 soal perlu diulang</span>
+      <div class="row g8"><span class="chip chip-err">問4</span><span class="chip chip-err">問9</span></div>
+      <button class="btn btn-s">Ulangi yang salah</button>
+    </div>
+    <div class="card stack g8" style="border-color:var(--primary)">
+      <span class="eyebrow">Langkah berikutnya</span>
+      <span class="t-md">Coba simulasi Paket 2</span>
+      <span class="b-md muted">Latihanmu sudah 80% ke atas. Sekarang ukur dengan waktu 30 menit.</span>
+      <button class="btn btn-p" onclick="go('simulasi')">Mulai simulasi</button>
+    </div>
+    <button class="btn btn-g l-md" style="width:100%" onclick="go('beranda')">Kembali ke beranda</button>
+  </div>
+</section>
+
+<!-- ========== SIMULASI ========== -->
+<section class="screen" id="simulasi" data-name="Simulasi: kerjakan soal">
+  <div class="topbar">
+    <button class="iconbtn" aria-label="Daftar nomor soal" onclick="sheet('sh-nomor')"><svg class="ico"><use href="#i-grid"/></svg></button>
+    <span class="chip chip-warn num" style="font-size:14px" aria-label="Sisa waktu 24 menit 13 detik"><svg class="ico"><use href="#i-clock"/></svg> <span id="timer">24:13</span></span>
+    <span style="flex:1"></span>
+    <span class="l-md num muted">Terjawab 5/12</span>
+  </div>
+  <div class="scroll" style="padding-bottom:96px">
+    <div class="paper">
+      <div class="row between"><span class="mon">問<b>6</b></span><button class="btn btn-g l-md" onclick="tr(this)" aria-expanded="false"><svg class="ico"><use href="#i-lang"/></svg> Terjemahan</button></div>
+      <p class="qtext" lang="ja"><ruby>子牛<rt>こうし</rt></ruby>に<ruby>初乳<rt>しょにゅう</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えるのは、<ruby>生<rt>う</rt></ruby>まれてからいつまでがよいですか。</p>
+      <p class="trans">Kapan sebaiknya pedet diberi kolostrum setelah lahir?</p>
+    </div>
+    <div class="opts" data-quiz="sim">
+      <button class="opt"><span class="k">A</span><span class="v" lang="ja">6<ruby>時間<rt>じかん</rt></ruby><ruby>以内<rt>いない</rt></ruby></span></button>
+      <button class="opt"><span class="k">B</span><span class="v" lang="ja">3<ruby>日<rt>か</rt></ruby><ruby>以内<rt>いない</rt></ruby></span></button>
+      <button class="opt"><span class="k">C</span><span class="v" lang="ja">1<ruby>週間<rt>しゅうかん</rt></ruby><ruby>以内<rt>いない</rt></ruby></span></button>
+    </div>
+    <p class="l-sm muted" style="text-align:center">Jawaban bisa diganti sampai kamu tekan Selesai.</p>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 16px 16px;background:var(--bg);border-top:2px solid var(--line);display:grid;grid-template-columns:auto 1fr auto;gap:10px">
+    <button class="btn btn-s" style="width:56px;padding:0" aria-label="Soal sebelumnya"><svg class="ico"><use href="#i-back"/></svg></button>
+    <button class="btn btn-s" onclick="sheet('sh-selesai')">Selesai</button>
+    <button class="btn btn-p" style="width:56px;padding:0" aria-label="Soal berikutnya"><svg class="ico"><use href="#i-next"/></svg></button>
+  </div>
+  <div class="sheet-wrap" id="sh-nomor" onclick="if(event.target===this)unsheet()">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="no-t"><span class="grab"></span>
+      <h2 id="no-t" class="t-md">Lompat ke soal</h2>
+      <div class="grid-no">
+        <button class="ans">1</button><button class="ans">2</button><button>3</button><button class="ans">4</button><button class="ans">5</button><button class="cur">6</button>
+        <button class="ans">7</button><button>8</button><button>9</button><button>10</button><button>11</button><button>12</button>
+      </div>
+      <div class="row g12 l-sm muted"><span class="row g4"><span style="width:14px;height:14px;border-radius:4px;background:var(--primary-c);border:2px solid var(--primary)"></span> Terjawab</span><span class="row g4"><span style="width:14px;height:14px;border-radius:4px;border:2px solid var(--line)"></span> Belum</span></div>
+    </div>
+  </div>
+  <div class="sheet-wrap" id="sh-selesai" onclick="if(event.target===this)unsheet()">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sel-t"><span class="grab"></span>
+      <h2 id="sel-t" class="h-md">Selesaikan simulasi?</h2>
+      <p class="b-md muted"><b style="color:var(--on)">7 soal belum dijawab</b> (3, 6, 8, 9, 10, 11, 12) dan dihitung salah. Sisa waktu 24 menit.</p>
+      <button class="btn btn-s" onclick="unsheet();sheet('sh-nomor')">Kembali ke soal kosong</button>
+      <button class="btn btn-p" onclick="go('hasil')">Selesai dan lihat nilai</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== HASIL + PEMBAHASAN ========== -->
+<section class="screen" id="hasil" data-name="Simulasi: hasil + pembahasan">
+  <div class="topbar"><button class="iconbtn" aria-label="Tutup" onclick="go('beranda')"><svg class="ico"><use href="#i-x"/></svg></button><h1 class="t-md">Hasil simulasi</h1></div>
+  <div class="scroll">
+    <div class="card stack g12" style="text-align:center;align-items:center">
+      <p class="eyebrow">Paket 2 · 飼養管理</p>
+      <p class="skor num">9<span class="muted" style="font-size:28px">/12</span></p>
+      <span class="chip chip-ok">75% · waktu 21 menit</span>
+      <div class="row g16 b-md num" style="justify-content:center">
+        <span class="row g4"><svg class="ico" style="color:var(--primary)"><use href="#i-check"/></svg> 9 benar</span>
+        <span class="row g4"><svg class="ico" style="color:var(--error)"><use href="#i-x"/></svg> 2 salah</span>
+        <span class="muted">1 kosong</span>
+      </div>
+    </div>
+    <div class="stack g8">
+      <h2 class="t-md">Pembahasan</h2>
+      <div class="seg" role="group" aria-label="Saring pembahasan">
+        <button aria-pressed="false" onclick="seg(this,'all')">Semua 12</button>
+        <button aria-pressed="true" onclick="seg(this,'x')">Salah 2</button>
+        <button aria-pressed="false" onclick="seg(this,'x')">Kosong 1</button>
+      </div>
+    </div>
+    <div class="stack g8" id="pb-list">
+      <details class="pb" open>
+        <summary><span class="chip chip-err">Salah</span><span class="jp b-md" style="flex:1">問4 <ruby>飼料<rt>しりょう</rt></ruby>の<ruby>保管<rt>ほかん</rt></ruby>…</span></summary>
+        <div class="in">
+          <p class="jp" style="font-size:18px;line-height:36px" lang="ja"><ruby>飼料<rt>しりょう</rt></ruby>はどこに<ruby>保管<rt>ほかん</rt></ruby>しますか。</p>
+          <div class="opt bad" style="min-height:48px;animation:none"><span class="mark">✗</span><span class="v" style="font-size:16px">Jawabanmu: <span lang="ja"><ruby>日向<rt>ひなた</rt></ruby></span></span></div>
+          <div class="opt ok" style="min-height:48px;animation:none"><span class="mark">✓</span><span class="v" style="font-size:16px">Kunci: <span lang="ja"><ruby>涼<rt>すず</rt></ruby>しく<ruby>乾<rt>かわ</rt></ruby>いた<ruby>場所<rt>ばしょ</rt></ruby></span></span></div>
+          <p class="b-md muted">Pakan disimpan di tempat sejuk dan kering supaya tidak berjamur.</p>
+          <button class="btn btn-g l-sm" style="align-self:flex-start;padding:0" onclick="sheet('sh-lapor2')"><svg class="ico"><use href="#i-flag"/></svg> Laporkan soal</button>
+        </div>
+      </details>
+      <details class="pb">
+        <summary><span class="chip chip-err">Salah</span><span class="jp b-md" style="flex:1">問9 <ruby>水槽<rt>すいそう</rt></ruby>の<ruby>掃除<rt>そうじ</rt></ruby>…</span></summary>
+        <div class="in"><p class="b-md muted">(isi pembahasan seperti di atas)</p></div>
+      </details>
+      <details class="pb pb-all" hidden>
+        <summary><span class="chip chip-ok">Benar</span><span class="jp b-md" style="flex:1">問1 <ruby>牛舎<rt>ぎゅうしゃ</rt></ruby>の<ruby>温度<rt>おんど</rt></ruby>…</span></summary>
+        <div class="in"><p class="b-md muted">(isi pembahasan)</p></div>
+      </details>
+    </div>
+    <button class="btn btn-p" onclick="go('beranda')">Selesai</button>
+  </div>
+  <div class="sheet-wrap" id="sh-lapor2" onclick="if(event.target===this)unsheet()">
+    <div class="sheet" role="dialog" aria-modal="true"><span class="grab"></span><h2 class="h-md">Laporkan soal 4</h2><p class="b-md muted">(sama dengan lapor di latihan)</p><button class="btn btn-s" onclick="unsheet()">Tutup</button></div>
+  </div>
+</section>
+
+<!-- ========== HARIAN ========== -->
+<section class="screen" id="harian" data-name="Sesi harian">
+  <div class="topbar">
+    <button class="iconbtn" aria-label="Berhenti" onclick="go('beranda')"><svg class="ico"><use href="#i-x"/></svg></button>
+    <div class="stack g4" style="flex:1">
+      <div class="row g4" aria-label="Kartu 3 dari 8, lalu 5 soal">
+        <div class="bar" style="flex:8"><i style="width:37%"></i></div>
+        <div class="bar" style="flex:5"><i style="width:0"></i></div>
+      </div>
+      <span class="l-sm muted">Kartu 3/8 · lalu 5 soal</span>
+    </div>
+  </div>
+  <div class="scroll" style="padding-bottom:110px">
+    <div class="flash" id="fl1"><div class="flash-in">
+      <button class="face" onclick="flip('fl1')" aria-label="Balik kartu">
+        <span class="l-sm muted">Ketuk untuk membalik</span>
+        <span class="jp" style="font-size:40px;line-height:64px;font-weight:700;color:var(--ink-jp)" lang="ja"><ruby>飼料<rt>しりょう</rt></ruby></span>
+      </button>
+      <div class="face back">
+        <span class="jp h-md" lang="ja">しりょう</span>
+        <span class="h-md">pakan ternak</span>
+        <span class="b-md muted jp" lang="ja">飼料を<ruby>与<rt>あた</rt></ruby>える · memberi pakan</span>
+      </div>
+    </div></div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 16px 16px;background:var(--bg);border-top:2px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px" id="harian-act">
+    <button class="btn btn-s" disabled id="h-belum">Belum hafal</button>
+    <button class="btn btn-p" disabled id="h-hafal" onclick="go('kartu')">Hafal</button>
+  </div>
+</section>
+
+<!-- ========== KARTU ========== -->
+<section class="screen" id="kartu" data-name="Kartu istilah">
+  <div class="topbar">
+    <button class="iconbtn" aria-label="Kembali" onclick="go('beranda')"><svg class="ico"><use href="#i-back"/></svg></button>
+    <h1 class="t-md" style="flex:1">Kartu istilah</h1>
+    <span class="l-md muted num">12 jatuh tempo</span>
+  </div>
+  <div class="scroll" style="padding-bottom:110px">
+    <div class="seg" role="group" aria-label="Cara latihan kartu" style="grid-template-columns:1fr 1fr">
+      <button aria-pressed="true">Balik kartu</button><button aria-pressed="false">Pilihan ganda</button>
+    </div>
+    <div class="flash" id="fl2"><div class="flash-in">
+      <button class="face" onclick="flip('fl2')" aria-label="Balik kartu">
+        <span class="l-sm muted">Ketuk untuk membalik</span>
+        <span class="jp" style="font-size:40px;line-height:64px;font-weight:700;color:var(--ink-jp)" lang="ja"><ruby>消毒<rt>しょうどく</rt></ruby></span>
+      </button>
+      <div class="face back"><span class="jp h-md" lang="ja">しょうどく</span><span class="h-md">disinfeksi</span></div>
+    </div></div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 16px 16px;background:var(--bg);border-top:2px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <button class="btn btn-s">Belum hafal</button><button class="btn btn-p">Hafal</button>
+  </div>
+</section>
+
+<!-- ========== PROGRES ========== -->
+<section class="screen" id="progres" data-name="Progres">
+  <div class="scroll">
+    <h1 class="h-lg">Progres</h1>
+    <div class="card stack g12">
+      <div class="row between"><span class="t-md">Kesiapan ujian</span><span class="chip chip-warn">2 dari 5 paket ≥ 80%</span></div>
+      <div class="bar"><i style="width:40%"></i></div>
+      <p class="b-md muted">Skor simulasi terbaik tiap paket. Target: semua paket 80% ke atas.</p>
+    </div>
+    <div class="card stack g8">
+      <span class="t-md">7 hari terakhir</span>
+      <div class="row between" style="gap:6px">
+        <span class="stack g4" style="align-items:center;flex:1"><span class="dot done" style="width:32px;height:32px"><svg class="ico"><use href="#i-check"/></svg></span><span class="l-sm muted">Rb</span></span>
+        <span class="stack g4" style="align-items:center;flex:1"><span class="dot done" style="width:32px;height:32px"><svg class="ico"><use href="#i-check"/></svg></span><span class="l-sm muted">Km</span></span>
+        <span class="stack g4" style="align-items:center;flex:1"><span class="dot" style="width:32px;height:32px"></span><span class="l-sm muted">Jm</span></span>
+        <span class="stack g4" style="align-items:center;flex:1"><span class="dot done" style="width:32px;height:32px"><svg class="ico"><use href="#i-check"/></svg></span><span class="l-sm muted">Sb</span></span>
+        <span class="stack g4" style="align-items:center;flex:1"><span class="dot done" style="width:32px;height:32px"><svg class="ico"><use href="#i-check"/></svg></span><span class="l-sm muted">Mg</span></span>
+        <span class="stack g4" style="align-items:center;flex:1"><span class="dot done" style="width:32px;height:32px"><svg class="ico"><use href="#i-check"/></svg></span><span class="l-sm muted">Sn</span></span>
+        <span class="stack g4" style="align-items:center;flex:1"><span class="dot now" style="width:32px;height:32px">!</span><span class="l-sm">Sl</span></span>
+      </div>
+    </div>
+    <div class="card stack g12">
+      <span class="t-md">Skor per paket</span>
+      <div class="stack g4"><div class="row between b-md"><span>Paket 1</span><span class="num">92%</span></div><div class="bar"><i style="width:92%"></i></div></div>
+      <div class="stack g4"><div class="row between b-md"><span>Paket 2</span><span class="num">75%</span></div><div class="bar"><i style="width:75%"></i></div></div>
+      <div class="stack g4"><div class="row between b-md"><span>Paket 3</span><span class="num muted">belum</span></div><div class="bar"><i style="width:0"></i></div></div>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Menu utama"></nav>
+</section>
+
+<!-- ========== AKUN ========== -->
+<section class="screen" id="akun" data-name="Akun">
+  <div class="scroll">
+    <div class="row g12"><span class="dot now" style="width:56px;height:56px;font-size:22px">S</span><div class="stack"><h1 class="h-md">Siti Aminah</h1><span class="b-md muted">Aktif s/d 20 Jun 2027</span></div></div>
+    <div class="card stack" style="padding:4px 16px">
+      <div class="row between" style="min-height:56px"><span class="t-md">Furigana</span><button class="toggle" role="switch" aria-checked="true" aria-label="Furigana" onclick="sw(this)"></button></div>
+      <div class="row between" style="min-height:56px;border-top:2px solid var(--line)"><span class="t-md">Mode gelap</span><button class="toggle" role="switch" aria-checked="false" aria-label="Mode gelap" onclick="sw(this);toggleTheme()"></button></div>
+      <div class="row between" style="min-height:56px;border-top:2px solid var(--line)"><span class="t-md">Pengingat harian</span><span class="b-md muted">19.00</span></div>
+      <div class="row between" style="min-height:56px;border-top:2px solid var(--line)"><span class="t-md">Target harian</span><span class="b-md muted">8 kartu · 5 soal</span></div>
+    </div>
+    <button class="btn btn-s" onclick="go('login')">Keluar</button>
+  </div>
+  <nav class="nav" aria-label="Menu utama"></nav>
+</section>
+
+</main>
+
+<script>
+const NAV=[["beranda","Beranda","i-home"],["paket","Paket","i-book"],["progres","Progres","i-chart"],["akun","Akun","i-user"]];
+document.querySelectorAll(".nav").forEach(n=>{
+  const cur=n.closest(".screen").id;
+  n.innerHTML=NAV.map(([id,l,i])=>`<button ${id===cur?'aria-current="page"':''} onclick="go('${id}')"><span class="pill"><svg class="ico"><use href="#${i}"/></svg></span>${l}</button>`).join("");
+});
+const screens=[...document.querySelectorAll(".screen")];
+const list=document.getElementById("revlist");
+list.innerHTML=screens.map(s=>`<li><button data-go="${s.id}" onclick="go('${s.id}')">${s.dataset.name}</button></li>`).join("");
+let hist=[];
+function go(id,push=true){
+  unsheet();
+  const cur=document.querySelector(".screen.on");
+  if(push&&cur&&cur.id!==id)hist.push(cur.id);
+  screens.forEach(s=>s.classList.toggle("on",s.id===id));
+  list.querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===id));
+  history.replaceState(null,"","#"+id);
+  resetQuiz(document.getElementById(id));
+}
+function back(){go(hist.pop()||"beranda",false)}
+function sheet(id){document.getElementById(id).classList.add("on")}
+function unsheet(){document.querySelectorAll(".sheet-wrap.on").forEach(s=>s.classList.remove("on"))}
+function tr(b){const t=b.closest(".paper").querySelector(".trans");t.classList.toggle("on");b.setAttribute("aria-expanded",t.classList.contains("on"))}
+function flip(id){const f=document.getElementById(id);f.classList.toggle("flip");if(id==="fl1"){document.getElementById("h-belum").disabled=false;document.getElementById("h-hafal").disabled=false}}
+function sw(b){b.setAttribute("aria-checked",b.getAttribute("aria-checked")!=="true")}
+function pick(b){b.parentElement.querySelectorAll(".opt").forEach(o=>o.classList.toggle("sel",o===b))}
+function seg(b,mode){b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".pb-all").forEach(d=>d.hidden=mode!=="all")}
+function toggleTheme(){const r=document.documentElement;r.dataset.theme=r.dataset.theme==="dark"?"light":"dark"}
+if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";
+
+// Kuis: latihan/coba langsung dinilai; simulasi hanya memilih (boleh ganti).
+document.querySelectorAll("[data-quiz]").forEach(q=>{
+  q.querySelectorAll(".opt").forEach(o=>o.addEventListener("click",()=>{
+    if(q.dataset.quiz==="sim"){q.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===o));return}
+    if(q.dataset.done)return; q.dataset.done=1;
+    const ok=o.dataset.ok==="1";
+    q.querySelectorAll(".opt").forEach(x=>{if(x.dataset.ok==="1"){x.classList.add("ok");x.insertAdjacentHTML("beforeend",'<span class="mark" aria-hidden="true">✓</span>')}else if(x===o){x.classList.add("bad");x.insertAdjacentHTML("beforeend",'<span class="mark" aria-hidden="true">✗</span>')}else x.classList.add("dim")});
+    const fb=document.getElementById("fb-"+q.dataset.quiz);
+    fb.className="fb on "+(ok?"ok":"bad");
+    fb.querySelector(".fb-title").textContent=ok?"✓ Benar!":"✗ Belum tepat";
+    const btn=fb.querySelector(".btn-p");btn.classList.toggle("bad",!ok);
+  }));
+});
+function resetQuiz(s){
+  s.querySelectorAll("[data-quiz]").forEach(q=>{delete q.dataset.done;q.querySelectorAll(".opt").forEach(o=>{o.classList.remove("ok","bad","dim","sel");o.querySelectorAll(".mark").forEach(m=>m.remove())})});
+  s.querySelectorAll(".fb").forEach(f=>f.className="fb");
+  s.querySelectorAll(".flash").forEach(f=>f.classList.remove("flip"));
+  if(s.id==="harian"){document.getElementById("h-belum").disabled=true;document.getElementById("h-hafal").disabled=true}
+}
+// Timer simulasi (hanya tampilan)
+let t=24*60+13;setInterval(()=>{if(t>0)t--;const e=document.getElementById("timer");e.textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")},1000);
+addEventListener("hashchange",()=>go(location.hash.slice(1),false));
+go((location.hash||"#beranda").slice(1),false);
+</script>
+</body>
+</html>

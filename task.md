@@ -51,7 +51,8 @@ Selesai dipindah ke arsip 2026-12-17: X.23 arah kartu, item 4-5, PWA/APK (item 1
     - Beranda: satu aksi utama "Lanjutkan" + progres ringkas di bawahnya. Mode: jalur belajar terpandu (harian -> latihan -> simulasi), tiap mode diberi satu kalimat "kapan dipakai".
     - Acuan HP 360 px; desktop = kolom tengah. Tanpa library baru (Tailwind + ui.tsx, animasi CSS, hormati reduced-motion).
     - Proses: prototype HTML statis di docs/design/prototype/ (bisa diklik), user setujui, lalu terapkan per route. Admin: rapikan saja, tanpa prototype.
-    - NEXT: (1) ab-design membuat screen inventory + prototype alur lengkap: beranda -> pilih mode -> kerjakan soal -> hasil/pembahasan -> login/coba/paket terkunci. (2) review user. (3) terapkan per route, satu route per sesi.
+    - [x] (1) 2026-12-22 prototype v1: `docs/design/prototype/v1/index.html` (16 layar, terang/gelap, panel lompat layar) + `screen-inventory.json`, `interaction-spec.md` (pola + alur + 3 token baru), `design-review.md`. Buka: `npx http-server docs/design/prototype` lalu /v1/. Perubahan alur utama: hero "Langkah berikutnya" di beranda, halaman detail paket baru (Latihan vs Simulasi), umpan balik lembar bawah, konfirmasi selesai simulasi sebut nomor kosong, pembahasan default saring Salah.
+    - NEXT: (2) review user atas v1 -> catat di design-review.md, revisi jadi v2 bila perlu. (3) setelah Approved: terapkan per route, satu route per sesi (urut usulan: token+ui.tsx, latihan, beranda, paket+detail, simulasi+hasil, harian/kartu, login/coba/ganti, progres/akun, admin).
 
 Urutan boleh diubah; tanya user bila ragu.
 

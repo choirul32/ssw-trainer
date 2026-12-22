@@ -1,0 +1,24 @@
+{
+  "versi": "v1",
+  "tanggal": "2026-12-22",
+  "prototype": "docs/design/prototype/v1/index.html",
+  "catatan": "id = id layar di prototype (#id). route = file produksi yang nanti diubah. Admin tidak diprototype (rapikan saja).",
+  "layar": [
+    { "id": "login", "nama": "Masuk", "route": "src/app/login", "inti": ["form email+password", "kartu: coba gratis + WA admin"] },
+    { "id": "ganti", "nama": "Ganti password login pertama", "route": "src/app/ganti-password", "inti": ["chip Login pertama", "alasan singkat", "2 field + aturan"] },
+    { "id": "coba", "nama": "Coba gratis", "route": "src/app/coba", "inti": ["bar atas sama dengan latihan", "chip: jawaban tidak disimpan", "umpan balik lembar bawah"] },
+    { "id": "coba-akhir", "nama": "Coba gratis selesai", "route": "src/app/coba", "inti": ["skor", "isi paket + harga", "CTA WA", "link masuk"] },
+    { "id": "beranda", "nama": "Beranda", "route": "src/app/app/(tabs)/page.tsx", "inti": ["hero Lanjutkan (satu aksi utama, isinya langkah berikutnya)", "3 angka ringkas", "jalur belajar 1-2-3 + kalimat kapan", "kartu istilah sebagai jalur bebas", "link Bedanya apa?"] },
+    { "id": "mode-info", "nama": "Bedanya 4 mode", "route": "baru: lembar/halaman kecil dari beranda (boleh komponen di (tabs))", "inti": ["tabel mode/kapan/jawaban"] },
+    { "id": "paket", "nama": "Daftar paket", "route": "src/app/app/(tabs)/paket", "inti": ["kartu paket satu tombol (ketuk = detail)", "chip status Selesai/Sedang/Belum/Terkunci", "lembar terkunci + perpanjang WA"] },
+    { "id": "paket-detail", "nama": "Paket: pilih mode", "route": "baru: src/app/app/paket/[id] (atau lembar di /paket)", "inti": ["kartu Latihan (disarankan, lanjut dari soal n)", "kartu Simulasi (durasi, skor terbaik)", "kalimat kapan dipakai"] },
+    { "id": "latihan", "nama": "Latihan: soal", "route": "src/app/app/latihan/[id]", "inti": ["bar atas: tutup + progres + n/N", "kertas soal 問n bergaris", "opsi A-D besar", "umpan balik lembar bawah + Laporkan + Lanjut", "lembar Berhenti dulu?"] },
+    { "id": "latihan-hasil", "nama": "Latihan selesai", "route": "src/app/app/latihan/[id]", "inti": ["skor + perbandingan", "soal salah + Ulangi yang salah", "langkah berikutnya: simulasi"] },
+    { "id": "simulasi", "nama": "Simulasi: soal", "route": "src/app/app/simulasi/[id]", "inti": ["bar atas: grid nomor + timer + terjawab", "pilih tanpa dinilai, bisa ganti", "nav bawah ‹ Selesai ›", "lembar lompat nomor", "lembar konfirmasi selesai (sebut nomor kosong)"] },
+    { "id": "hasil", "nama": "Simulasi: hasil + pembahasan", "route": "src/app/app/simulasi/[id] (?hasil=)", "inti": ["skor + benar/salah/kosong", "saring Semua/Salah/Kosong (default Salah)", "item lipat: jawabanmu vs kunci + penjelasan + lapor"] },
+    { "id": "harian", "nama": "Sesi harian", "route": "src/app/app/harian", "inti": ["bar 2 segmen kartu lalu soal", "kartu balik", "Belum hafal/Hafal aktif setelah dibalik"] },
+    { "id": "kartu", "nama": "Kartu istilah", "route": "src/app/app/kartu", "inti": ["saklar Balik kartu/Pilihan ganda", "jumlah jatuh tempo", "aksi di bawah (jangkauan jempol)"] },
+    { "id": "progres", "nama": "Progres", "route": "src/app/app/(tabs)/progres", "inti": ["kesiapan = paket >= 80%", "7 hari", "skor per paket"] },
+    { "id": "akun", "nama": "Akun", "route": "src/app/app/(tabs)/akun", "inti": ["avatar + masa aktif", "daftar pengaturan satu kartu", "Keluar"] }
+  ]
+}
