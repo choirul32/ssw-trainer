@@ -77,6 +77,8 @@ Selesai dipindah ke arsip 2026-12-17: X.23 arah kartu, item 4-5, PWA/APK (item 1
 
 - Izin user 2026-12-23: gambar boleh dibuat lewat Astrocade (MCP) bila memang butuh. Calon: maskot (pengganti ekspor PNG Stitch), ikon PWA, feature graphic Play Store. Cek dulu hak pakai hasilnya di luar Astrocade.
 
+- [~] 2026-12-23 gambar soal TG2: 60 soal diperiksa, hanya 2 yang merujuk 図 dan keduanya sudah berdiagram; tidak perlu gambar AI. `ayam-cerna.svg`: petunjuk jawaban bahasa Indonesia dihapus; `sapi-ukur.svg`: sapi digambar ulang (garis ukur tetap). SISA (user): ganti kedua file di Storage `gambar-soal/tg2/` dengan nama yang sama dari `scripts/konten-tg2/svg/` (produksi masih versi lama).
+
 Urutan boleh diubah; tanya user bila ragu.
 
 - Belum: review terjemahan AI, uji kartu di HP sungguhan (TTS Android/iOS, flip, pesan tanpa suara ja), diagram di simulasi/coba/harian (komponen sama, soal-view.tsx).

@@ -1,6 +1,6 @@
 // Ekstrak KOTOBA_240 + CBT_BANK_60 dari HTML KotobaMaster lepas -> JSON mentah (furigana sudah format ADR-01).
 // Pakai: node scripts/konten-tg2/ekstrak.mjs "<path html>"  (menulis scripts/konten-tg2/mentah.json + svg/*.svg)
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -50,7 +50,11 @@ export function rubyKeAdr(s) {
 
 const svgBersih = (s) => s.replace(/ class="[^"]*"/, ' xmlns="http://www.w3.org/2000/svg"').replace(/ marker-end="[^"]*"/g, "").replace(/<!--.*?-->\s*/g, "");
 mkdirSync(join(here, "svg"), { recursive: true });
-for (const [nama, file] of Object.entries(SVG)) writeFileSync(join(here, "svg", `${file}.svg`), svgBersih(ambilSvg(nama)) + "\n");
+// SVG di git sudah disunting tangan (petunjuk jawaban dihapus): jangan ditimpa.
+for (const [nama, file] of Object.entries(SVG)) {
+  const tujuan = join(here, "svg", `${file}.svg`);
+  if (!existsSync(tujuan)) writeFileSync(tujuan, svgBersih(ambilSvg(nama)) + "\n");
+}
 
 const out = {
   istilah: kotoba.map((k) => ({ id: k.id, hari: k.day, kategori: k.cat, kanji: k.kanji, furigana: k.hira, arti: k.idMean, contoh_ja: rubyKeAdr(k.exJp), contoh_id: k.exId })),
