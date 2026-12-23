@@ -6,13 +6,31 @@ export type StatusSimulasi = { id: string; sisa: number; dijawab: Record<string,
 
 export type Bahas = { question_id: string; pilihan: number | null; benar: boolean; kunci: number; penjelasan: string | null };
 
-// Tutup simulasi lalu ambil pembahasan (kunci baru dibuka server setelah attempt selesai).
-export async function selesaiSimulasi(attemptId: string): Promise<{ skor?: number; bahas?: Bahas[]; error?: string }> {
+export type HasilSimulasi = { skor: number; detik: number; bahas: Bahas[] };
+
+// Hasil + pembahasan simulasi milik sendiri yang sudah selesai (kunci baru dibuka server setelah attempt selesai).
+export async function ambilHasil(attemptId: string, packageId: string): Promise<HasilSimulasi | null> {
   const supabase = await createClient();
-  const { data: skor, error } = await supabase.rpc("finish_attempt", { p_attempt: attemptId });
-  if (error) return { error: "Gagal menutup simulasi." };
-  const { data } = await supabase.rpc("attempt_review", { p_attempt: attemptId });
-  return { skor: skor as number, bahas: (data ?? []) as Bahas[] };
+  const { data: a } = await supabase
+    .from("attempts")
+    .select("skor, mulai, selesai")
+    .eq("id", attemptId)
+    .eq("package_id", packageId)
+    .eq("mode", "simulasi")
+    .not("selesai", "is", null)
+    .maybeSingle();
+  if (!a) return null;
+  const { data: bahas, error } = await supabase.rpc("attempt_review", { p_attempt: attemptId });
+  if (error) return null;
+  return { skor: a.skor as number, detik: Math.max(0, Math.round((Date.parse(a.selesai) - Date.parse(a.mulai)) / 1000)), bahas: (bahas ?? []) as Bahas[] };
+}
+
+export async function selesaiSimulasi(attemptId: string, packageId: string): Promise<{ hasil?: HasilSimulasi; error?: string }> {
+  const supabase = await createClient();
+  // Galat finish_attempt diabaikan: bila balasan sebelumnya hilang di jaringan, attempt sudah tertutup dan hasilnya tetap bisa diambil.
+  await supabase.rpc("finish_attempt", { p_attempt: attemptId });
+  const hasil = await ambilHasil(attemptId, packageId);
+  return hasil ? { hasil } : { error: "Gagal menutup simulasi." };
 }
 
 export async function mulaiSimulasi(packageId: string): Promise<{ status?: StatusSimulasi; error?: string }> {

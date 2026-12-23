@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import type { Bahas } from "../actions";
+import { ambilHasil } from "../actions";
 import Simulasi from "./simulasi";
 
 export default async function SimulasiPage({
@@ -26,16 +26,8 @@ export default async function SimulasiPage({
 
   // ?hasil=<attempt>: hasil + pembahasan tetap tampil setelah muat ulang (attempt_review hanya attempt sendiri yang selesai).
   if (hasilId) {
-    const { data: a } = await supabase
-      .from("attempts")
-      .select("skor")
-      .eq("id", hasilId)
-      .eq("package_id", id)
-      .not("selesai", "is", null)
-      .maybeSingle();
-    if (a) {
-      const { data: bahas } = await supabase.rpc("attempt_review", { p_attempt: hasilId });
-      const hasil = { skor: a.skor as number, bahas: (bahas ?? []) as Bahas[] };
+    const hasil = await ambilHasil(hasilId, id);
+    if (hasil) {
       return <Simulasi packageId={paket.id} judul={paket.judul} durasiMenit={paket.durasi_menit} soal={daftar} terjemahan={terjemahan} lanjut={null} hasil={hasil} />;
     }
   }

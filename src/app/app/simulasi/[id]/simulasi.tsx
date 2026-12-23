@@ -1,31 +1,31 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { GagalNote } from "@/components/gagal-note";
 import { KoneksiLambat, PESAN_OFFLINE } from "@/components/pending";
-import { btnPrimary, btnSecondary, card, Icon, Konfeti, Spinner } from "@/components/ui";
+import { SesiBar } from "@/components/sesi";
+import { btnPrimary, btnSecondary, card, Chip, Icon, Spinner } from "@/components/ui";
 import SoalView, { type Terjemahan } from "@/components/soal-view";
 import { jawab } from "../../latihan/actions";
-import { type Bahas, mulaiSimulasi, selesaiSimulasi } from "../actions";
-import Pembahasan from "./pembahasan";
+import { type HasilSimulasi, mulaiSimulasi, selesaiSimulasi } from "../actions";
+import HasilView from "./hasil";
+import { LembarNomor, LembarSelesai } from "./lembar";
 
 type Soal = { id: string; teks_ja: string; opsi: string[]; gambar_url: string | null };
 type Lanjut = { id: string; sisa: number; dijawab: Record<string, number> };
-type Hasil = { skor: number; bahas: Bahas[] };
 
 const redup = "text-light-on-surface-variant dark:text-dark-on-surface-variant";
 const mmss = (d: number) => `${Math.floor(d / 60)}:${String(d % 60).padStart(2, "0")}`;
 
 export default function Simulasi({
-  packageId, judul, durasiMenit, soal, terjemahan, lanjut, hasil,
-}: { packageId: string; judul: string; durasiMenit: number; soal: Soal[]; terjemahan: Record<string, Terjemahan>; lanjut: Lanjut | null; hasil: Hasil | null }) {
+  packageId, judul, durasiMenit, soal, terjemahan, lanjut, hasil: hasilAwal,
+}: { packageId: string; judul: string; durasiMenit: number; soal: Soal[]; terjemahan: Record<string, Terjemahan>; lanjut: Lanjut | null; hasil: HasilSimulasi | null }) {
   const [attempt, setAttempt] = useState<string | null>(lanjut?.id ?? null);
   const [dijawab, setDijawab] = useState<Record<string, number>>(lanjut?.dijawab ?? {});
   const [sisa, setSisa] = useState<number>(lanjut?.sisa ?? durasiMenit * 60);
   const [i, setI] = useState(0);
-  const [skor, setSkor] = useState<number | null>(hasil?.skor ?? null);
-  const [bahas, setBahas] = useState<Bahas[]>(hasil?.bahas ?? []);
+  const [hasil, setHasil] = useState<HasilSimulasi | null>(hasilAwal);
+  const [lembar, setLembar] = useState<"nomor" | "selesai" | null>(null);
   const [tampilTerj, setTampilTerj] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
@@ -35,31 +35,49 @@ export default function Simulasi({
   // Batas waktu dihitung dari jam perangkat + sisa dari server; sisa itu sendiri berasal dari waktu mulai di server (X.09).
   const batas = useRef<number | null>(lanjut ? Date.now() + lanjut.sisa * 1000 : null);
   const menutup = useRef(false);
+  const habis = useRef(false);
+  const kembali = `/app/paket/${packageId}`;
+  // Harus stabil: Lembar memindahkan fokus tiap kali fungsi ini berubah, sedangkan timer merender ulang tiap detik.
+  const tutupLembar = useCallback(() => setLembar(null), []);
 
   const tutup = useCallback(async () => {
     if (!attempt || menutup.current) return;
     menutup.current = true;
-    const r = await selesaiSimulasi(attempt);
-    if (r.skor !== undefined) {
-      setBahas(r.bahas ?? []);
-      setSkor(r.skor);
-      // Muat ulang tetap menampilkan hasil + pembahasan (page.tsx membaca ?hasil=).
-      window.history.replaceState(null, "", `?hasil=${attempt}`);
-    } else {
-      menutup.current = false;
-      setError(r.error ?? "Gagal menutup simulasi.");
-    }
-  }, [attempt]);
+    setError(null);
+    setUlang(null);
+    let galat = PESAN_OFFLINE;
+    try {
+      const r = await selesaiSimulasi(attempt, packageId);
+      if (r.hasil) {
+        setHasil(r.hasil);
+        // Muat ulang tetap menampilkan hasil + pembahasan (page.tsx membaca ?hasil=).
+        window.history.replaceState(null, "", `?hasil=${attempt}`);
+        window.scrollTo(0, 0);
+        return;
+      }
+      galat = r.error ?? "Gagal menutup simulasi.";
+    } catch {}
+    menutup.current = false;
+    setError(galat);
+    setUlang(() => () => start(tutupRef.current));
+  }, [attempt, packageId]);
+  const tutupRef = useRef(tutup);
+  useEffect(() => { tutupRef.current = tutup; }, [tutup]);
 
   useEffect(() => {
-    if (!attempt || skor !== null) return;
+    if (!attempt || hasil) return;
     const t = setInterval(() => {
       const s = Math.max(0, Math.ceil(((batas.current ?? 0) - Date.now()) / 1000));
       setSisa(s);
-      if (s === 0) void tutup();
+      // Waktu habis: tutup otomatis sekali; bila gagal, siswa menekan "Coba lagi".
+      if (s === 0 && !habis.current) {
+        habis.current = true;
+        setLembar(null);
+        start(tutup);
+      }
     }, 500);
     return () => clearInterval(t);
-  }, [attempt, skor, tutup]);
+  }, [attempt, hasil, tutup]);
 
   const mulai = () =>
     start(async () => {
@@ -79,7 +97,7 @@ export default function Simulasi({
     });
 
   const pilihJawaban = async (q: string, n: number) => {
-    if (!attempt || dijawab[q] !== undefined || menyimpan[q] !== undefined) return;
+    if (!attempt || dijawab[q] === n || menyimpan[q] !== undefined) return;
     const nomor = `Soal ${soal.findIndex((x) => x.id === q) + 1}: `;
     setError(null);
     setUlang(null);
@@ -104,72 +122,53 @@ export default function Simulasi({
     setTampilTerj(false);
   };
 
-  const shell = "mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-lg px-page-margin py-gutter-lg";
+  const shell = "mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-lg px-page-margin pb-gutter-lg";
 
   if (soal.length === 0)
     return (
       <div className={shell}>
+        <SesiBar href={kembali} labelTutup="Kembali ke paket" n={0} total={0} label="Soal terjawab" />
         <p className={`text-body-md ${redup}`}>Paket ini belum punya soal.</p>
-        <Link href="/app/paket" className={btnSecondary}>Kembali ke paket</Link>
       </div>
     );
 
-  if (skor !== null)
-    return (
-      <div className={shell}>
-        <section className={`${card} relative flex flex-col items-center gap-gutter-md text-center`}>
-          <Konfeti />
-          <Icon name="emoji_events" className="animate-tumbuh text-[40px] text-warning-amber" />
-          <p className="font-label text-label-md">Simulasi selesai</p>
-          <p className="font-headline text-headline-lg tabular-nums">{skor} / {soal.length}</p>
-          <p className={`text-body-md ${redup}`}>{judul}</p>
-          <p className={`text-body-md ${redup}`}>
-            Tidak dijawab: {bahas.length ? bahas.filter((b) => b.pilihan === null).length : soal.length - Object.keys(dijawab).length}
-          </p>
-        </section>
-        <Pembahasan soal={soal} bahas={bahas} terjemahan={terjemahan} />
-        <Link href="/app/paket" className={btnPrimary}>Kembali ke paket</Link>
-      </div>
-    );
+  if (hasil) return <HasilView judul={judul} soal={soal} hasil={hasil} terjemahan={terjemahan} kembali={kembali} />;
 
   if (!attempt)
     return (
       <div className={shell}>
+        <SesiBar href={kembali} labelTutup="Kembali ke paket" n={0} total={soal.length} label="Soal terjawab" />
         <section className={`${card} flex flex-col gap-gutter-md`}>
           <h1 className="font-headline text-headline-md">Simulasi · {judul}</h1>
-          <p className={`text-body-md ${redup}`}>
-            {soal.length} soal, {durasiMenit} menit. Waktu berjalan di server: menutup halaman tidak menghentikan waktu. Jawaban tidak bisa diubah, kunci baru muncul setelah selesai.
-          </p>
+          <p className={`text-body-md ${redup}`}>{soal.length} soal, {durasiMenit} menit. Nilai dan pembahasan keluar di akhir.</p>
+          <ul className={`flex list-disc flex-col gap-gutter-xs pl-5 text-body-md ${redup}`}>
+            <li>Jawaban bisa diganti sampai kamu tekan Selesai.</li>
+            <li>Waktu tetap berjalan walau halaman ditutup.</li>
+          </ul>
         </section>
         <GagalNote error={error} onUlang={ulang} />
         <KoneksiLambat aktif={pending} />
         <button onClick={mulai} disabled={pending} className={btnPrimary}>
           {pending ? <Spinner /> : <Icon name="play_arrow" className="text-[20px]" />} Mulai simulasi
         </button>
-        <Link href="/app/paket" className={btnSecondary}>Kembali</Link>
       </div>
     );
 
   const s = soal[i];
-  const pilih = dijawab[s.id] ?? null;
   const simpan = menyimpan[s.id];
   const adaSimpan = Object.keys(menyimpan).length > 0;
-  const terjawab = Object.keys(dijawab).length;
-  const mepet = sisa <= 300;
+  const kosong = soal.flatMap((q, n) => (dijawab[q.id] === undefined ? [n + 1] : []));
+  const tombolGeser = "!w-14 shrink-0 !px-0";
   return (
-    <div className={`${shell} justify-between`}>
-      <header className="flex flex-col gap-gutter-md">
-        <div className="flex items-center justify-between gap-gutter-sm">
-          <span className="font-title text-title-md tabular-nums">Soal {i + 1}/{soal.length}</span>
-          <span
-            role="timer"
-            aria-label="Sisa waktu"
-            className={`inline-flex items-center gap-gutter-xs font-title text-title-md tabular-nums ${mepet ? "text-light-error dark:text-dark-error" : ""}`}
-          >
-            <Icon name="timer" className="text-[20px]" /> {mmss(sisa)}
-          </span>
-        </div>
-        <p className={`font-label text-label-sm ${redup}`}>Terjawab {terjawab} dari {soal.length}</p>
+    <div className={shell}>
+      <header className="sticky top-0 z-10 -mx-page-margin flex min-h-14 items-center gap-gutter-sm border-b-2 border-light-outline-variant bg-light-background px-gutter-sm dark:border-dark-outline-variant dark:bg-dark-background">
+        <button type="button" onClick={() => setLembar("nomor")} aria-label="Daftar nomor soal" className={`inline-flex size-11 shrink-0 items-center justify-center rounded-md text-[22px] ${redup} hover:bg-light-surface-container dark:hover:bg-dark-surface-container`}>
+          <Icon name="grid" />
+        </button>
+        <span role="timer" aria-label="Sisa waktu">
+          <Chip tone={sisa <= 300 ? "bahaya" : "warn"}><Icon name="timer" className="text-[18px]" /> <span className="text-label-md">{mmss(sisa)}</span></Chip>
+        </span>
+        <span className={`ml-auto pr-gutter-sm font-label text-label-md tabular-nums ${redup}`}>Terjawab {soal.length - kosong.length}/{soal.length}</span>
       </header>
 
       <main className="flex flex-1 flex-col gap-gutter-md">
@@ -182,25 +181,32 @@ export default function Simulasi({
           tampilTerjemahan={tampilTerj}
           onToggleTerjemahan={() => setTampilTerj((v) => !v)}
           hasil={null}
-          pilih={pilih ?? simpan ?? null}
-          disabled={pending || pilih !== null || simpan !== undefined}
+          pilih={simpan ?? dijawab[s.id] ?? null}
+          disabled={pending || sisa === 0 || simpan !== undefined}
           menunggu={simpan !== undefined}
           onPilih={(n) => void pilihJawaban(s.id, n)}
         />
-        <GagalNote error={error} onUlang={ulang} />
+        <p className={`text-center font-label text-label-sm ${redup}`}>Jawaban bisa diganti sampai kamu tekan Selesai.</p>
+        {lembar !== "selesai" && <GagalNote error={error} onUlang={ulang} />}
         <KoneksiLambat aktif={pending || adaSimpan} />
       </main>
 
-      <footer className="flex gap-gutter-sm pt-gutter-sm">
-        <button onClick={() => ganti(i - 1)} disabled={i === 0} className={btnSecondary}>Sebelumnya</button>
-        {i + 1 < soal.length ? (
-          <button onClick={() => ganti(i + 1)} className={btnPrimary}>Berikutnya</button>
-        ) : (
-          <button onClick={() => start(tutup)} disabled={pending || adaSimpan} className={btnPrimary}>
-            {(pending || adaSimpan) && <Spinner />}Selesai
-          </button>
-        )}
+      <footer className="sticky bottom-0 z-10 -mx-page-margin -mb-gutter-lg flex gap-gutter-sm border-t-2 border-light-outline-variant bg-light-background px-page-margin pt-gutter-md pb-gutter-lg dark:border-dark-outline-variant dark:bg-dark-background">
+        <button type="button" onClick={() => ganti(i - 1)} disabled={i === 0} aria-label="Soal sebelumnya" className={`${btnSecondary} ${tombolGeser}`}><Icon name="arrow_back" className="text-[22px]" /></button>
+        <button type="button" onClick={() => setLembar("selesai")} disabled={pending} className={btnSecondary}>{pending && <Spinner />}Selesai</button>
+        <button type="button" onClick={() => ganti(i + 1)} disabled={i + 1 === soal.length} aria-label="Soal berikutnya" className={`${btnPrimary} ${tombolGeser}`}><Icon name="arrow_forward" className="text-[22px]" /></button>
       </footer>
+
+      <LembarNomor
+        buka={lembar === "nomor"} onTutup={tutupLembar} total={soal.length} sekarang={i + 1} kosong={kosong}
+        onPilih={(n) => { ganti(n - 1); setLembar(null); }}
+      />
+      <LembarSelesai
+        buka={lembar === "selesai"} onTutup={tutupLembar} kosong={kosong} sisaMenit={Math.ceil(sisa / 60)} proses={pending || adaSimpan}
+        onKosong={() => setLembar("nomor")} onSelesai={() => start(tutup)}
+      >
+        <GagalNote error={error} onUlang={ulang} />
+      </LembarSelesai>
     </div>
   );
 }

@@ -3,6 +3,9 @@ import { Fragment } from "react";
 // ADR-01: furigana disimpan sebagai `漢字[かんじ]`; dirender ke <ruby>. Teks lain tetap teks biasa (aman dari injeksi HTML).
 const RUBY = /([\u3005\u3006\u30f6\u4e00-\u9fff\uf900-\ufaff]+)\[([^\]\[]+)\]/g;
 
+// Teks tanpa furigana, untuk cuplikan satu baris.
+export const tanpaFurigana = (text: string) => text.replace(RUBY, "$1");
+
 export function Furigana({ text }: { text: string }) {
   const out: React.ReactNode[] = [];
   let last = 0;
