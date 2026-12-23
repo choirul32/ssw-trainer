@@ -7,6 +7,7 @@ import { KoneksiLambat, PESAN_OFFLINE } from "@/components/pending";
 import { SesiBar, UmpanBalik } from "@/components/sesi";
 import { btnPrimary, btnSecondary, card, Chip, Icon, Konfeti, muted as redup } from "@/components/ui";
 import SoalView, { type Terjemahan } from "@/components/soal-view";
+import { TeksCampur } from "@/lib/furigana";
 import { HARGA, ISI_PAKET, MASA_AKTIF, waAdmin } from "@/lib/harga";
 import type { Hasil } from "../app/latihan/actions";
 import { jawabCoba } from "./actions";
@@ -118,7 +119,7 @@ export default function Coba({ soal, terjemahan }: { soal: Soal[]; terjemahan: R
 
       {hasil && (
         <UmpanBalik benar={hasil.benar}>
-          {hasil.penjelasan && <p className="text-body-md">{hasil.penjelasan}</p>}
+          {hasil.penjelasan && <p className="text-body-md"><TeksCampur text={hasil.penjelasan} /></p>}
           <button onClick={lanjut} className={btnPrimary}>
             <span>{i + 1 < soal.length ? "Lanjut" : "Lihat skor"}</span>
             <Icon name="arrow_forward" className="text-[20px]" />

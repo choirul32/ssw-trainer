@@ -30,3 +30,17 @@ export function Furigana({ text }: { text: string }) {
     </>
   );
 }
+
+// Teks Indonesia yang memuat potongan Jepang (penjelasan, terjemahan): potongan itu diberi lang="ja"
+// supaya kanjinya tampil bentuk Jepang, bukan Cina, dan dibaca benar oleh pembaca layar.
+const JEPANG = /((?:[、-ヿ一-鿿豈-﫿]|\[[ぁ-ヿ]+\])+)/;
+
+export function TeksCampur({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(JEPANG).map((t, i) =>
+        i % 2 ? <span key={i} lang="ja" className="font-jp"><Furigana text={t} /></span> : <Fragment key={i}>{t}</Fragment>,
+      )}
+    </>
+  );
+}

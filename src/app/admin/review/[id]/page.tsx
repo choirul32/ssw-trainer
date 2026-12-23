@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { btnPrimary, btnSecondary, card, Chip, ErrorNote, Icon, Kembali, muted, Screen } from "@/components/ui";
-import { Furigana } from "@/lib/furigana";
+import { Furigana, TeksCampur } from "@/lib/furigana";
 import { FormAksi, Konfirmasi } from "../../form-aksi";
 import { khususAdmin } from "../../penjaga";
 import { gratisPaket, setStatusSoal, terbitPaket } from "../actions";
@@ -22,7 +22,7 @@ function KartuSoal({ s }: { s: Soal }) {
       </div>
       <div className="flex flex-col items-start gap-gutter-xs">
         <p lang="ja" className="font-jp font-medium text-[18px] leading-9 text-light-ink-jp dark:text-dark-ink-jp"><Furigana text={s.teks_ja} /></p>
-        {s.terj_teks ? <p className={muted}>{s.terj_teks}</p> : <Chip tone="warn">Belum ada terjemahan</Chip>}
+        {s.terj_teks ? <p className={muted}><TeksCampur text={s.terj_teks} /></p> : <Chip tone="warn">Belum ada terjemahan</Chip>}
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {s.gambar_url && <img src={s.gambar_url} alt="Gambar soal" loading="lazy" className="aspect-[4/3] w-full max-w-sm object-contain rounded-md bg-white" />}
@@ -35,13 +35,13 @@ function KartuSoal({ s }: { s: Soal }) {
             <span className="font-label text-label-md leading-8">{huruf(i)}.</span>
             <span className="flex min-w-0 flex-1 flex-col">
               <span lang="ja" className="font-jp font-medium text-[17px] leading-8"><Furigana text={o} /></span>
-              {s.terj_opsi?.[i] && <span className={i === s.kunci ? "" : muted}>{s.terj_opsi[i]}</span>}
+              {s.terj_opsi?.[i] && <span className={i === s.kunci ? "" : muted}><TeksCampur text={s.terj_opsi[i]} /></span>}
             </span>
             {i === s.kunci && <span className="inline-flex items-center gap-gutter-xs font-label text-label-sm leading-8"><Icon name="check_circle" className="text-[18px]" /> Kunci</span>}
           </li>
         ))}
       </ol>
-      {s.penjelasan && <p><span className="font-label text-label-md">Penjelasan:</span> {s.penjelasan}</p>}
+      {s.penjelasan && <p><span className="font-label text-label-md">Penjelasan:</span> <TeksCampur text={s.penjelasan} /></p>}
       {s.kunci === null && <ErrorNote>Kunci jawaban belum ada. Impor ulang soal ini.</ErrorNote>}
       {(terbit || s.kunci !== null) && (
         <FormAksi aksi={setStatusSoal} nilai={{ id: s.id, status: terbit ? "draft" : "published" }}

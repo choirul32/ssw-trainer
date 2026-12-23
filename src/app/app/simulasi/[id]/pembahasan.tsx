@@ -4,7 +4,7 @@ import { useState } from "react";
 import { LaporSoal } from "@/components/lapor-soal";
 import type { Terjemahan } from "@/components/soal-view";
 import { Chip, Icon, muted } from "@/components/ui";
-import { Furigana, tanpaFurigana } from "@/lib/furigana";
+import { Furigana, tanpaFurigana, TeksCampur } from "@/lib/furigana";
 import type { Bahas } from "../actions";
 
 type Soal = { id: string; teks_ja: string; opsi: string[] };
@@ -62,10 +62,10 @@ export default function Pembahasan({ soal, bahas, terjemahan }: { soal: Soal[]; 
             </summary>
             <div className="flex flex-col gap-gutter-sm px-gutter-md pb-gutter-md">
               <p lang="ja" className="font-jp font-medium text-[18px] leading-9"><Furigana text={s.teks_ja} /></p>
-              {terjemahan[s.id] && <p lang="id" className={`text-body-md ${muted}`}>{terjemahan[s.id].teks}</p>}
+              {terjemahan[s.id] && <p lang="id" className={`text-body-md ${muted}`}><TeksCampur text={terjemahan[s.id].teks} /></p>}
               {b.pilihan !== null && !b.benar && <Baris benar={false} label="Jawabanmu" teks={s.opsi[b.pilihan]} />}
               <Baris benar label={b.benar ? "Jawabanmu benar" : "Kunci"} teks={s.opsi[b.kunci]} />
-              {b.penjelasan && <p className={`text-body-md ${muted}`}>{b.penjelasan}</p>}
+              {b.penjelasan && <p className={`text-body-md ${muted}`}><TeksCampur text={b.penjelasan} /></p>}
               <LaporSoal questionId={s.id} />
             </div>
           </details>

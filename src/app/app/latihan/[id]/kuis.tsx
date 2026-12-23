@@ -8,6 +8,7 @@ import { KoneksiLambat, PESAN_OFFLINE } from "@/components/pending";
 import { LaporSoal } from "@/components/lapor-soal";
 import { Lembar, SesiBar, UmpanBalik } from "@/components/sesi";
 import SoalView, { type Terjemahan } from "@/components/soal-view";
+import { TeksCampur } from "@/lib/furigana";
 import { jawab, mulaiLatihan, selesaiLatihan, type Hasil } from "../actions";
 
 type Soal = { id: string; teks_ja: string; opsi: string[]; gambar_url: string | null };
@@ -174,7 +175,7 @@ export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/pa
 
       {hasil && (
         <UmpanBalik benar={hasil.benar}>
-          {hasil.penjelasan && <p className="text-body-md">{hasil.penjelasan}</p>}
+          {hasil.penjelasan && <p className="text-body-md"><TeksCampur text={hasil.penjelasan} /></p>}
           <LaporSoal key={s.id} questionId={s.id} />
           <GagalNote error={error} onUlang={ulang} />
           <button onClick={lanjut} disabled={pending} className={btnPrimary}>

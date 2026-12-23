@@ -72,7 +72,8 @@ Selesai dipindah ke arsip 2026-12-17: X.23 arah kartu, item 4-5, PWA/APK (item 1
     - [x] Bug: rute pengingat pasti gagal (web-push 4 tanpa default export) -> named import. Uji rute dengan DB + server push palsu lolos; kiriman ke HP sungguhan BELUM.
     - [x] A11.05 font Jepang: Noto Sans JP versi web dilepas, `--font-jp` kini font bawaan perangkat (wajib `lang="ja"` supaya bentuk kanjinya Jepang). Terukur (build produksi lokal, muat pertama): font /coba 399 -> 39 KB, CSS tiap halaman 74 -> 10 KB. Tampilan /coba dibandingkan di 360 px: setara. BELUM: lihat di HP Android/iOS sungguhan.
     - [x] Layar siswa dengan font baru (build produksi lokal, 360 px, akun font.uji sementara atas izin user, SUDAH dihapus): 17 layar tanpa overflow-x, target sentuh >= 32 px, tanpa error konsol. Diperbaiki: opsi jawaban tampil tipis -> `font-medium` pada teks Jepang 17/18 px.
-    - NEXT: layar admin dengan font baru (user, akun admin asli). Kecil: kanji di dalam penjelasan berbahasa Indonesia belum bertanda `lang="ja"` (bisa tampil bentuk Cina di sebagian HP).
+    - [x] 2026-12-23 kanji di dalam penjelasan + terjemahan kini bertanda `lang="ja"` (`TeksCampur` di `src/lib/furigana.tsx`; latihan, harian, coba, simulasi, review admin). tsc+eslint + cek render lolos; belum dilihat di browser/HP.
+    - NEXT: layar admin dengan font baru (user, akun admin asli).
 
 - Izin user 2026-12-23: gambar boleh dibuat lewat Astrocade (MCP) bila memang butuh. Calon: maskot (pengganti ekspor PNG Stitch), ikon PWA, feature graphic Play Store. Cek dulu hak pakai hasilnya di luar Astrocade.
 

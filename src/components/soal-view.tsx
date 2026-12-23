@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Icon, Spinner } from "@/components/ui";
-import { Furigana } from "@/lib/furigana";
+import { Furigana, TeksCampur } from "@/lib/furigana";
 
 export type Terjemahan = { teks: string; opsi: string[] | null };
 export type HasilView = { kunci: number; benar: boolean; penjelasan: string | null };
@@ -59,10 +59,10 @@ export function KertasSoal({ nomor, teks, gambar, terjemahan, tampilTerjemahan, 
       )}
       {terjemahan && tampilTerjemahan && (
         <div lang="id" className={`mt-gutter-sm flex animate-muncul flex-col gap-gutter-xs border-t-2 border-dashed border-light-outline-variant pt-gutter-sm text-body-md dark:border-dark-outline-variant ${redup}`}>
-          <p>{terjemahan.teks}</p>
+          <p><TeksCampur text={terjemahan.teks} /></p>
           {terjemahan.opsi && (
             <ul className="flex flex-col gap-gutter-xs">
-              {terjemahan.opsi.map((o, n) => <li key={n}>{huruf(n)}. {o}</li>)}
+              {terjemahan.opsi.map((o, n) => <li key={n}>{huruf(n)}. <TeksCampur text={o} /></li>)}
             </ul>
           )}
         </div>
