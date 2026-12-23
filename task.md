@@ -75,6 +75,14 @@ Selesai dipindah ke arsip 2026-12-17: X.23 arah kartu, item 4-5, PWA/APK (item 1
     - [x] 2026-12-23 kanji di dalam penjelasan + terjemahan kini bertanda `lang="ja"` (`TeksCampur` di `src/lib/furigana.tsx`; latihan, harian, coba, simulasi, review admin). tsc+eslint + cek render lolos; belum dilihat di browser/HP.
     - NEXT: layar admin dengan font baru (user, akun admin asli).
 
+20. [ ] ALUR BELAJAR (grill 2026-12-23; tampilan sudah baik, yang kurang alurnya). Satu langkah per sesi, urut:
+    - [ ] (a) BUG sesi harian buntu: target 20 kartu + 10 soal, tapi `/app/harian` hanya soal; sesudahnya hero beranda tetap "20 kartu + 0 soal tersisa" dan membuka 10 soal lagi. Keputusan: sambung kartu lalu soal (hero -> kartu bila target kartu belum tercapai, selesai kartu -> soal, layar akhir harian tahu sisa target). Cek juga tautan harian di jalur beranda, teks mode-info, dan tujuan notifikasi pengingat.
+    - [ ] (b) `UmpanBalik` menutupi opsi kunci (360x640, /coba: 2 dari 4 soal; soal bergambar tertutup penuh). Gulir opsi kunci ke atas panel setelah menjawab, hormati reduced-motion.
+    - [ ] (c) Layar akhir latihan: daftar soal salah + tombol "Ulangi N soal yang salah". Skor paket tidak berubah oleh ulangan.
+    - [ ] (d) Acak urutan soal + opsi di latihan. Opsi ○/× dan opsi yang merujuk posisi tidak diacak; server tetap menerima nomor opsi asli; urutan harus stabil saat sesi dilanjutkan.
+    - [ ] (e) Simulasi: terjemahan disembunyikan sampai pembahasan; tanda ragu-ragu per soal, tampil di lembar nomor + konfirmasi Selesai.
+    - Skill: tidak perlu pasang baru; `accessibility` untuk cek akhir.
+
 - Izin user 2026-12-23: gambar boleh dibuat lewat Astrocade (MCP) bila memang butuh. Calon: maskot (pengganti ekspor PNG Stitch), ikon PWA, feature graphic Play Store. Cek dulu hak pakai hasilnya di luar Astrocade.
 
 - [~] 2026-12-23 gambar soal TG2: 60 soal diperiksa, hanya 2 yang merujuk 図 dan keduanya sudah berdiagram; tidak perlu gambar AI. `ayam-cerna.svg`: petunjuk jawaban bahasa Indonesia dihapus; `sapi-ukur.svg`: sapi digambar ulang (garis ukur tetap). SISA (user): ganti kedua file di Storage `gambar-soal/tg2/` dengan nama yang sama dari `scripts/konten-tg2/svg/` (produksi masih versi lama).
