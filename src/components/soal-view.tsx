@@ -9,10 +9,11 @@ const redup = "text-light-on-surface-variant dark:text-dark-on-surface-variant";
 const huruf = (n: number) => String.fromCharCode(65 + n);
 
 // Kertas soal ala buku latihan: label 問n, teks bergaris, terjemahan lipat.
-export function KertasSoal({ nomor, teks, gambar, terjemahan, tampilTerjemahan, onToggleTerjemahan }: {
+export function KertasSoal({ nomor, teks, gambar, urutan, terjemahan, tampilTerjemahan, onToggleTerjemahan }: {
   nomor?: number;
   teks: string;
   gambar?: string | null;
+  urutan?: number[];
   terjemahan?: Terjemahan | null;
   tampilTerjemahan: boolean;
   onToggleTerjemahan: () => void;
@@ -62,7 +63,7 @@ export function KertasSoal({ nomor, teks, gambar, terjemahan, tampilTerjemahan, 
           <p><TeksCampur text={terjemahan.teks} /></p>
           {terjemahan.opsi && (
             <ul className="flex flex-col gap-gutter-xs">
-              {terjemahan.opsi.map((o, n) => <li key={n}>{huruf(n)}. <TeksCampur text={o} /></li>)}
+              {(urutan ?? terjemahan.opsi.map((_, n) => n)).map((n, posisi) => <li key={n}>{huruf(posisi)}. <TeksCampur text={terjemahan.opsi?.[n] ?? ""} /></li>)}
             </ul>
           )}
         </div>
@@ -72,8 +73,10 @@ export function KertasSoal({ nomor, teks, gambar, terjemahan, tampilTerjemahan, 
 }
 
 // Daftar opsi A-D + status benar/salah. Dipakai SoalView dan kartu pilihan ganda (opsi arti = lang id).
-export function DaftarOpsi({ opsi, hasil, pilih, disabled, menunggu = false, onPilih, lang = "ja", label = "Pilihan jawaban" }: {
+// urutan = indeks opsi asli sesuai posisi tampil; pilih, kunci, dan onPilih selalu memakai indeks asli.
+export function DaftarOpsi({ opsi, urutan, hasil, pilih, disabled, menunggu = false, onPilih, lang = "ja", label = "Pilihan jawaban" }: {
   opsi: string[];
+  urutan?: number[];
   hasil: Pick<HasilView, "kunci" | "benar"> | null;
   pilih: number | null;
   disabled: boolean;
@@ -84,7 +87,8 @@ export function DaftarOpsi({ opsi, hasil, pilih, disabled, menunggu = false, onP
 }) {
   return (
       <div className="flex flex-col gap-gutter-sm" role="group" aria-label={label}>
-        {opsi.map((o, n) => {
+        {(urutan ?? opsi.map((_, n) => n)).map((n, posisi) => {
+          const o = opsi[n];
           const benar = !!hasil && n === hasil.kunci;
           const salah = !!hasil && n === pilih && !hasil.benar;
           const terpilih = !hasil && n === pilih;
@@ -114,8 +118,8 @@ export function DaftarOpsi({ opsi, hasil, pilih, disabled, menunggu = false, onP
               aria-pressed={terpilih || undefined}
               className={`flex min-h-14 w-full items-center gap-gutter-md rounded-md border-2 border-b-4 px-gutter-md py-gutter-sm text-left ${warna} ${redupkan ? "opacity-70" : ""}`}
             >
-              <span aria-hidden="true" className={`flex size-8 shrink-0 items-center justify-center rounded-[10px] font-label text-label-md ${kotak}`}>{huruf(n)}</span>
-              <span className="sr-only">{huruf(n)}.</span>
+              <span aria-hidden="true" className={`flex size-8 shrink-0 items-center justify-center rounded-[10px] font-label text-label-md ${kotak}`}>{huruf(posisi)}</span>
+              <span className="sr-only">{huruf(posisi)}.</span>
               {lang === "ja"
                 ? <span lang="ja" className="flex-1 font-jp font-medium text-[17px] leading-8"><Furigana text={o} /></span>
                 : <span lang="id" className="flex-1 text-body-lg">{o}</span>}
@@ -131,12 +135,13 @@ export function DaftarOpsi({ opsi, hasil, pilih, disabled, menunggu = false, onP
 
 // Tampilan satu soal (tanpa state server): dipakai Latihan, Harian, Simulasi, Coba.
 export default function SoalView({
-  nomor, teks, gambar, opsi, terjemahan, tampilTerjemahan, onToggleTerjemahan, hasil, pilih, disabled, menunggu = false, onPilih,
+  nomor, teks, gambar, opsi, urutan, terjemahan, tampilTerjemahan, onToggleTerjemahan, hasil, pilih, disabled, menunggu = false, onPilih,
 }: {
   nomor?: number;
   teks: string;
   gambar?: string | null;
   opsi: string[];
+  urutan?: number[];
   terjemahan?: Terjemahan | null;
   tampilTerjemahan: boolean;
   onToggleTerjemahan: () => void;
@@ -148,9 +153,9 @@ export default function SoalView({
 }) {
   return (
     <>
-      <KertasSoal nomor={nomor} teks={teks} gambar={gambar} terjemahan={terjemahan} tampilTerjemahan={tampilTerjemahan} onToggleTerjemahan={onToggleTerjemahan} />
+      <KertasSoal nomor={nomor} teks={teks} gambar={gambar} urutan={urutan} terjemahan={terjemahan} tampilTerjemahan={tampilTerjemahan} onToggleTerjemahan={onToggleTerjemahan} />
 
-      <DaftarOpsi opsi={opsi} hasil={hasil} pilih={pilih} disabled={disabled} menunggu={menunggu} onPilih={onPilih} />
+      <DaftarOpsi opsi={opsi} urutan={urutan} hasil={hasil} pilih={pilih} disabled={disabled} menunggu={menunggu} onPilih={onPilih} />
     </>
   );
 }

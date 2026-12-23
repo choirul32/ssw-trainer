@@ -5,6 +5,7 @@ import type { Bahas } from "@/components/butir-bahas";
 import { SesiBar, UmpanBalik } from "@/components/sesi";
 import SoalView, { type Terjemahan } from "@/components/soal-view";
 import { btnPrimary, Icon } from "@/components/ui";
+import { urutanOpsi } from "@/lib/acak";
 import { TeksCampur } from "@/lib/furigana";
 import type { Soal } from "./kuis";
 
@@ -16,6 +17,7 @@ export default function Ulangan({ butir, terjemahan, onTutup }: {
   onTutup: (benar: string[]) => void;
 }) {
   const [i, setI] = useState(0);
+  const [benih] = useState(() => String(Math.random())); // urutan opsi baru tiap ulangan
   const [pilih, setPilih] = useState<number | null>(null);
   const [benar, setBenar] = useState<string[]>([]);
   const [tampilTerj, setTampilTerj] = useState(false);
@@ -50,6 +52,7 @@ export default function Ulangan({ butir, terjemahan, onTutup }: {
           teks={s.teks_ja}
           gambar={s.gambar_url}
           opsi={s.opsi}
+          urutan={urutanOpsi(s.opsi, `${benih}:${s.id}`)}
           terjemahan={terjemahan[s.id]}
           tampilTerjemahan={tampilTerj}
           onToggleTerjemahan={() => setTampilTerj((v) => !v)}

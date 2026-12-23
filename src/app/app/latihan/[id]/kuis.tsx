@@ -9,6 +9,7 @@ import { KoneksiLambat, PESAN_OFFLINE } from "@/components/pending";
 import { LaporSoal } from "@/components/lapor-soal";
 import { Lembar, SesiBar, UmpanBalik } from "@/components/sesi";
 import SoalView, { type Terjemahan } from "@/components/soal-view";
+import { urutanOpsi, urutkanSoal } from "@/lib/acak";
 import { TeksCampur } from "@/lib/furigana";
 import { jawab, mulaiLatihan, selesaiLatihan, type Hasil } from "../actions";
 import HasilLatihan from "./hasil";
@@ -23,8 +24,10 @@ const awalDari = (soal: Soal[], dijawab: string[] = []) => {
   return k < 0 ? Math.max(soal.length - 1, 0) : k;
 };
 
-export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/paket", judul, soal, terjemahan }: { packageId: string | null; attemptId?: string; dijawab?: string[]; kembali?: string; judul: string; soal: Soal[]; terjemahan: Record<string, Terjemahan> }) {
+export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/paket", judul, soal: soalAsli, terjemahan }: { packageId: string | null; attemptId?: string; dijawab?: string[]; kembali?: string; judul: string; soal: Soal[]; terjemahan: Record<string, Terjemahan> }) {
   const [attempt, setAttempt] = useState<string | null>(attemptId ?? null);
+  // Paket: diacak per attempt saat Mulai. Harian: urutan dari server.
+  const [soal, setSoal] = useState(soalAsli);
   const [i, setI] = useState(() => awalDari(soal, dijawab));
   const [hasil, setHasil] = useState<Hasil | null>(null);
   const [pilih, setPilih] = useState<number | null>(null);
@@ -43,7 +46,9 @@ export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/pa
       try {
         const r = await mulaiLatihan(packageId!);
         if (r.id) {
-          setI(awalDari(soal, r.dijawab));
+          const urut = urutkanSoal(soalAsli, r.id, r.dijawab);
+          setSoal(urut);
+          setI(awalDari(urut, r.dijawab));
           setAttempt(r.id);
         } else setError(r.error ?? "Gagal.");
       } catch {
@@ -138,6 +143,7 @@ export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/pa
           teks={s.teks_ja}
           gambar={s.gambar_url}
           opsi={s.opsi}
+          urutan={urutanOpsi(s.opsi, `${attempt}:${s.id}`)}
           terjemahan={terjemahan[s.id]}
           tampilTerjemahan={tampilTerj}
           onToggleTerjemahan={() => setTampilTerj((v) => !v)}
