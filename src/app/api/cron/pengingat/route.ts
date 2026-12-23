@@ -1,9 +1,11 @@
 import { createClient } from "@supabase/supabase-js";
 import webpush from "web-push";
 
-// Dipanggil Vercel Cron tiap jam (vercel.json). Kirim pengingat ke siswa yang jamnya cocok dan targetnya belum tercapai.
+// Dipanggil pg_cron Supabase tiap jam (migrasi 0029). Kirim pengingat ke siswa yang jamnya cocok dan targetnya belum tercapai.
 export async function GET(req: Request) {
-  if (req.headers.get("authorization") !== `Bearer ${process.env.CRON_SECRET}`) return new Response("forbidden", { status: 403 });
+  const rahasia = process.env.CRON_SECRET;
+  // Tanpa cek kosong, env yang belum diisi membuat "Bearer undefined" lolos.
+  if (!rahasia || req.headers.get("authorization") !== `Bearer ${rahasia}`) return new Response("forbidden", { status: 403 });
   const { NEXT_PUBLIC_SUPABASE_URL: url, SUPABASE_SERVICE_ROLE_KEY: key, NEXT_PUBLIC_VAPID_PUBLIC_KEY: pub, VAPID_PRIVATE_KEY: priv } = process.env;
   if (!url || !key || !pub || !priv) return new Response("env belum lengkap", { status: 500 });
   webpush.setVapidDetails("mailto:admin@ssw-trainer.vercel.app", pub, priv);
