@@ -7,6 +7,7 @@ import { KoneksiLambat, PESAN_OFFLINE } from "@/components/pending";
 import { SesiBar, UmpanBalik } from "@/components/sesi";
 import { btnPrimary, btnSecondary, card, Chip, Icon, Konfeti, muted as redup } from "@/components/ui";
 import SoalView, { type Terjemahan } from "@/components/soal-view";
+import { urutanOpsi } from "@/lib/acak";
 import { TeksCampur } from "@/lib/furigana";
 import { HARGA, ISI_PAKET, MASA_AKTIF, waAdmin } from "@/lib/harga";
 import type { Hasil } from "../app/latihan/actions";
@@ -14,7 +15,8 @@ import { jawabCoba } from "./actions";
 
 type Soal = { id: string; teks_ja: string; opsi: string[]; gambar_url: string | null };
 
-export default function Coba({ soal, terjemahan }: { soal: Soal[]; terjemahan: Record<string, Terjemahan> }) {
+export default function Coba({ soal, terjemahan, benih: benihAwal }: { soal: Soal[]; terjemahan: Record<string, Terjemahan>; benih: string }) {
+  const [benih] = useState(benihAwal); // tetap walau halaman dirender ulang server di tengah sesi
   const [i, setI] = useState(0);
   const [hasil, setHasil] = useState<Hasil | null>(null);
   const [pilih, setPilih] = useState<number | null>(null);
@@ -104,6 +106,7 @@ export default function Coba({ soal, terjemahan }: { soal: Soal[]; terjemahan: R
           teks={s.teks_ja}
           gambar={s.gambar_url}
           opsi={s.opsi}
+          urutan={urutanOpsi(s.opsi, `${benih}:${s.id}`)}
           terjemahan={terjemahan[s.id]}
           tampilTerjemahan={tampilTerj}
           onToggleTerjemahan={() => setTampilTerj((v) => !v)}

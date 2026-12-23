@@ -13,5 +13,5 @@ export default async function CobaPage() {
   const terjemahan = Object.fromEntries(
     rows.filter((r) => r.terj_teks).map((r) => [r.id, { teks: r.terj_teks!, opsi: r.terj_opsi }]),
   );
-  return <Coba soal={soal} terjemahan={terjemahan} />;
+  return <Coba soal={soal} terjemahan={terjemahan} benih={crypto.randomUUID()} />;
 }

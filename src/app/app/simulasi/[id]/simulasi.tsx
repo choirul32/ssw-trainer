@@ -6,6 +6,7 @@ import { KoneksiLambat, PESAN_OFFLINE } from "@/components/pending";
 import { SesiBar } from "@/components/sesi";
 import { btnPrimary, btnSecondary, card, Chip, Icon, Spinner } from "@/components/ui";
 import SoalView, { type Terjemahan } from "@/components/soal-view";
+import { urutanOpsi } from "@/lib/acak";
 import { jawab } from "../../latihan/actions";
 import { type HasilSimulasi, mulaiSimulasi, selesaiSimulasi } from "../actions";
 import HasilView from "./hasil";
@@ -180,6 +181,7 @@ export default function Simulasi({
           teks={s.teks_ja}
           gambar={s.gambar_url}
           opsi={s.opsi}
+          urutan={urutanOpsi(s.opsi, `${attempt}:${s.id}`)}
           aksi={<TombolRagu aktif={ragu.includes(s.id)} onGanti={() => gantiRagu(s.id)} />}
           hasil={null}
           pilih={simpan ?? dijawab[s.id] ?? null}
