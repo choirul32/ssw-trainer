@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { btnSecondary, Icon, muted } from "@/components/ui";
 import { SubmitButton } from "@/components/submit-button";
@@ -34,6 +35,7 @@ export default async function Akun() {
       {wa && (
         <a href={wa} target="_blank" rel="noopener noreferrer" className={btnSecondary}>Aktifkan lewat WhatsApp admin</a>
       )}
+      {admin && <Link href="/admin" className={btnSecondary}><Icon name="tune" className="text-[20px]" /> Buka panel admin</Link>}
       <section aria-label="Pengaturan" className="flex flex-col divide-y-2 divide-light-outline-variant rounded-lg border-2 border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-xs dark:divide-dark-outline-variant dark:border-dark-outline-variant dark:bg-dark-surface-container-lowest">
         <Pengaturan />
         <Pengingat jamAwal={st?.pengingat_jam ?? null} />

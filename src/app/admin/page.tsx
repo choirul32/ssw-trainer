@@ -1,122 +1,79 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
-import { btnSecondary, card, cardTap, Chip, Icon, type IconName, inputCls, muted, Screen } from "@/components/ui";
-import { SubmitButton } from "@/components/submit-button";
+import { Chip, ErrorNote, Icon, type IconName, Kembali, muted, Screen } from "@/components/ui";
 import ThemeToggle from "@/components/theme-toggle";
-import { aturMasaAktif, resetPassword, resetPerangkat } from "./actions";
 import { BuatAkun } from "./buat-akun";
+import { khususAdmin } from "./penjaga";
+import { type BarisSiswa, DaftarSiswa } from "./siswa";
 
 type Siswa = { id: string; username: string; nama: string; no_wa: string | null; aktif_sampai: string | null; sesi_aktif: boolean; ganti_7h: number };
+const HARI = 86_400_000;
 const tgl = (d: string) => new Date(d).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
-const inisial = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("") || "?";
 
-const MENU: { href: string; ikon: IconName; judul: string; ket: string }[] = [
-  { href: "/admin/impor", ikon: "upload", judul: "Impor soal", ket: "JSON / CSV, masuk sebagai draft" },
-  { href: "/admin/impor-istilah", ikon: "menu_book", judul: "Impor istilah", ket: "Kosakata untuk kartu hafalan" },
-  { href: "/admin/review", ikon: "check_circle", judul: "Review & terbit", ket: "Setujui soal, terbitkan paket" },
-  { href: "/admin/laporan", ikon: "flag", judul: "Laporan soal", ket: "Soal yang dilaporkan siswa" },
-];
+function status(sampai: string | null): Pick<BarisSiswa, "aktif" | "status" | "tone"> {
+  if (!sampai) return { aktif: false, status: "Hanya paket gratis", tone: "netral" };
+  const sisa = new Date(sampai).getTime() - Date.now();
+  if (sisa <= 0) return { aktif: false, status: `Habis ${tgl(sampai)}`, tone: "bahaya" };
+  if (sisa <= 7 * HARI) return { aktif: true, status: `Sisa ${Math.ceil(sisa / HARI)} hari`, tone: "warn" };
+  return { aktif: true, status: `Aktif s/d ${tgl(sampai)}`, tone: "ok" };
+}
 
 export default async function Admin() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  const { data: me } = await supabase.from("profiles").select("role").eq("id", user!.id).single();
-  if (me?.role !== "admin") redirect("/app");
-  const { data } = await supabase.rpc("admin_daftar_siswa");
-  const siswa = (data ?? []) as Siswa[];
-  const nAktif = siswa.filter((s) => s.aktif_sampai && new Date(s.aktif_sampai) > new Date()).length;
+  const supabase = await khususAdmin();
+  const [{ data, error }, { data: paket }, { data: laporan }] = await Promise.all([
+    supabase.rpc("admin_daftar_siswa"),
+    supabase.rpc("admin_daftar_paket"),
+    supabase.rpc("admin_daftar_laporan"),
+  ]);
+  const siswa: BarisSiswa[] = ((data ?? []) as Siswa[]).map((s) => ({
+    id: s.id, nama: s.nama, username: s.username, no_wa: s.no_wa, login: s.sesi_aktif, ganti: s.ganti_7h, ...status(s.aktif_sampai),
+  }));
+  const nDraft = ((paket ?? []) as { draft: number }[]).reduce((n, p) => n + Number(p.draft), 0);
+  const nLapor = ((laporan ?? []) as unknown[]).length;
+
+  const menu: { href: string; ikon: IconName; judul: string; ket: string; tanda?: string }[] = [
+    { href: "/admin/laporan", ikon: "flag", judul: "Laporan soal", ket: "Soal yang dilaporkan siswa", tanda: nLapor ? `${nLapor} soal` : undefined },
+    { href: "/admin/review", ikon: "check_circle", judul: "Review & terbit", ket: "Setujui soal, terbitkan paket", tanda: nDraft ? `${nDraft} draft` : undefined },
+    { href: "/admin/impor", ikon: "upload", judul: "Impor soal", ket: "JSON / CSV, masuk sebagai draft" },
+    { href: "/admin/impor-istilah", ikon: "menu_book", judul: "Impor istilah", ket: "Kosakata untuk kartu istilah" },
+  ];
 
   return (
     <Screen>
-      <header className="flex items-start justify-between gap-gutter-sm">
-        <div className="flex flex-col gap-gutter-xs">
-          <h1 className="font-headline text-headline-lg">Admin</h1>
-          <p className={`text-body-md ${muted}`}>Kelola siswa dan konten soal</p>
+      <header className="flex flex-col">
+        <div className="flex items-center justify-between gap-gutter-sm">
+          <Kembali href="/app">Aplikasi siswa</Kembali>
+          <ThemeToggle />
         </div>
-        <ThemeToggle />
+        <h1 className="font-headline text-headline-lg">Admin</h1>
       </header>
-
-      <nav aria-label="Menu admin" className="flex flex-col gap-gutter-md">
-        {MENU.map((m) => (
-          <Link key={m.href} href={m.href} className={`${cardTap} items-center gap-gutter-md`}>
-            <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-md bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container">
-              <Icon name={m.ikon} className="text-[24px]" />
-            </span>
-            <span className="flex min-w-0 flex-1 flex-col">
-              <span className="font-title text-title-md">{m.judul}</span>
-              <span className={`text-body-md ${muted}`}>{m.ket}</span>
-            </span>
-            <Icon name="arrow_forward" className={`text-[20px] ${muted}`} />
-          </Link>
-        ))}
-      </nav>
-
-      <section aria-labelledby="akun-baru" className={`${card} flex flex-col gap-gutter-md`}>
-        <h2 id="akun-baru" className="flex items-center gap-gutter-sm font-title text-title-md">
-          <Icon name="person_add" className="text-[22px] text-light-primary dark:text-dark-primary" /> Akun baru
-        </h2>
-        <BuatAkun />
-      </section>
 
       <section aria-labelledby="daftar-siswa" className="flex flex-col gap-gutter-md">
         <div className="flex items-baseline justify-between gap-gutter-md">
-          <h2 id="daftar-siswa" className="flex items-center gap-gutter-sm font-title text-title-md">
-            <Icon name="group" className="text-[22px] text-light-primary dark:text-dark-primary" /> Siswa
-          </h2>
-          <span className={`font-label text-label-sm tabular-nums ${muted}`}>{nAktif} aktif dari {siswa.length}</span>
+          <h2 id="daftar-siswa" className="font-title text-title-lg">Siswa</h2>
+          {!error && <span className={`font-label text-label-sm tabular-nums ${muted}`}>{siswa.filter((s) => s.aktif).length} aktif dari {siswa.length}</span>}
         </div>
-        {siswa.length === 0 && <p className={`text-body-md ${muted}`}>Belum ada siswa. Buat akun di atas.</p>}
-        {siswa.map((s) => {
-          const aktif = s.aktif_sampai && new Date(s.aktif_sampai) > new Date();
-          return (
-            <article key={s.id} className={`${card} flex flex-col gap-gutter-md`}>
-              <div className="flex items-center gap-gutter-md">
-                <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-light-primary-container font-title text-title-md text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container">
-                  {inisial(s.nama)}
-                </span>
-                <div className="flex min-w-0 flex-col">
-                  <p className="truncate font-title text-title-md">{s.nama}</p>
-                  <p className={`truncate text-body-md ${muted}`}>{s.username}{s.no_wa ? ` · ${s.no_wa}` : ""}</p>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-gutter-xs">
-                <Chip tone={aktif ? "ok" : "bahaya"}>{aktif ? `Aktif s.d. ${tgl(s.aktif_sampai!)}` : "Tidak aktif"}</Chip>
-                <Chip>{s.sesi_aktif ? "Sedang login" : "Tidak login"}</Chip>
-                {s.ganti_7h > 0 && <Chip tone="warn">Ganti perangkat {s.ganti_7h}× / 7 hari</Chip>}
-              </div>
-              <details className="group">
-                <summary className="flex min-h-touch-min cursor-pointer list-none items-center [&::-webkit-details-marker]:hidden justify-between font-label text-label-md text-light-primary dark:text-dark-primary">
-                  Kelola akun
-                  <Icon name="arrow_forward" className="text-[20px] transition-transform group-open:rotate-90" />
-                </summary>
-                <div className="flex flex-col gap-gutter-md pt-gutter-sm">
-                  <form action={aturMasaAktif} className="flex flex-col gap-gutter-xs">
-                    <input type="hidden" name="id" value={s.id} />
-                    <label htmlFor={`hari-${s.id}`} className="font-label text-label-sm">Tambah masa aktif (hari, 0 = nonaktifkan)</label>
-                    <div className="flex gap-gutter-sm">
-                      <input id={`hari-${s.id}`} name="hari" type="number" inputMode="numeric" min={0} defaultValue={30} className={inputCls} />
-                      <SubmitButton className={btnSecondary} pendingLabel="Menyimpan…">Atur</SubmitButton>
-                    </div>
-                  </form>
-                  <form action={resetPassword} className="flex flex-col gap-gutter-xs">
-                    <input type="hidden" name="id" value={s.id} />
-                    <label htmlFor={`pw-${s.id}`} className="font-label text-label-sm">Password baru (min. 8)</label>
-                    <div className="flex gap-gutter-sm">
-                      <input id={`pw-${s.id}`} name="password" minLength={8} required autoComplete="new-password" className={inputCls} />
-                      <SubmitButton className={btnSecondary} pendingLabel="Mereset…">Reset</SubmitButton>
-                    </div>
-                  </form>
-                  <form action={resetPerangkat}>
-                    <input type="hidden" name="id" value={s.id} />
-                    <SubmitButton className={btnSecondary} pendingLabel="Mereset…">Reset perangkat (keluarkan sesi)</SubmitButton>
-                  </form>
-                </div>
-              </details>
-            </article>
-          );
-        })}
+        <BuatAkun />
+        {error ? <ErrorNote>Daftar siswa gagal dimuat. Muat ulang halaman ini.</ErrorNote> : <DaftarSiswa siswa={siswa} />}
       </section>
+
+      <nav aria-labelledby="konten" className="flex flex-col gap-gutter-md">
+        <h2 id="konten" className="font-title text-title-lg">Konten</h2>
+        <ul className="flex flex-col divide-y-2 divide-light-outline-variant overflow-hidden rounded-lg border-2 border-light-outline-variant bg-light-surface-container-lowest dark:divide-dark-outline-variant dark:border-dark-outline-variant dark:bg-dark-surface-container-lowest">
+          {menu.map((m) => (
+            <li key={m.href}>
+              <Link href={m.href} className="flex min-h-14 items-center gap-gutter-md p-gutter-md hover:bg-light-surface-container-low focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-light-primary dark:hover:bg-dark-surface-container-low dark:focus-visible:outline-dark-primary">
+                <Icon name={m.ikon} className="text-[24px] text-light-primary dark:text-dark-primary" />
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="font-title text-title-md">{m.judul}</span>
+                  <span className={`text-body-md ${muted}`}>{m.ket}</span>
+                </span>
+                {m.tanda && <Chip tone="warn">{m.tanda}</Chip>}
+                <Icon name="arrow_forward" className={`text-[20px] ${muted}`} />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </Screen>
   );
 }

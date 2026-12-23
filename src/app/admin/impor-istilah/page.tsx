@@ -1,13 +1,10 @@
-import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
 import { card, Icon, Kembali, muted, Screen } from "@/components/ui";
-import { FormIstilah } from "./form";
+import { FormImpor } from "../form-impor";
+import { khususAdmin } from "../penjaga";
+import { imporIstilah } from "./actions";
 
 export default async function ImporIstilah() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  const { data: me } = await supabase.from("profiles").select("role").eq("id", user!.id).single();
-  if (me?.role !== "admin") redirect("/app");
+  await khususAdmin();
   return (
     <Screen>
       <Kembali href="/admin">Admin</Kembali>
@@ -32,7 +29,7 @@ export default async function ImporIstilah() {
         </a>
         <p className={`text-body-md ${muted}`}>Kanji + furigana unik dari semua soal. Isi kolom arti dan kategori di Sheets, simpan sebagai CSV, lalu impor di sini.</p>
       </div>
-      <FormIstilah />
+      <FormImpor aksi={imporIstilah} />
     </Screen>
   );
 }

@@ -1,16 +1,12 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
-import { cardTap, Chip, Icon, Kembali, muted, Screen } from "@/components/ui";
+import { cardTap, Chip, ErrorNote, Icon, Kembali, muted, Screen } from "@/components/ui";
+import { khususAdmin } from "../penjaga";
 
 type Paket = { id: string; sektor: string; judul: string; published: boolean; total: number; draft: number; terbit: number };
 
 export default async function Review() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  const { data: me } = await supabase.from("profiles").select("role").eq("id", user!.id).single();
-  if (me?.role !== "admin") redirect("/app");
-  const { data } = await supabase.rpc("admin_daftar_paket");
+  const supabase = await khususAdmin();
+  const { data, error } = await supabase.rpc("admin_daftar_paket");
   const paket = (data ?? []) as Paket[];
   return (
     <Screen>
@@ -19,7 +15,8 @@ export default async function Review() {
         <h1 className="font-headline text-headline-lg">Review soal</h1>
         <p className={`text-body-md ${muted}`}>Setujui soal draft, lalu terbitkan paket ke siswa.</p>
       </header>
-      {paket.length === 0 && <p className={`text-body-md ${muted}`}>Belum ada paket. Impor soal dulu.</p>}
+      {error && <ErrorNote>Daftar paket gagal dimuat. Muat ulang halaman ini.</ErrorNote>}
+      {!error && paket.length === 0 && <p className={`text-body-md ${muted}`}>Belum ada paket. Impor soal dulu.</p>}
       {paket.map((p) => (
         <Link key={p.id} href={`/admin/review/${p.id}`} className={`${cardTap} flex-col gap-gutter-sm`}>
           <span className={`font-label text-label-sm ${muted}`}>{p.sektor}</span>

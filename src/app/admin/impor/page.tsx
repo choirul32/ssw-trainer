@@ -1,13 +1,11 @@
-import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
-import { card, Icon, Kembali, muted, Screen } from "@/components/ui";
-import { FormImpor } from "./form";
+import { labelCls } from "@/components/hasil-impor";
+import { card, Icon, inputCls, Kembali, muted, Screen } from "@/components/ui";
+import { FormImpor } from "../form-impor";
+import { khususAdmin } from "../penjaga";
+import { imporSoal } from "./actions";
 
 export default async function Impor() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  const { data: me } = await supabase.from("profiles").select("role").eq("id", user!.id).single();
-  if (me?.role !== "admin") redirect("/app");
+  await khususAdmin();
   return (
     <Screen>
       <Kembali href="/admin">Admin</Kembali>
@@ -29,7 +27,14 @@ export default async function Impor() {
       <a href="/template-soal.csv" download className="inline-flex min-h-touch-min items-center gap-gutter-xs self-start font-label text-label-md text-light-primary dark:text-dark-primary">
         <Icon name="upload" className="rotate-180 text-[20px]" /> Unduh template CSV soal
       </a>
-      <FormImpor />
+      <FormImpor aksi={imporSoal} lanjut={{ href: "/admin/review", label: "Buka Review" }}>
+        <label className={labelCls}>Sektor
+          <input name="sektor" placeholder="mis. 畜産業" required className={inputCls} />
+        </label>
+        <label className={labelCls}>Judul paket
+          <input name="paket" required className={inputCls} />
+        </label>
+      </FormImpor>
     </Screen>
   );
 }
