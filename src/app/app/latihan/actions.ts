@@ -1,5 +1,6 @@
 "use server";
 
+import type { Bahas } from "@/components/butir-bahas";
 import { createClient } from "@/lib/supabase/server";
 
 export type Hasil = { benar: boolean; kunci: number; penjelasan: string | null };
@@ -29,9 +30,12 @@ export async function jawab(
   return { hasil: { benar: row.benar, kunci: row.kunci, penjelasan: row.penjelasan } };
 }
 
-export async function selesaiLatihan(attemptId: string): Promise<{ skor?: number; error?: string }> {
+// denganSalah: ikut ambil soal yang salah untuk layar akhir (sesi harian tidak punya paket, jadi tidak).
+export async function selesaiLatihan(attemptId: string, denganSalah: boolean): Promise<{ skor?: number; salah?: Bahas[]; error?: string }> {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("finish_attempt", { p_attempt: attemptId });
   if (error) return { error: "Gagal menutup latihan." };
-  return { skor: data as number };
+  if (!denganSalah) return { skor: data as number };
+  const { data: bahas, error: gagal } = await supabase.rpc("attempt_review", { p_attempt: attemptId });
+  return { skor: data as number, salah: gagal ? undefined : ((bahas ?? []) as Bahas[]).filter((b) => !b.benar) };
 }

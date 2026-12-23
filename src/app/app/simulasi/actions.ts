@@ -1,10 +1,9 @@
 "use server";
 
+import type { Bahas } from "@/components/butir-bahas";
 import { createClient } from "@/lib/supabase/server";
 
 export type StatusSimulasi = { id: string; sisa: number; dijawab: Record<string, number> };
-
-export type Bahas = { question_id: string; pilihan: number | null; benar: boolean; kunci: number; penjelasan: string | null };
 
 export type HasilSimulasi = { skor: number; detik: number; bahas: Bahas[] };
 

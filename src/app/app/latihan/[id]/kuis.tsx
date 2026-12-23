@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
-import { btnPrimary, btnSecondary, card, Icon, Konfeti, Spinner } from "@/components/ui";
-import AkhirHarian from "@/components/akhir-harian";
+import { btnPrimary, btnSecondary, card, Icon, Spinner } from "@/components/ui";
+import type { Bahas } from "@/components/butir-bahas";
 import { GagalNote } from "@/components/gagal-note";
 import { KoneksiLambat, PESAN_OFFLINE } from "@/components/pending";
 import { LaporSoal } from "@/components/lapor-soal";
@@ -11,8 +11,9 @@ import { Lembar, SesiBar, UmpanBalik } from "@/components/sesi";
 import SoalView, { type Terjemahan } from "@/components/soal-view";
 import { TeksCampur } from "@/lib/furigana";
 import { jawab, mulaiLatihan, selesaiLatihan, type Hasil } from "../actions";
+import HasilLatihan from "./hasil";
 
-type Soal = { id: string; teks_ja: string; opsi: string[]; gambar_url: string | null };
+export type Soal = { id: string; teks_ja: string; opsi: string[]; gambar_url: string | null };
 
 const redup = "text-light-on-surface-variant dark:text-dark-on-surface-variant";
 
@@ -27,11 +28,13 @@ export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/pa
   const [i, setI] = useState(() => awalDari(soal, dijawab));
   const [hasil, setHasil] = useState<Hasil | null>(null);
   const [pilih, setPilih] = useState<number | null>(null);
-  const [skor, setSkor] = useState<number | null>(null);
+  const [akhir, setAkhir] = useState<{ skor: number; salah: Bahas[] | null } | null>(null);
   const [tampilTerj, setTampilTerj] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const [ulang, setUlang] = useState<(() => void) | null>(null);
+
+  const harian = kembali === "/app";
 
   const mulai = () =>
     start(async () => {
@@ -81,8 +84,8 @@ export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/pa
       setError(null);
       setUlang(null);
       try {
-        const r = await selesaiLatihan(attempt!);
-        if (r.skor !== undefined) setSkor(r.skor);
+        const r = await selesaiLatihan(attempt!, !harian);
+        if (r.skor !== undefined) setAkhir({ skor: r.skor, salah: r.salah ?? null });
         else setError(r.error ?? "Gagal.");
       } catch {
         setError(PESAN_OFFLINE);
@@ -91,7 +94,6 @@ export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/pa
     });
 
   const [berhenti, setBerhenti] = useState(false);
-  const harian = kembali === "/app";
   const shell = "mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-lg px-page-margin pb-gutter-lg";
   const tutupLabel = harian ? "Kembali ke beranda" : "Kembali ke paket";
 
@@ -104,33 +106,8 @@ export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/pa
       </main>
     );
 
-  if (skor !== null) {
-    const persen = Math.round((skor / soal.length) * 100);
-    const siapSimulasi = !harian && packageId && persen >= 80;
-    return (
-      <main className={`${shell} justify-center pt-gutter-lg`}>
-        <section className="relative flex flex-col items-center gap-gutter-xs text-center">
-          <Konfeti />
-          <h1 className={`font-label text-label-sm uppercase tracking-wider ${redup}`}>{judul} · selesai</h1>
-          <p className="font-headline text-[56px] leading-[60px] tabular-nums">
-            {skor}<span className={`text-[28px] ${redup}`}>/{soal.length}</span>
-          </p>
-          <p className={`text-body-md ${redup}`}>{persen}% benar</p>
-        </section>
-        {siapSimulasi ? (
-          <section className={`${card} flex flex-col gap-gutter-sm border-light-primary dark:border-dark-primary`}>
-            <span className={`font-label text-label-sm uppercase tracking-wider ${redup}`}>Langkah berikutnya</span>
-            <h2 className="font-title text-title-md">Coba simulasi paket ini</h2>
-            <p className={`text-body-md ${redup}`}>Latihanmu sudah 80% ke atas. Sekarang ukur dengan waktu, nilainya keluar di akhir.</p>
-            <Link href={`/app/simulasi/${packageId}`} className={btnPrimary}>Mulai simulasi</Link>
-          </section>
-        ) : !harian && (
-          <p className={`${card} text-body-md ${redup}`}>Ulangi latihan sampai 80% ke atas, lalu coba simulasinya.</p>
-        )}
-        {harian ? <AkhirHarian /> : <Link href={kembali} className={siapSimulasi ? btnSecondary : btnPrimary}>{tutupLabel}</Link>}
-      </main>
-    );
-  }
+  if (akhir)
+    return <HasilLatihan packageId={packageId} harian={harian} kembali={kembali} tutupLabel={tutupLabel} judul={judul} skor={akhir.skor} salah={akhir.salah} soal={soal} terjemahan={terjemahan} />;
 
   if (!attempt)
     return (
