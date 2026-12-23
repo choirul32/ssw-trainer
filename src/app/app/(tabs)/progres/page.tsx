@@ -24,7 +24,7 @@ export default async function Progres() {
     supabase.from("attempts").select("package_id, mode, skor").in("mode", ["latihan", "simulasi"]).not("selesai", "is", null).not("skor", "is", null),
     supabase.rpc("ringkasan_hari"),
     supabase.from("packages").select("id, judul, questions(count)").order("urutan"),
-    supabase.from("daily_stats").select("tanggal, kartu, soal").gte("tanggal", wib(6)),
+    supabase.from("daily_stats").select("tanggal, kartu, soal, kartu_habis").gte("tanggal", wib(6)),
   ]);
 
   const h = (Array.isArray(rs) ? rs[0] : rs) as { streak: number; target_kartu: number; target_soal: number } | null;
@@ -33,7 +33,7 @@ export default async function Progres() {
     const tgl = wib(6 - i);
     const r = stats?.find((x) => x.tanggal === tgl);
     const nama = (weekday: "short" | "long") => new Date(tgl + "T00:00:00Z").toLocaleDateString("id-ID", { weekday, timeZone: "UTC" });
-    return { tgl, pendek: nama("short"), panjang: nama("long"), ok: !!h && (r?.kartu ?? 0) >= h.target_kartu && (r?.soal ?? 0) >= h.target_soal, hariIni: i === 6 };
+    return { tgl, pendek: nama("short"), panjang: nama("long"), ok: !!h && ((r?.kartu ?? 0) >= h.target_kartu || !!r?.kartu_habis) && (r?.soal ?? 0) >= h.target_soal, hariIni: i === 6 };
   });
 
   // Skor terbaik per paket. n = 0: soal disembunyikan RLS (terkunci) atau paket kosong, persen tidak bisa dihitung.
