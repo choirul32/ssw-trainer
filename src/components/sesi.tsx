@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "@/components/ui";
 
@@ -82,12 +82,26 @@ function IsiLembar({ onTutup, judul, children }: PropsLembar) {
 export function UmpanBalik({ benar, children }: { benar: boolean; children: ReactNode }) {
   // Fokus pindah ke hasil: pembaca layar membacakannya, Tab berikutnya sampai ke tombol Lanjut.
   const ref = useRef<HTMLParagraphElement>(null);
-  useEffect(() => ref.current?.focus({ preventScroll: true }), []);
+  const panel = useRef<HTMLElement>(null);
+  // Panel menutupi bagian bawah layar: gulir seperlunya sampai opsi kunci terlihat di antara bar atas dan panel.
+  // Soal berikutnya mulai lagi dari atas.
+  useLayoutEffect(() => {
+    ref.current?.focus({ preventScroll: true }); // sebelum gulir: focus() sesudahnya membatalkan gulir halus di Chrome
+    const kunci = document.querySelector("[data-kunci]")?.getBoundingClientRect();
+    if (kunci) {
+      const atas = 56 + 12; // tinggi bar atas + jarak
+      const bawah = window.innerHeight - panel.current!.offsetHeight - 12;
+      const geser = kunci.top < atas ? kunci.top - atas : Math.min(Math.max(kunci.bottom - bawah, 0), kunci.top - atas);
+      const tenang = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (geser) window.scrollBy({ top: geser, behavior: tenang ? "auto" : "smooth" });
+    }
+    return () => window.scrollTo(0, 0);
+  }, []);
   const warna = benar
     ? "border-light-success bg-light-success-container text-light-on-success-container dark:border-dark-success dark:bg-dark-success-container dark:text-dark-on-success-container"
     : "border-light-error bg-light-error-container text-light-on-error-container dark:border-dark-error dark:bg-dark-error-container dark:text-dark-on-error-container";
   return (
-    <section aria-label="Hasil jawaban" className={`sticky bottom-0 z-10 -mx-page-margin flex max-h-[70dvh] animate-naik flex-col gap-gutter-sm overflow-y-auto overscroll-contain border-t-2 px-page-margin pt-gutter-md pb-aman ${warna}`}>
+    <section ref={panel} aria-label="Hasil jawaban" className={`sticky bottom-0 z-10 -mx-page-margin flex max-h-[70dvh] animate-naik flex-col gap-gutter-sm overflow-y-auto overscroll-contain border-t-2 px-page-margin pt-gutter-md pb-aman ${warna}`}>
       <p ref={ref} tabIndex={-1} className="inline-flex items-center gap-gutter-xs font-title text-title-lg outline-hidden">
         <Icon name={benar ? "check_circle" : "cancel"} className="text-[22px]" /> {benar ? "Benar!" : "Belum tepat"}
       </p>

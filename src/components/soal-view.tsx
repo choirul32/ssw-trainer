@@ -107,6 +107,7 @@ export function DaftarOpsi({ opsi, hasil, pilih, disabled, menunggu = false, onP
             <button
               key={n}
               type="button"
+              data-kunci={benar || undefined} // dicari UmpanBalik untuk digulir ke atas panel
               // aria-disabled, bukan disabled: tombol yang baru ditekan tidak kehilangan fokus keyboard.
               onClick={() => { if (!disabled && !hasil) onPilih(n); }}
               aria-disabled={disabled || !!hasil || undefined}
