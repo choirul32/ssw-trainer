@@ -38,14 +38,15 @@ export default async function PaketPage() {
   const terbuka = paket.filter((p) => (p.gratis || berbayarOk) && p.n > 0);
   const sorot = terbuka.find((p) => sedang.has(p.id))?.id ?? terbuka.find((p) => !terakhir.has(p.id))?.id;
 
-  const info = [paket[0]?.sectors?.nama, `${paket.length} paket`, !admin && profil?.aktif_sampai ? `${aktif ? "aktif s/d" : "habis"} ${tglId(profil.aktif_sampai)}` : null].filter(Boolean).join(" · ");
+  const sektor = paket[0]?.sectors?.nama;
+  const info = [`${paket.length} paket`, !admin && profil?.aktif_sampai ? `${aktif ? "aktif s/d" : "habis"} ${tglId(profil.aktif_sampai)}` : null].filter(Boolean).join(" · ");
 
   return (
     <>
       <header className="flex items-start justify-between gap-gutter-sm">
         <div className="flex flex-col gap-gutter-xs">
           <h1 className="font-headline text-headline-lg">Paket soal</h1>
-          <p className={`text-body-md ${muted}`}>{info}</p>
+          <p className={`text-body-md ${muted}`}>{sektor && <><span lang="ja">{sektor}</span> · </>}{info}</p>
         </div>
         <ThemeToggle />
       </header>

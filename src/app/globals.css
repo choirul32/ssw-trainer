@@ -116,7 +116,8 @@
   --font-title: var(--font-nunito), sans-serif;
   --font-label: var(--font-nunito), sans-serif;
   --font-headline: var(--font-nunito), sans-serif;
-  --font-jp: var(--font-noto-jp), sans-serif;
+  /* Font Jepang bawaan perangkat (Android: Noto CJK lewat sans-serif + lang="ja"); versi web menambah ~360 KB. */
+  --font-jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
 
   --text-headline-lg: 24px;  --text-headline-lg--line-height: 32px; --text-headline-lg--font-weight: 800; --text-headline-lg--letter-spacing: -0.25px;
   --text-headline-md: 20px;  --text-headline-md--line-height: 28px; --text-headline-md--font-weight: 800; --text-headline-md--letter-spacing: -0.15px;

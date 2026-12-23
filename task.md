@@ -70,7 +70,8 @@ Selesai dipindah ke arsip 2026-12-17: X.23 arah kartu, item 4-5, PWA/APK (item 1
     - [x] Header keamanan (CSP, HSTS, dll. di `next.config.ts`) tanpa pelanggaran CSP; halaman galat `src/app/error.tsx` (kode galat untuk admin). Bila nanti ada video/analitik pihak ketiga, tambahkan asalnya ke CSP.
     - [x] Bug: Nunito + Noto Sans JP tidak pernah terpakai (variabel font di body, token di :root) -> dipindah ke html. Uji 360 px sebelum ini memakai font sistem. BELUM dilihat ulang dengan font baru: layar setelah login + admin.
     - [x] Bug: rute pengingat pasti gagal (web-push 4 tanpa default export) -> named import. Uji rute dengan DB + server push palsu lolos; kiriman ke HP sungguhan BELUM.
-    - NEXT: lihat ulang layar siswa/admin dengan font baru di 360 px; font Jepang /coba 386 KB pada muat pertama (A11.05).
+    - [x] A11.05 font Jepang: Noto Sans JP versi web dilepas, `--font-jp` kini font bawaan perangkat (wajib `lang="ja"` supaya bentuk kanjinya Jepang). Terukur (build produksi lokal, muat pertama): font /coba 399 -> 39 KB, CSS tiap halaman 74 -> 10 KB. Tampilan /coba dibandingkan di 360 px: setara. BELUM: lihat di HP Android/iOS sungguhan.
+    - NEXT: lihat ulang layar siswa/admin (setelah login) dengan font Nunito di 360 px; perlu akun uji sementara (izin user).
 
 - Izin user 2026-12-23: gambar boleh dibuat lewat Astrocade (MCP) bila memang butuh. Calon: maskot (pengganti ekspor PNG Stitch), ikon PWA, feature graphic Play Store. Cek dulu hak pakai hasilnya di luar Astrocade.
 

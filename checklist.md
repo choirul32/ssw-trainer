@@ -184,7 +184,7 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | A11.02 | Loading skeleton | P2 | DONE | M2 | |
 | A11.03 | Error boundary | P1 | DONE | M2 | src/app/error.tsx (2026-12-23) |
 | A11.04 | SEO landing + halaman coba gratis | P1 | TODO | M5 | G-PUBLIC (asumsi) |
-| A11.05 | Halaman ringan di 3G: JS awal kecil, font Jepang di-subset | P0 | TODO | M4 | HP murah, kuota terbatas |
+| A11.05 | Halaman ringan di 3G: JS awal kecil, font Jepang bawaan perangkat (tanpa unduhan) | P0 | DONE | M4 | HP murah, kuota terbatas |
 | A11.06 | PWA: manifest, service worker, ikon, installable | P0 | DONE | M3 | Syarat TWA |
 | A11.07 | Uji Chrome Android, Samsung Internet, browser bawaan WA/FB | P1 | TODO | M4 | Link sering dibuka dari WA |
 | A11.08 | Pencegahan salin teks (best effort) | P3 | TODO | M4 | Tidak bisa mencegah screenshot di PWA/TWA |
