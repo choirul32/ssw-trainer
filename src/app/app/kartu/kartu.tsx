@@ -1,19 +1,37 @@
 "use client";
 
-import ThemeToggle from "@/components/theme-toggle";
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useState, useTransition, type ReactNode } from "react";
 import { GagalNote } from "@/components/gagal-note";
 import { KoneksiLambat, PESAN_OFFLINE } from "@/components/pending";
-import { btnPrimary, btnSecondary, card, ErrorNote, Icon, Konfeti, Spinner } from "@/components/ui";
+import { UmpanBalik } from "@/components/sesi";
+import { DaftarOpsi } from "@/components/soal-view";
+import { btnPrimary, btnSecondary, card, Icon, Konfeti, muted, Spinner } from "@/components/ui";
 import { jawabKartu, nilaiKartu, type Arah, type HasilKartu, type Kartu, type Sektor } from "./actions";
-import { Contoh, Istilah, Pilihan, redup, shell } from "./kartu-bagian";
+import { Contoh, Istilah, KartuBalik, Pilihan } from "./kartu-bagian";
 
 type Props = { awal: Kartu[]; error: string | null; balik: boolean; arah: Arah; sektor: string | null; daftarSektor: Sektor[] };
 
+const LABEL_OPSI: Record<Arah, string> = { kanji_arti: "Pilihan arti", arti_kanji: "Pilihan kanji", kanji_furigana: "Pilihan furigana" };
+
+function Rangka({ sisa, children }: { sisa: number; children: ReactNode }) {
+  return (
+    <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-md px-page-margin pb-gutter-lg">
+      <header className="sticky top-0 z-20 -mx-page-margin flex min-h-14 items-center gap-gutter-xs border-b-2 border-light-outline-variant bg-light-background px-gutter-sm dark:border-dark-outline-variant dark:bg-dark-background">
+        <Link href="/app" aria-label="Kembali ke beranda" className={`inline-flex size-11 shrink-0 items-center justify-center rounded-md text-[22px] ${muted} hover:bg-light-surface-container dark:hover:bg-dark-surface-container`}>
+          <Icon name="arrow_back" />
+        </Link>
+        <h1 className="flex-1 font-title text-title-md">Kartu istilah</h1>
+        {sisa > 0 && <span className={`pr-gutter-sm font-label text-label-md tabular-nums ${muted}`}>{sisa} kartu lagi</span>}
+      </header>
+      {children}
+    </div>
+  );
+}
+
 export default function KartuView({ awal, error: errAwal, balik, arah, sektor, daftarSektor }: Props) {
   const [i, setI] = useState(0);
-  const [pilih, setPilih] = useState<string | null>(null);
+  const [pilih, setPilih] = useState<number | null>(null);
   const [hasil, setHasil] = useState<HasilKartu | null>(null);
   const [terbuka, setTerbuka] = useState(false);
   const [benarTotal, setBenarTotal] = useState(0);
@@ -22,39 +40,42 @@ export default function KartuView({ awal, error: errAwal, balik, arah, sektor, d
   const [nilaiPending, setNilaiPending] = useState<boolean | null>(null);
   const [ulang, setUlang] = useState<(() => void) | null>(null);
 
-  const back = (
-    <Link
-      href="/app"
-      aria-label="Kembali ke Hari ini"
-      className="inline-flex min-h-touch-min min-w-touch-min items-center justify-center rounded-md border-2 border-b-4 border-light-outline-variant border-b-light-outline-shade bg-light-surface-container-lowest dark:border-dark-outline-variant dark:border-b-dark-outline-shade dark:bg-dark-surface-container-lowest"
-    >
-      <Icon name="arrow_back" className="text-[20px]" />
-    </Link>
-  );
   const pilihan = <Pilihan balik={balik} arah={arah} sektor={sektor} daftarSektor={daftarSektor} />;
 
   if (awal.length === 0)
     return (
-      <div className={shell}>
-        <div>{back}</div>
+      <Rangka sisa={0}>
         {pilihan}
-        {error && <ErrorNote>{error}</ErrorNote>}
-        <p className={`text-body-md ${redup}`}>{error ? "" : "Tidak ada kartu untuk hari ini. Kembali lagi besok."}</p>
-      </div>
+        <GagalNote error={error} />
+        {!error && (
+          <section className={`${card} flex flex-col items-center gap-gutter-sm text-center`}>
+            <Icon name="check_circle" className="text-[40px] text-light-primary dark:text-dark-primary" />
+            <h2 className="font-title text-title-lg">Tidak ada kartu hari ini</h2>
+            <p className={`text-body-md ${muted}`}>Semua kartu di pilihan ini sudah dijadwalkan ulang. Kembali lagi besok.</p>
+          </section>
+        )}
+        <Link href="/app" className={btnPrimary}>Kembali ke beranda</Link>
+      </Rangka>
     );
 
   if (i >= awal.length)
     return (
-      <div className={`${shell} justify-center`}>
-        <section className={`${card} relative flex flex-col items-center gap-gutter-md text-center`}>
-          <Konfeti />
-          <Icon name="emoji_events" className="animate-tumbuh text-[40px] text-warning-amber" />
-          <p className="font-label text-label-md">Kartu hari ini selesai</p>
-          <p className="font-headline text-headline-lg tabular-nums">{benarTotal} / {awal.length}</p>
-          <p className={`text-body-md ${redup}`}>{balik ? "kartu hafal" : "jawaban benar"}</p>
-        </section>
-        <Link href="/app" className={btnPrimary}>Kembali</Link>
-      </div>
+      <Rangka sisa={0}>
+        <div className="flex flex-1 flex-col justify-center gap-gutter-lg">
+          <section role="status" className="relative flex flex-col items-center gap-gutter-xs text-center">
+            <Konfeti />
+            <p className={`font-label text-label-sm uppercase tracking-wider ${muted}`}>Kartu istilah · selesai</p>
+            <p className="font-headline text-[56px] leading-[60px] tabular-nums">
+              {benarTotal}<span className={`text-[28px] ${muted}`}>/{awal.length}</span>
+            </p>
+            <p className={`text-body-md ${muted}`}>{balik ? "kartu hafal" : "jawaban benar"}</p>
+          </section>
+          {benarTotal < awal.length && (
+            <p className={`${card} text-body-md ${muted}`}>Kartu yang {balik ? "belum hafal" : "salah"} akan muncul lagi lebih cepat daripada yang lain.</p>
+          )}
+          <Link href="/app" className={btnPrimary}>Kembali ke beranda</Link>
+        </div>
+      </Rangka>
     );
 
   const k = awal[i];
@@ -66,17 +87,17 @@ export default function KartuView({ awal, error: errAwal, balik, arah, sektor, d
     setTerbuka(false);
   };
 
-  const pilihArti = (arti: string) =>
+  const jawab = (n: number) =>
     start(async () => {
       if (hasil) return;
       setError(null);
       setUlang(null);
-      setPilih(arti);
+      setPilih(n);
       try {
-        const r = await jawabKartu(k.term_id, arti, arah);
+        const r = await jawabKartu(k.term_id, k.opsi[n], arah);
         if (r.hasil) {
           setHasil(r.hasil);
-          if (r.hasil.benar) setBenarTotal((n) => n + 1);
+          if (r.hasil.benar) setBenarTotal((x) => x + 1);
         } else {
           setPilih(null);
           setError(r.error ?? "Gagal.");
@@ -84,7 +105,7 @@ export default function KartuView({ awal, error: errAwal, balik, arah, sektor, d
       } catch {
         setPilih(null);
         setError(PESAN_OFFLINE);
-        setUlang(() => () => pilihArti(arti));
+        setUlang(() => () => jawab(n));
       }
     });
 
@@ -107,106 +128,61 @@ export default function KartuView({ awal, error: errAwal, balik, arah, sektor, d
       }
     });
 
-  const header = (
-    <header className="flex items-center justify-between gap-gutter-sm">
-      {back}
-      <span className="font-title text-title-md tabular-nums">Kartu {i + 1}/{awal.length}</span>
-      <ThemeToggle />
-    </header>
-  );
-
-  if (balik) {
-    const sisi = "col-start-1 row-start-1 flex flex-col justify-center gap-gutter-md [backface-visibility:hidden]";
+  if (balik)
     return (
-      <div className={`${shell} justify-between`}>
-        {header}
-        {i === 0 && !terbuka && pilihan}
+      <Rangka sisa={awal.length - i}>
+        {pilihan}
         <main className="flex flex-1 flex-col gap-gutter-md">
-          <div className="[perspective:1200px]">
-            <section
-              aria-label="Kartu"
-              className={`grid transition-transform duration-500 ease-out [transform-style:preserve-3d] motion-reduce:transition-none ${terbuka ? "[transform:rotateY(180deg)]" : ""}`}
-            >
-              <div className={`${card} ${sisi} min-h-64`} inert={terbuka}>
-                <Istilah k={k} />
-              </div>
-              <div className={`${card} ${sisi} min-h-64 [transform:rotateY(180deg)]`} inert={!terbuka}>
-                <div className="flex flex-col items-center gap-gutter-xs text-center">
-                  <p lang="ja" className="font-jp text-title-lg">
-                    {k.furigana ? <ruby>{k.kanji}<rp>(</rp><rt>{k.furigana}</rt><rp>)</rp></ruby> : k.kanji}
-                  </p>
-                  <p lang="id" className="font-headline text-headline-md">{k.arti}</p>
-                </div>
-                {terbuka && <Contoh ja={k.contoh_ja} id={k.contoh_id} />}
-              </div>
-            </section>
-          </div>
+          <KartuBalik key={k.term_id} k={k} terbuka={terbuka} onBalik={() => setTerbuka(true)} fokus={i > 0} />
           <GagalNote error={error} onUlang={ulang} />
           <KoneksiLambat aktif={pending} />
         </main>
-        <footer className="pt-gutter-sm">
-          {!terbuka ? (
-            <button onClick={() => setTerbuka(true)} className={btnPrimary}>Balik kartu</button>
-          ) : (
-            <div className="grid grid-cols-2 gap-gutter-sm">
-              <button onClick={() => nilai(false)} disabled={pending} className={btnSecondary}>
-                {nilaiPending === false ? <Spinner /> : <Icon name="cancel" className="text-[20px]" />}
-                <span>Belum hafal</span>
-              </button>
-              <button onClick={() => nilai(true)} disabled={pending} className={btnPrimary}>
-                {nilaiPending === true ? <Spinner /> : <Icon name="check_circle" className="text-[20px]" />}
-                <span>Hafal</span>
-              </button>
-            </div>
-          )}
+        <footer className="sticky bottom-0 z-10 -mx-page-margin -mb-gutter-lg grid grid-cols-2 gap-gutter-sm border-t-2 border-light-outline-variant bg-light-background px-page-margin pt-gutter-md pb-gutter-lg dark:border-dark-outline-variant dark:bg-dark-background">
+          <button type="button" onClick={() => nilai(false)} disabled={!terbuka || pending} className={btnSecondary}>
+            {nilaiPending === false && <Spinner />}Belum hafal
+          </button>
+          <button type="button" onClick={() => nilai(true)} disabled={!terbuka || pending} className={btnPrimary}>
+            {nilaiPending === true && <Spinner />}Hafal
+          </button>
         </footer>
-      </div>
+      </Rangka>
     );
-  }
-
-  const base = "flex min-h-touch-min w-full items-center justify-between gap-gutter-md rounded-md border-2 border-b-4 px-gutter-lg py-gutter-md text-left text-body-md";
-  const warna = (o: string) => {
-    if (!hasil && o === pilih) return "border-light-primary border-b-light-primary bg-light-surface-container-low dark:border-dark-primary dark:border-b-dark-primary dark:bg-dark-surface-container-low";
-    if (hasil && o === hasil.jawaban) return "border-light-success bg-light-success-container text-light-on-success-container dark:border-dark-success dark:bg-dark-success-container dark:text-dark-on-success-container";
-    if (hasil && o === pilih && !hasil.benar) return "border-light-error bg-light-error-container text-light-on-error-container dark:border-dark-error dark:bg-dark-error-container dark:text-dark-on-error-container";
-    return "border-light-outline-variant border-b-light-outline-shade bg-light-surface-container-lowest dark:border-dark-outline-variant dark:border-b-dark-outline-shade dark:bg-dark-surface-container-lowest";
-  };
 
   return (
-    <div className={`${shell} justify-between`}>
-      {header}
-      {i === 0 && !hasil && pilihan}
-
+    <Rangka sisa={awal.length - i}>
+      {pilihan}
       <main className="flex flex-1 flex-col gap-gutter-md">
-        <section aria-label="Istilah" className={`${card} flex flex-col gap-gutter-md`}>
+        <section aria-label="Istilah" className="flex min-h-40 flex-col items-center justify-center gap-gutter-xs rounded-lg border-2 border-light-outline-variant bg-light-paper p-gutter-lg dark:border-dark-outline-variant dark:bg-dark-paper">
+          {k.baru && <span className={`font-label text-label-sm ${muted}`}>Kartu baru</span>}
           <Istilah k={k} samarkan={arah === "kanji_furigana" && !hasil} />
-          {hasil && <Contoh ja={hasil.contoh_ja} id={hasil.contoh_id} />}
         </section>
-
-        <div className="flex flex-col gap-gutter-sm" role="group" aria-label={arah === "kanji_arti" ? "Pilihan arti" : arah === "arti_kanji" ? "Pilihan kanji" : "Pilihan furigana"}>
-          {k.opsi.map((o) => (
-            <button key={o} onClick={() => pilihArti(o)} disabled={pending || !!hasil} className={`${base} ${warna(o)} ${pending && o !== pilih ? "opacity-50" : ""}`}>
-              <span lang={arah === "kanji_arti" ? "id" : "ja"} className={arah === "kanji_arti" ? "" : "font-jp"}>{o}</span>
-              {pending && !hasil && o === pilih && <Spinner />}
-              {hasil && o === hasil.jawaban && <Icon name="check_circle" className="text-[18px]" />}
-              {hasil && o === pilih && !hasil.benar && <Icon name="cancel" className="text-[18px]" />}
-            </button>
-          ))}
-        </div>
+        <DaftarOpsi
+          key={k.term_id}
+          opsi={k.opsi}
+          hasil={hasil && { kunci: k.opsi.indexOf(hasil.jawaban), benar: hasil.benar }}
+          pilih={pilih}
+          disabled={pending}
+          menunggu={pending}
+          onPilih={jawab}
+          lang={arah === "kanji_arti" ? "id" : "ja"}
+          label={LABEL_OPSI[arah]}
+        />
         <GagalNote error={error} onUlang={ulang} />
         <KoneksiLambat aktif={pending} />
       </main>
-
-      <footer className="pt-gutter-sm">
-        {hasil ? (
-          <button onClick={lanjut} className={btnPrimary}>
-            <span>{i + 1 < awal.length ? "Kartu berikutnya" : "Selesai"}</span>
+      {hasil && (
+        <UmpanBalik benar={hasil.benar}>
+          {!hasil.benar && (
+            <p className="text-body-md">Jawaban: <b lang={arah === "kanji_arti" ? "id" : "ja"} className={arah === "kanji_arti" ? "" : "font-jp"}>{hasil.jawaban}</b></p>
+          )}
+          {arah === "kanji_furigana" && <p lang="id" className="text-body-md">Arti: {hasil.arti}</p>}
+          <Contoh ja={hasil.contoh_ja} id={hasil.contoh_id} />
+          <button type="button" onClick={lanjut} className={btnPrimary}>
+            <span>{i + 1 < awal.length ? "Lanjut" : "Selesai"}</span>
             <Icon name="arrow_forward" className="text-[20px]" />
           </button>
-        ) : (
-          <button disabled className={btnSecondary}>Pilih satu arti</button>
-        )}
-      </footer>
-    </div>
+        </UmpanBalik>
+      )}
+    </Rangka>
   );
 }

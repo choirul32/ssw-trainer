@@ -62,28 +62,20 @@ export function KertasSoal({ nomor, teks, gambar, terjemahan, tampilTerjemahan, 
   );
 }
 
-// Tampilan satu soal (tanpa state server): dipakai Latihan, Harian, Simulasi, Coba.
-export default function SoalView({
-  nomor, teks, gambar, opsi, terjemahan, tampilTerjemahan, onToggleTerjemahan, hasil, pilih, disabled, menunggu = false, onPilih,
-}: {
-  nomor?: number;
-  teks: string;
-  gambar?: string | null;
+// Daftar opsi A-D + status benar/salah. Dipakai SoalView dan kartu pilihan ganda (opsi arti = lang id).
+export function DaftarOpsi({ opsi, hasil, pilih, disabled, menunggu = false, onPilih, lang = "ja", label = "Pilihan jawaban" }: {
   opsi: string[];
-  terjemahan?: Terjemahan | null;
-  tampilTerjemahan: boolean;
-  onToggleTerjemahan: () => void;
-  hasil: HasilView | null;
+  hasil: Pick<HasilView, "kunci" | "benar"> | null;
   pilih: number | null;
   disabled: boolean;
   menunggu?: boolean;
   onPilih: (n: number) => void;
+  lang?: "ja" | "id";
+  label?: string;
 }) {
   return (
     <>
-      <KertasSoal nomor={nomor} teks={teks} gambar={gambar} terjemahan={terjemahan} tampilTerjemahan={tampilTerjemahan} onToggleTerjemahan={onToggleTerjemahan} />
-
-      <div className="flex flex-col gap-gutter-sm" role="group" aria-label="Pilihan jawaban">
+      <div className="flex flex-col gap-gutter-sm" role="group" aria-label={label}>
         {opsi.map((o, n) => {
           const benar = !!hasil && n === hasil.kunci;
           const salah = !!hasil && n === pilih && !hasil.benar;
@@ -113,7 +105,9 @@ export default function SoalView({
             >
               <span aria-hidden="true" className={`flex size-8 shrink-0 items-center justify-center rounded-[10px] font-label text-label-md ${kotak}`}>{huruf(n)}</span>
               <span className="sr-only">{huruf(n)}.</span>
-              <span lang="ja" className="flex-1 font-jp text-[17px] leading-8"><Furigana text={o} /></span>
+              {lang === "ja"
+                ? <span lang="ja" className="flex-1 font-jp text-[17px] leading-8"><Furigana text={o} /></span>
+                : <span lang="id" className="flex-1 text-body-lg">{o}</span>}
               {menunggu && n === pilih && <Spinner />}
               {benar && <span className="inline-flex shrink-0 items-center gap-gutter-xs font-label text-label-sm"><Icon name="check_circle" className="text-[18px]" /> Benar</span>}
               {salah && <span className="inline-flex shrink-0 items-center gap-gutter-xs font-label text-label-sm"><Icon name="cancel" className="text-[18px]" /> Salah</span>}
@@ -122,6 +116,32 @@ export default function SoalView({
         })}
       </div>
       <p role="status" className="sr-only">{hasil ? (hasil.benar ? "Benar" : "Salah") : ""}</p>
+    </>
+  );
+}
+
+// Tampilan satu soal (tanpa state server): dipakai Latihan, Harian, Simulasi, Coba.
+export default function SoalView({
+  nomor, teks, gambar, opsi, terjemahan, tampilTerjemahan, onToggleTerjemahan, hasil, pilih, disabled, menunggu = false, onPilih,
+}: {
+  nomor?: number;
+  teks: string;
+  gambar?: string | null;
+  opsi: string[];
+  terjemahan?: Terjemahan | null;
+  tampilTerjemahan: boolean;
+  onToggleTerjemahan: () => void;
+  hasil: HasilView | null;
+  pilih: number | null;
+  disabled: boolean;
+  menunggu?: boolean;
+  onPilih: (n: number) => void;
+}) {
+  return (
+    <>
+      <KertasSoal nomor={nomor} teks={teks} gambar={gambar} terjemahan={terjemahan} tampilTerjemahan={tampilTerjemahan} onToggleTerjemahan={onToggleTerjemahan} />
+
+      <DaftarOpsi opsi={opsi} hasil={hasil} pilih={pilih} disabled={disabled} menunggu={menunggu} onPilih={onPilih} />
     </>
   );
 }
