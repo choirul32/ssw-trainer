@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
-import webpush from "web-push";
+import { sendNotification, setVapidDetails } from "web-push"; // v4: hanya named export (tipe v3 tidak memperingatkan)
 
 // Dipanggil pg_cron Supabase tiap jam (migrasi 0029). Kirim pengingat ke siswa yang jamnya cocok dan targetnya belum tercapai.
 export async function GET(req: Request) {
@@ -8,7 +8,7 @@ export async function GET(req: Request) {
   if (!rahasia || req.headers.get("authorization") !== `Bearer ${rahasia}`) return new Response("forbidden", { status: 403 });
   const { NEXT_PUBLIC_SUPABASE_URL: url, SUPABASE_SERVICE_ROLE_KEY: key, NEXT_PUBLIC_VAPID_PUBLIC_KEY: pub, VAPID_PRIVATE_KEY: priv } = process.env;
   if (!url || !key || !pub || !priv) return new Response("env belum lengkap", { status: 500 });
-  webpush.setVapidDetails("mailto:admin@ssw-trainer.vercel.app", pub, priv);
+  setVapidDetails("mailto:admin@ssw-trainer.vercel.app", pub, priv);
   const db = createClient(url, key, { auth: { persistSession: false } });
   const jam = Number(new Date().toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: "Asia/Jakarta" })) % 24;
   const { data, error } = await db.rpc("pengingat_tertunda", { p_jam: jam });
@@ -22,7 +22,7 @@ export async function GET(req: Request) {
       url: "/app",
     });
     try {
-      await webpush.sendNotification({ endpoint: r.endpoint, keys: { p256dh: r.p256dh, auth: r.auth } }, isi, { TTL: 3600 });
+      await sendNotification({ endpoint: r.endpoint, keys: { p256dh: r.p256dh, auth: r.auth } }, isi, { TTL: 3600 });
       terkirim++;
     } catch (e) {
       const kode = (e as { statusCode?: number }).statusCode;

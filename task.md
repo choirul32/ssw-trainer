@@ -66,6 +66,12 @@ Selesai dipindah ke arsip 2026-12-17: X.23 arah kartu, item 4-5, PWA/APK (item 1
         - [x] 2026-12-23 uji akhir siswa (dev, 360 px, terang, akun akhir.uji sementara di produksi atas izin user, SUDAH dihapus): login salah lalu benar, ganti password wajib (halaman lain tertahan, password lama ditolak sesudahnya), simulasi Paket 3 (ganti jawaban, muat ulang, lompat nomor, konfirmasi nomor kosong, skor 2/12 = attempts.skor, muat ulang hasil), kartu balik + 3 arah pilihan ganda, target harian, progres, keluar. Tanpa overflow-x, target sentuh >= 32 px, tanpa error konsol.
         - NEXT (user): uji /admin dengan akun admin asli: cari siswa + buat akun + reset password, review (Setujui, Tarik paket minta konfirmasi), laporan membuka soalnya, impor (Periksa lalu Impor). Lalu saklar pengingat dan kartu/suara di HP.
 
+19. [~] 2026-12-23 ketahanan + keamanan (uji: build produksi lokal, Chrome headless 360 px; landing, login, coba):
+    - [x] Header keamanan (CSP, HSTS, dll. di `next.config.ts`) tanpa pelanggaran CSP; halaman galat `src/app/error.tsx` (kode galat untuk admin). Bila nanti ada video/analitik pihak ketiga, tambahkan asalnya ke CSP.
+    - [x] Bug: Nunito + Noto Sans JP tidak pernah terpakai (variabel font di body, token di :root) -> dipindah ke html. Uji 360 px sebelum ini memakai font sistem. BELUM dilihat ulang dengan font baru: layar setelah login + admin.
+    - [x] Bug: rute pengingat pasti gagal (web-push 4 tanpa default export) -> named import. Uji rute dengan DB + server push palsu lolos; kiriman ke HP sungguhan BELUM.
+    - NEXT: lihat ulang layar siswa/admin dengan font baru di 360 px; font Jepang /coba 386 KB pada muat pertama (A11.05).
+
 Urutan boleh diubah; tanya user bila ragu.
 
 - Belum: review terjemahan AI, uji kartu di HP sungguhan (TTS Android/iOS, flip, pesan tanpa suara ja), diagram di simulasi/coba/harian (komponen sama, soal-view.tsx).

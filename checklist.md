@@ -182,7 +182,7 @@ Sumber kebenaran tunggal. Diperbarui 2026-12-12. Gerbang: `docs/app-profile.md`.
 | --- | --- | --- | --- | --- | --- |
 | A11.01 | Routing | P0 | DONE | M1 | |
 | A11.02 | Loading skeleton | P2 | DONE | M2 | |
-| A11.03 | Error boundary | P1 | TODO | M2 | |
+| A11.03 | Error boundary | P1 | DONE | M2 | src/app/error.tsx (2026-12-23) |
 | A11.04 | SEO landing + halaman coba gratis | P1 | TODO | M5 | G-PUBLIC (asumsi) |
 | A11.05 | Halaman ringan di 3G: JS awal kecil, font Jepang di-subset | P0 | TODO | M4 | HP murah, kuota terbatas |
 | A11.06 | PWA: manifest, service worker, ikon, installable | P0 | DONE | M3 | Syarat TWA |
@@ -271,8 +271,8 @@ N/A (G-REALTIME dan G-OFFLINE: tidak)
 | --- | --- | --- | --- | --- | --- |
 | A20.01 | Threat model: pencurian bank soal, berbagi akun, bocor data siswa | P1 | TODO | M0 | |
 | A20.02 | OWASP Top 10 dicek | P0 | TODO | M4 | |
-| A20.03 | HTTPS dan HSTS | P0 | TODO | M5 | |
-| A20.04 | Header keamanan (CSP dan lainnya) | P1 | TODO | M4 | |
+| A20.03 | HTTPS dan HSTS | P0 | DONE | M5 | HSTS 1 tahun di next.config.ts, HTTPS dari Vercel (2026-12-23) |
+| A20.04 | Header keamanan (CSP dan lainnya) | P1 | DONE | M4 | next.config.ts (2026-12-23); script masih unsafe-inline (tanpa nonce) |
 | A20.05 | RLS di setiap tabel; service key tidak di klien | P0 | DONE | M1 | Bila Supabase dipakai |
 | A20.06 | Uji: siswa tanpa akses tidak bisa mengambil soal/kunci/video berbayar lewat API | P0 | DONE | M4 | |
 | A20.07 | Pemindaian dependency | P2 | TODO | M4 | |

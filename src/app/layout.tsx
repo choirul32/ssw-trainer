@@ -25,13 +25,14 @@ export const viewport: Viewport = {
 // Pasang tema sebelum render pertama (hindari kedip): pilihan tersimpan, kalau belum ada ikut perangkat.
 const THEME_INIT = `try{var t=localStorage.getItem("ssw-theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}try{if(localStorage.getItem("ssw-furigana")==="off")document.documentElement.classList.add("no-furigana")}catch(e){}`;
 
+// Variabel font harus di <html>: token --font-body dll. (globals.css) dihitung di :root.
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" suppressHydrationWarning>
+    <html lang="id" className={`${nunito.variable} ${notoJp.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
       </head>
-      <body className={`${nunito.variable} ${notoJp.variable} bg-light-background font-body text-light-on-surface antialiased dark:bg-dark-background dark:text-dark-on-surface`}>
+      <body className="bg-light-background font-body text-light-on-surface antialiased dark:bg-dark-background dark:text-dark-on-surface">
         {children}
         <SwRegister />
       </body>
