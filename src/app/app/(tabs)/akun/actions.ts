@@ -9,9 +9,11 @@ const batas = (v: FormDataEntryValue | null) => Math.min(200, Math.max(0, Math.r
 export async function simpanTarget(form: FormData) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return;
-  await supabase.from("user_settings").upsert({ user_id: user.id, target_kartu: batas(form.get("kartu")), target_soal: batas(form.get("soal")) });
+  if (!user) return { ok: false };
+  const { error } = await supabase.from("user_settings").upsert({ user_id: user.id, target_kartu: batas(form.get("kartu")), target_soal: batas(form.get("soal")) });
+  if (error) return { ok: false };
   revalidatePath("/app", "layout");
+  return { ok: true };
 }
 
 // Pengingat harian: simpan jam (WIB) + langganan push perangkat ini. jam = null -> matikan.
