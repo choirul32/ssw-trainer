@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SesiBar } from "@/components/sesi";
 import type { Terjemahan } from "@/components/soal-view";
 import { btnPrimary, card, Chip, Icon, Konfeti, muted } from "@/components/ui";
+import { fokusMasuk } from "@/lib/fokus";
 import type { HasilSimulasi } from "../actions";
 import Pembahasan from "./pembahasan";
 
@@ -18,7 +19,7 @@ export default function HasilView({ judul, soal, hasil, terjemahan, kembali }: {
       <SesiBar href={kembali} labelTutup="Kembali ke paket" n={skor} total={soal.length} label="Jawaban benar" />
       <section className={`${card} relative flex flex-col items-center gap-gutter-sm text-center`}>
         <Konfeti />
-        <h1 className={`font-label text-label-sm uppercase tracking-wider ${muted}`}>Hasil simulasi · {judul}</h1>
+        <h1 ref={fokusMasuk} tabIndex={-1} className={`outline-hidden font-label text-label-sm uppercase tracking-wider ${muted}`}>Hasil simulasi · {judul}</h1>
         <p className="font-headline text-[56px] leading-[60px] tabular-nums">
           {skor}<span className={`text-[28px] ${muted}`}>/{soal.length}</span>
         </p>

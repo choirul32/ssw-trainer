@@ -24,8 +24,6 @@ export default function AkhirHarian() {
     return () => { aktif = false; };
   }, []);
 
-  if (memuat) return <p role="status" className={`flex items-center justify-center gap-gutter-sm text-body-md ${muted}`}><Spinner /> Menghitung target hari ini</p>;
-
   const kartu = sisa && !sisa.kartuHabis ? sisa.kartu : 0;
   const lanjut = !sisa ? "Lanjutkan sesi harian" : kartu > 0 ? `Lanjut ${kartu} kartu` : sisa.soal > 0 ? `Lanjut ${sisa.soal} soal` : null;
   const pesan = !sisa
@@ -35,14 +33,17 @@ export default function AkhirHarian() {
       : sisa.kartuHabis ? "Semua kartu dan soal untuk hari ini sudah dikerjakan. Kartu berikutnya muncul besok." : "Target hari ini tercapai. Sampai besok!";
   return (
     <>
-      <p role="status" className={`${card} text-center text-body-md ${muted}`}>{pesan}</p>
+      {/* Satu wadah status untuk dua isi: pembaca layar membacakan pesannya begitu selesai dihitung. */}
+      <div role="status" className={`text-center text-body-md ${muted}`}>
+        {memuat ? <p className="flex items-center justify-center gap-gutter-sm"><Spinner /> Menghitung target hari ini</p> : <p className={card}>{pesan}</p>}
+      </div>
       {/* refresh, bukan Link: alamatnya sama (/app/harian), server memilih bagian berikutnya. */}
-      {lanjut && (
+      {!memuat && lanjut && (
         <button type="button" onClick={() => start(() => router.refresh())} disabled={pending} className={btnPrimary}>
           {pending ? <Spinner /> : <Icon name="play_arrow" className="text-[20px]" />} {lanjut}
         </button>
       )}
-      <Link href="/app" className={lanjut ? btnSecondary : btnPrimary}>Kembali ke beranda</Link>
+      {!memuat && <Link href="/app" className={lanjut ? btnSecondary : btnPrimary}>Kembali ke beranda</Link>}
     </>
   );
 }

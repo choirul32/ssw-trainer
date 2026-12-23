@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { btnSecondary, Icon, inputCls, Spinner } from "@/components/ui";
 import { GagalNote } from "@/components/gagal-note";
 import { PESAN_OFFLINE } from "@/components/pending";
+import { fokusMasuk } from "@/lib/fokus";
 import { laporSoal } from "@/app/app/actions";
 
 const ALASAN = [
@@ -22,20 +23,26 @@ export function LaporSoal({ questionId }: { questionId: string }) {
   const [terkirim, setTerkirim] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
-  // Tombol pembuka hilang saat form muncul: fokus pindah ke judul form.
+  // Tombol pembuka hilang saat form muncul: fokus pindah ke judul form, dan kembali ke tombol saat Batal.
   const judul = useRef<HTMLLegendElement>(null);
-  useEffect(() => { if (buka) judul.current?.focus(); }, [buka]);
+  const tombol = useRef<HTMLButtonElement>(null);
+  const pernahBuka = useRef(false);
+  useEffect(() => {
+    if (buka) judul.current?.focus();
+    else if (pernahBuka.current) tombol.current?.focus();
+    pernahBuka.current = buka;
+  }, [buka]);
 
   if (terkirim)
     return (
-      <p role="status" className={`inline-flex items-center gap-gutter-xs text-body-md`}>
+      <p ref={fokusMasuk} tabIndex={-1} role="status" className="inline-flex items-center gap-gutter-xs text-body-md outline-hidden">
         <Icon name="check_circle" className="text-[18px] text-light-primary dark:text-dark-primary" /> Terima kasih, laporan terkirim ke admin.
       </p>
     );
 
   if (!buka)
     return (
-      <button type="button" onClick={() => setBuka(true)} className={`inline-flex min-h-touch-min items-center gap-gutter-xs self-start rounded-md px-gutter-sm font-label text-label-md`}>
+      <button ref={tombol} type="button" onClick={() => setBuka(true)} className={`inline-flex min-h-touch-min items-center gap-gutter-xs self-start rounded-md px-gutter-sm font-label text-label-md`}>
         <Icon name="flag" className="text-[18px]" /> Laporkan soal
       </button>
     );

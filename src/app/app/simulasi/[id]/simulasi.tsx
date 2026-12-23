@@ -159,7 +159,8 @@ export default function Simulasi({
   const adaSimpan = Object.keys(menyimpan).length > 0;
   const kosong = soal.flatMap((q, n) => (dijawab[q.id] === undefined ? [n + 1] : []));
   const nomorRagu = soal.flatMap((q, n) => (ragu.includes(q.id) ? [n + 1] : []));
-  const tombolGeser = "!w-14 shrink-0 !px-0";
+  const tombolGeser = "!w-14 shrink-0 !px-0 aria-disabled:opacity-60";
+  // aria-disabled, bukan disabled: di soal pertama/terakhir tombolnya tidak kehilangan fokus keyboard.
   return (
     <div className={shell}>
       <header className="sticky top-0 z-10 -mx-page-margin flex min-h-14 items-center gap-gutter-sm border-b-2 border-light-outline-variant bg-light-background px-gutter-sm dark:border-dark-outline-variant dark:bg-dark-background">
@@ -195,9 +196,9 @@ export default function Simulasi({
       </main>
 
       <footer className="sticky bottom-0 z-10 -mx-page-margin -mb-gutter-lg flex gap-gutter-sm border-t-2 border-light-outline-variant bg-light-background px-page-margin pt-gutter-md pb-aman dark:border-dark-outline-variant dark:bg-dark-background">
-        <button type="button" onClick={() => setI(i - 1)} disabled={i === 0} aria-label="Soal sebelumnya" className={`${btnSecondary} ${tombolGeser}`}><Icon name="arrow_back" className="text-[22px]" /></button>
+        <button type="button" onClick={() => setI(Math.max(i - 1, 0))} aria-disabled={i === 0 || undefined} aria-label="Soal sebelumnya" className={`${btnSecondary} ${tombolGeser}`}><Icon name="arrow_back" className="text-[22px]" /></button>
         <button type="button" onClick={() => setLembar("selesai")} disabled={pending} className={btnSecondary}>{pending && <Spinner />}Selesai</button>
-        <button type="button" onClick={() => setI(i + 1)} disabled={i + 1 === soal.length} aria-label="Soal berikutnya" className={`${btnPrimary} ${tombolGeser}`}><Icon name="arrow_forward" className="text-[22px]" /></button>
+        <button type="button" onClick={() => setI(Math.min(i + 1, soal.length - 1))} aria-disabled={i + 1 === soal.length || undefined} aria-label="Soal berikutnya" className={`${btnPrimary} ${tombolGeser}`}><Icon name="arrow_forward" className="text-[22px]" /></button>
       </footer>
 
       <LembarNomor

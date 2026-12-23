@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { Icon, Spinner } from "@/components/ui";
+import { fokusMasuk } from "@/lib/fokus";
 import { Furigana, TeksCampur } from "@/lib/furigana";
 
 export type Terjemahan = { teks: string; opsi: string[] | null };
@@ -20,14 +21,9 @@ export function KertasSoal({ nomor, teks, gambar, urutan, terjemahan, tampilTerj
   onToggleTerjemahan?: () => void;
   aksi?: ReactNode;
 }) {
-  // Soal berganti dan tombol yang tadi ditekan sudah hilang: fokus (dan layar) pindah ke soal baru.
+  // Soal pertama setelah "Mulai" dan tiap soal berganti: fokus (dan layar) pindah ke soal itu.
   const ref = useRef<HTMLElement>(null);
-  const nomorLama = useRef(nomor);
-  useEffect(() => {
-    if (nomorLama.current === nomor) return;
-    nomorLama.current = nomor;
-    if (!document.activeElement || document.activeElement === document.body) ref.current?.focus();
-  }, [nomor]);
+  useEffect(() => fokusMasuk(ref.current), [nomor]);
   return (
     <section ref={ref} tabIndex={-1} aria-label={nomor ? `Soal ${nomor}` : "Pertanyaan"} className="flex flex-col gap-gutter-xs rounded-lg border-2 border-light-outline-variant bg-light-paper outline-hidden px-gutter-lg pt-gutter-sm pb-gutter-md dark:border-dark-outline-variant dark:bg-dark-paper">
       <div className="flex min-h-touch-min items-center justify-between gap-gutter-sm">

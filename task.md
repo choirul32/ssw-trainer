@@ -83,7 +83,8 @@ Selesai dipindah ke arsip 2026-12-17: X.23 arah kartu, item 4-5, PWA/APK (item 1
     - [x] (d) 2026-12-23 latihan paket: urutan soal + opsi diacak per attempt (`src/lib/acak.ts`, dihitung dari id attempt, tanpa migrasi), jadi tetap sama saat dilanjutkan; sesi harian: opsi saja (soalnya sudah diacak server); ulangan soal salah: opsi diacak baru tiap kali. ○/× dan opsi yang menunjuk opsi lain (上記, すべて, AとB, ①) tetap di tempat. `DaftarOpsi` menerima `urutan`; server tetap menerima nomor opsi asli. Sesi lama yang sedang terbuka: soal terjawab ditaruh di depan. Tes acak.test.ts; tsc+eslint lolos; uji Chrome 360 px dengan server tiruan (11 cek): lolos. [x] 2026-12-23 penjelasan 60 soal TG2 di produksi dibaca: tidak ada yang menyebut huruf/posisi opsi (①②③ dan [A][B] menunjuk diagram). BELUM: akun sungguhan.
     - [x] (e) 2026-12-23 simulasi: terjemahan hanya muncul di pembahasan (layar mulai menyebutkannya); tombol "Ragu-ragu" di pojok kertas soal, bendera di lembar nomor, nomornya disebut di konfirmasi Selesai (`simulasi/[id]/ragu.tsx`). Tanda disimpan di perangkat (localStorage, per attempt), jadi tahan muat ulang tapi tidak ikut pindah HP; tanpa migrasi. tsc+eslint lolos; uji Chrome 360 px dengan server tiruan (15 cek, terang/gelap): lolos, tanpa error konsol. BELUM: akun sungguhan.
     - [x] (d2) 2026-12-23 opsi simulasi (benih id attempt) + coba (benih baru tiap halaman dibuka) kini diacak atas keputusan user, karena 26 dari 42 soal pilihan ganda TG2 berkunci opsi pertama (Paket 3: 8 dari 8). ○/× dan opsi bernomor ① tetap di tempat. tsc+eslint+npm test lolos; uji Chrome 360 px /coba 2 sesi x 12 soal: kunci berpindah, skor cocok, tanpa galat konsol. BELUM diuji di browser: simulasi (komponen + cara sama dengan latihan).
-    - NEXT: (1) cek akhir `accessibility` untuk layar baru a-e; (2) user: coba alur di HP dengan akun uji.coba.
+    - [x] (f) 2026-12-23 cek akhir aksesibilitas layar a-e. Axe (WCAG 2.2 AA + best-practice, terang/gelap, 360 px) tanpa pelanggaran; jalur keyboard menemukan 10 titik fokus hilang (Mulai, layar hasil latihan/simulasi/kartu/harian, bagian harian berikutnya, tombol geser di soal pertama/terakhir, Batal lapor), semua diperbaiki lewat `src/lib/fokus.ts` (`fokusMasuk`, dipakai sebagai ref). Status akhir harian kini satu wadah `role=status`; tombol Ragu-ragu aktif diberi garis tepi (tadinya hanya beda warna). tsc+eslint+npm test lolos; uji ulang Chrome dengan server tiruan: lolos, tanpa error konsol. BELUM: TalkBack/VoiceOver, akun sungguhan.
+    - NEXT (user): coba alur di HP dengan akun uji.coba.
     - Skill: tidak perlu pasang baru; `accessibility` untuk cek akhir.
 
 - Izin user 2026-12-23: gambar boleh dibuat lewat Astrocade (MCP) bila memang butuh. Calon: maskot (pengganti ekspor PNG Stitch), ikon PWA, feature graphic Play Store. Cek dulu hak pakai hasilnya di luar Astrocade.
@@ -100,7 +101,7 @@ Urutan boleh diubah; tanya user bila ragu.
 
 | Skill | Kapan | Status |
 | --- | --- | --- |
-| `accessibility` | akhir task UI, sebagai audit | [~] 2026-12-23 audit akhir redesign: axe + keyboard lolos di semua layar (item 18). Belum: pembaca layar sungguhan |
+| `accessibility` | akhir task UI, sebagai audit | [~] 2026-12-23 audit akhir redesign: axe + keyboard lolos di semua layar (item 18). Layar item 20 a-e juga lolos (item 20f). Belum: pembaca layar sungguhan |
 | `design-taste-frontend`, `frontend-design` | awal task yang membangun/redesign UI | [ ] belum tercatat dipakai (design system Stitch sudah diterapkan, commit defb697) |
 | `animation-vocabulary`, `animation-performance` | awal task yang menambah animasi | [ ] belum ada animasi |
 | `clean-architecture` | hanya saat memutuskan batas modul | — sesuai kebutuhan |

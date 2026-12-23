@@ -8,6 +8,7 @@ import { KoneksiLambat, PESAN_OFFLINE } from "@/components/pending";
 import { UmpanBalik } from "@/components/sesi";
 import { DaftarOpsi } from "@/components/soal-view";
 import { btnPrimary, btnSecondary, card, Icon, Konfeti, muted, Spinner } from "@/components/ui";
+import { fokusMasuk } from "@/lib/fokus";
 import { jawabKartu, nilaiKartu, type Arah, type HasilKartu, type Kartu, type Sektor } from "./actions";
 import { Contoh, Istilah, KartuBalik, Pilihan } from "./kartu-bagian";
 
@@ -65,7 +66,7 @@ export default function KartuView({ awal, error: errAwal, balik, arah, sektor, d
     return (
       <Rangka sisa={0} judul={judul}>
         <div className="flex flex-1 flex-col justify-center gap-gutter-lg">
-          <section role="status" className="relative flex flex-col items-center gap-gutter-xs text-center">
+          <section ref={fokusMasuk} tabIndex={-1} aria-label="Hasil kartu" className="outline-hidden relative flex flex-col items-center gap-gutter-xs text-center">
             <Konfeti />
             <p className={`font-label text-label-sm uppercase tracking-wider ${muted}`}>Kartu istilah · selesai</p>
             <p className="font-headline text-[56px] leading-[60px] tabular-nums">

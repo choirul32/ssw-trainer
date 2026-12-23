@@ -6,6 +6,7 @@ import AkhirHarian from "@/components/akhir-harian";
 import { ButirBahas, type Bahas } from "@/components/butir-bahas";
 import type { Terjemahan } from "@/components/soal-view";
 import { btnPrimary, btnSecondary, card, Icon, Konfeti, muted } from "@/components/ui";
+import { fokusMasuk } from "@/lib/fokus";
 import type { Soal } from "./kuis";
 import Ulangan from "./ulangan";
 
@@ -49,7 +50,7 @@ export default function HasilLatihan({ packageId, harian, kembali, tutupLabel, j
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-gutter-lg px-page-margin py-gutter-lg">
       <section className="relative flex flex-col items-center gap-gutter-xs text-center">
         {!sudahUlang && <Konfeti />}
-        <h1 className={`font-label text-label-sm uppercase tracking-wider ${muted}`}>{judul} · selesai</h1>
+        <h1 ref={sudahUlang ? undefined : fokusMasuk} tabIndex={-1} className={`outline-hidden font-label text-label-sm uppercase tracking-wider ${muted}`}>{judul} · selesai</h1>
         <p className="font-headline text-[56px] leading-[60px] tabular-nums">
           {skor}<span className={`text-[28px] ${muted}`}>/{soal.length}</span>
         </p>
@@ -57,7 +58,7 @@ export default function HasilLatihan({ packageId, harian, kembali, tutupLabel, j
       </section>
       {sudahUlang && (
         // Tombol yang tadi ditekan sudah hilang: fokus pindah ke hasil ulangan.
-        <p ref={(el) => el?.focus()} tabIndex={-1} className={`${card} text-body-md outline-hidden`}>
+        <p ref={fokusMasuk} tabIndex={-1} className={`${card} text-body-md outline-hidden`}>
           {butir.length ? `Masih ada ${butir.length} soal yang belum benar.` : "Semua soal yang tadi salah sudah kamu jawab benar."} Skor latihan tetap {skor}/{soal.length}.
         </p>
       )}
