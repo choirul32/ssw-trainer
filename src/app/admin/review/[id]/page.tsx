@@ -25,7 +25,7 @@ function KartuSoal({ s }: { s: Soal }) {
         {s.terj_teks ? <p className={muted}>{s.terj_teks}</p> : <Chip tone="warn">Belum ada terjemahan</Chip>}
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {s.gambar_url && <img src={s.gambar_url} alt="Gambar soal" className="w-full max-w-sm rounded-md bg-white" />}
+      {s.gambar_url && <img src={s.gambar_url} alt="Gambar soal" loading="lazy" className="aspect-[4/3] w-full max-w-sm object-contain rounded-md bg-white" />}
       <ol className="flex flex-col gap-gutter-xs">
         {s.opsi.map((o, i) => (
           <li
@@ -50,6 +50,8 @@ function KartuSoal({ s }: { s: Soal }) {
     </article>
   );
 }
+
+export const metadata = { title: "Review paket" };
 
 export default async function ReviewPaket({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saring?: string }> }) {
   const { id } = await params;

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "@/components/ui";
 
@@ -36,45 +36,62 @@ export function SesiBar({ href, labelTutup, onTutup, n, total, label }: {
   );
 }
 
-// Lembar bawah (dialog): ketuk latar atau Esc = tutup.
-export function Lembar({ buka, onTutup, judul, children }: { buka: boolean; onTutup: () => void; judul: string; children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!buka) return;
-    ref.current?.querySelector<HTMLElement>("button, a, input, textarea")?.focus();
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && onTutup();
-    addEventListener("keydown", esc);
-    return () => removeEventListener("keydown", esc);
-  }, [buka, onTutup]);
-  if (!buka) return null;
+type PropsLembar = { onTutup: () => void; judul: string; children: ReactNode };
+
+// Lembar bawah: ketuk latar atau Esc = tutup.
+export function Lembar({ buka, ...p }: PropsLembar & { buka: boolean }) {
+  return buka ? <IsiLembar {...p} /> : null;
+}
+
+// <dialog> modal bawaan browser: fokus terkurung di lembar dan halaman di belakangnya nonaktif.
+function IsiLembar({ onTutup, judul, children }: PropsLembar) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const judulRef = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => {
+    const d = ref.current!;
+    const asal = document.activeElement as HTMLElement | null;
+    d.showModal();
+    // Fokus ke judul, bukan isian pertama: keyboard HP tidak langsung menutupi lembar.
+    judulRef.current?.focus();
+    return () => {
+      d.close();
+      asal?.focus({ preventScroll: true });
+    };
+  }, []);
   // Portal ke body: induk ber-transform (animasi muncul) membuat `fixed` relatif ke induk itu.
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/45" onClick={(e) => e.target === e.currentTarget && onTutup()}>
-      <div
-        ref={ref}
-        role="dialog" aria-modal="true" aria-label={judul}
-        className="flex max-h-[88dvh] w-full max-w-md animate-naik flex-col gap-gutter-md overflow-y-auto rounded-t-[24px] bg-light-surface-container-lowest px-page-margin pt-gutter-sm pb-gutter-lg dark:bg-dark-surface-container-lowest"
-      >
+    <dialog
+      ref={ref}
+      aria-label={judul}
+      onCancel={(e) => { if (e.target === e.currentTarget) { e.preventDefault(); onTutup(); } }}
+      onClose={(e) => { if (e.target === e.currentTarget && !e.currentTarget.open) onTutup(); }}
+      onClick={(e) => e.target === e.currentTarget && onTutup()}
+      className="fixed inset-0 m-0 flex h-dvh max-h-none w-full max-w-none items-end justify-center bg-black/45 text-light-on-surface backdrop:bg-transparent dark:text-dark-on-surface"
+    >
+      <div className="flex max-h-[88dvh] w-full max-w-md animate-naik flex-col gap-gutter-md overflow-y-auto overscroll-contain rounded-t-[24px] bg-light-surface-container-lowest px-page-margin pt-gutter-sm pb-aman dark:bg-dark-surface-container-lowest">
         <span aria-hidden="true" className="h-1 w-10 self-center rounded-full bg-light-outline-shade dark:bg-dark-outline" />
-        <h2 className="font-headline text-headline-md">{judul}</h2>
+        <h2 ref={judulRef} tabIndex={-1} className="font-headline text-headline-md outline-hidden">{judul}</h2>
         {children}
       </div>
-    </div>,
+    </dialog>,
     document.body,
   );
 }
 
-// Panel umpan balik di bawah layar setelah menjawab (latihan, harian, coba).
+// Panel umpan balik di bawah layar setelah menjawab (latihan, harian, coba, kartu).
 export function UmpanBalik({ benar, children }: { benar: boolean; children: ReactNode }) {
+  // Fokus pindah ke hasil: pembaca layar membacakannya, Tab berikutnya sampai ke tombol Lanjut.
+  const ref = useRef<HTMLParagraphElement>(null);
+  useEffect(() => ref.current?.focus({ preventScroll: true }), []);
   const warna = benar
     ? "border-light-success bg-light-success-container text-light-on-success-container dark:border-dark-success dark:bg-dark-success-container dark:text-dark-on-success-container"
     : "border-light-error bg-light-error-container text-light-on-error-container dark:border-dark-error dark:bg-dark-error-container dark:text-dark-on-error-container";
   return (
-    <div className={`sticky bottom-0 z-10 -mx-page-margin flex max-h-[70dvh] animate-naik flex-col gap-gutter-sm overflow-y-auto border-t-2 px-page-margin pt-gutter-md pb-gutter-lg ${warna}`}>
-      <p className="inline-flex items-center gap-gutter-xs font-title text-title-lg">
+    <section aria-label="Hasil jawaban" className={`sticky bottom-0 z-10 -mx-page-margin flex max-h-[70dvh] animate-naik flex-col gap-gutter-sm overflow-y-auto overscroll-contain border-t-2 px-page-margin pt-gutter-md pb-aman ${warna}`}>
+      <p ref={ref} tabIndex={-1} className="inline-flex items-center gap-gutter-xs font-title text-title-lg outline-hidden">
         <Icon name={benar ? "check_circle" : "cancel"} className="text-[22px]" /> {benar ? "Benar!" : "Belum tepat"}
       </p>
       {children}
-    </div>
+    </section>
   );
 }

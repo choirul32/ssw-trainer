@@ -95,20 +95,21 @@ export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/pa
 
   if (soal.length === 0)
     return (
-      <div className={shell}>
+      <main className={shell}>
         <SesiBar href={kembali} labelTutup={tutupLabel} n={0} total={0} label="Kemajuan soal" />
+        <h1 className="font-headline text-headline-md">{judul}</h1>
         <p className={`text-body-md ${redup}`}>Paket ini belum punya soal.</p>
-      </div>
+      </main>
     );
 
   if (skor !== null) {
     const persen = Math.round((skor / soal.length) * 100);
     const siapSimulasi = !harian && packageId && persen >= 80;
     return (
-      <div className={`${shell} justify-center pt-gutter-lg`}>
+      <main className={`${shell} justify-center pt-gutter-lg`}>
         <section className="relative flex flex-col items-center gap-gutter-xs text-center">
           <Konfeti />
-          <p className={`font-label text-label-sm uppercase tracking-wider ${redup}`}>{judul} · selesai</p>
+          <h1 className={`font-label text-label-sm uppercase tracking-wider ${redup}`}>{judul} · selesai</h1>
           <p className="font-headline text-[56px] leading-[60px] tabular-nums">
             {skor}<span className={`text-[28px] ${redup}`}>/{soal.length}</span>
           </p>
@@ -125,13 +126,13 @@ export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/pa
           <p className={`${card} text-body-md ${redup}`}>Ulangi latihan sampai 80% ke atas, lalu coba simulasinya.</p>
         )}
         <Link href={kembali} className={siapSimulasi ? btnSecondary : btnPrimary}>{tutupLabel}</Link>
-      </div>
+      </main>
     );
   }
 
   if (!attempt)
     return (
-      <div className={shell}>
+      <main className={shell}>
         <SesiBar href={kembali} labelTutup={tutupLabel} n={0} total={soal.length} label="Kemajuan soal" />
         <section className={`${card} flex flex-col gap-gutter-sm`}>
           <h1 className="font-headline text-headline-md">{judul}</h1>
@@ -142,7 +143,7 @@ export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/pa
         <button onClick={mulai} disabled={pending} className={btnPrimary}>
           {pending ? <Spinner /> : <Icon name="play_arrow" className="text-[20px]" />} Mulai
         </button>
-      </div>
+      </main>
     );
 
   const s = soal[i];
@@ -152,6 +153,7 @@ export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/pa
       <SesiBar href={kembali} labelTutup="Berhenti" onTutup={() => setBerhenti(true)} n={terjawab} total={soal.length} label={`Kemajuan ${judul}`} />
 
       <main className="flex flex-1 flex-col gap-gutter-md">
+        <h1 className="sr-only">{judul}</h1>
         <SoalView
           nomor={i + 1}
           teks={s.teks_ja}

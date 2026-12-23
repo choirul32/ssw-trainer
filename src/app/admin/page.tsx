@@ -17,6 +17,8 @@ function status(sampai: string | null): Pick<BarisSiswa, "aktif" | "status" | "t
   return { aktif: true, status: `Aktif s/d ${tgl(sampai)}`, tone: "ok" };
 }
 
+export const metadata = { title: "Admin" };
+
 export default async function Admin() {
   const supabase = await khususAdmin();
   const [{ data, error }, { data: paket }, { data: laporan }] = await Promise.all([

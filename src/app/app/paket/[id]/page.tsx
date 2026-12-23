@@ -4,6 +4,8 @@ import { createClient } from "@/lib/supabase/server";
 import { btnPrimary, btnSecondary, card, cardTap, Chip, Icon, muted, Screen } from "@/components/ui";
 import { HARGA, MASA_AKTIF, waAdmin } from "@/lib/harga";
 
+export const metadata = { title: "Detail paket" };
+
 // Detail paket: pilih Latihan (belajar) atau Simulasi (ukur diri), tiap mode dengan satu kalimat "kapan dipakai".
 export default async function PaketDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -54,7 +56,7 @@ export default async function PaketDetail({ params }: { params: Promise<{ id: st
       ) : n === 0 ? (
         <p className={`text-body-md ${muted}`}>Paket ini belum punya soal.</p>
       ) : (
-        <main className="flex flex-col gap-gutter-md">
+        <div className="flex flex-col gap-gutter-md">
           <div className="flex flex-col gap-gutter-sm">
             <p className={`text-body-md ${muted}`}>{n} soal{paket.gratis ? " · Gratis" : ""}</p>
             {persen !== null && (
@@ -91,7 +93,7 @@ export default async function PaketDetail({ params }: { params: Promise<{ id: st
             </span>
             {siapSim && <span className={`${btnPrimary} mt-gutter-xs`}><Icon name="timer" className="text-[20px]" /> Mulai simulasi</span>}
           </Link>
-        </main>
+        </div>
       )}
     </Screen>
   );

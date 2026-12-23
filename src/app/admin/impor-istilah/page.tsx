@@ -3,6 +3,8 @@ import { FormImpor } from "../form-impor";
 import { khususAdmin } from "../penjaga";
 import { imporIstilah } from "./actions";
 
+export const metadata = { title: "Impor istilah" };
+
 export default async function ImporIstilah() {
   await khususAdmin();
   return (

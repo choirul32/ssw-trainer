@@ -28,10 +28,11 @@ export default function Coba({ soal, terjemahan }: { soal: Soal[]; terjemahan: R
 
   if (soal.length === 0)
     return (
-      <div className={shell}>
+      <main className={shell}>
         <SesiBar href="/" labelTutup="Keluar dari coba" n={0} total={0} label="Kemajuan coba" />
-        <p className={`text-body-md ${redup}`}>Soal coba gratis belum tersedia.</p>
-      </div>
+        <h1 className="font-headline text-headline-md">Coba soal gratis</h1>
+        <p className={`text-body-md ${redup}`}>Soal belum tersedia.</p>
+      </main>
     );
 
   if (selesai) {
@@ -95,6 +96,7 @@ export default function Coba({ soal, terjemahan }: { soal: Soal[]; terjemahan: R
       <SesiBar href="/" labelTutup="Keluar dari coba" n={i + (hasil ? 1 : 0)} total={soal.length} label="Kemajuan coba" />
 
       <main className="flex flex-1 flex-col gap-gutter-md">
+        <h1 className="sr-only">Coba soal gratis</h1>
         <div><Chip>Mode coba · jawaban tidak disimpan</Chip></div>
         <SoalView
           nomor={i + 1}

@@ -38,7 +38,7 @@ function Kelola({ s }: { s: BarisSiswa }) {
       <div className={`flex flex-col gap-gutter-md ${garis}`}>
         <FormAksi aksi={resetPassword} nilai={id} tombol="Ganti password" tampilOk>
           <label className={labelCls}>Password baru (min. 8)
-            <input name="password" minLength={8} required autoCapitalize="none" autoComplete="new-password" className={inputCls} />
+            <input name="password" minLength={8} required autoCapitalize="none" spellCheck={false} autoComplete="new-password" className={inputCls} />
           </label>
         </FormAksi>
         <FormAksi aksi={resetPerangkat} nilai={id} tombol="Keluarkan dari perangkat" menunggu="Mengeluarkan…" tampilOk />
@@ -67,10 +67,10 @@ export function DaftarSiswa({ siswa }: { siswa: BarisSiswa[] }) {
   return (
     <>
       {siswa.length > 5 && (
-        <input type="search" value={cari} onChange={(e) => setCari(e.target.value)} aria-label="Cari siswa" placeholder="Cari nama, username, No WA" className={inputCls} />
+        <input type="search" value={cari} onChange={(e) => setCari(e.target.value)} aria-label="Cari siswa" placeholder="Cari nama, username, No WA…" className={inputCls} />
       )}
       {tampil.length === 0 ? (
-        <p role="status" className={`text-body-md ${muted}`}>{q ? `Tidak ada siswa yang cocok dengan "${cari.trim()}".` : "Belum ada siswa."}</p>
+        <p role="status" className={`text-body-md ${muted}`}>{q ? `Tidak ada siswa yang cocok dengan “${cari.trim()}”.` : "Belum ada siswa."}</p>
       ) : (
         <ul className="flex flex-col divide-y-2 divide-light-outline-variant overflow-hidden rounded-lg border-2 border-light-outline-variant bg-light-surface-container-lowest dark:divide-dark-outline-variant dark:border-dark-outline-variant dark:bg-dark-surface-container-lowest">
           {tampil.map((s) => (

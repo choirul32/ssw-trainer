@@ -17,10 +17,10 @@ function Isi({ onTutup, onLagi }: { onTutup: () => void; onLagi: () => void }) {
         <input name="nama" required readOnly={jadi} autoComplete="off" className={inputCls} />
       </label>
       <label className={labelCls}>Username / No WA untuk login
-        <input name="username" required readOnly={jadi} minLength={3} autoCapitalize="none" autoComplete="off" className={inputCls} />
+        <input name="username" required readOnly={jadi} minLength={3} autoCapitalize="none" spellCheck={false} autoComplete="off" className={inputCls} />
       </label>
       <label className={labelCls}>Password awal (min. 8)
-        <input name="password" required readOnly={jadi} minLength={8} autoCapitalize="none" autoComplete="new-password" className={inputCls} />
+        <input name="password" required readOnly={jadi} minLength={8} autoCapitalize="none" spellCheck={false} autoComplete="new-password" className={inputCls} />
       </label>
       <label className={labelCls}>No WA (opsional)
         <input name="no_wa" type="tel" inputMode="tel" readOnly={jadi} placeholder="62812…" autoComplete="off" className={inputCls} />

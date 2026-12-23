@@ -16,8 +16,8 @@ export function Saklar({ judul, ket, on, disabled, onChange }: { judul: string; 
         type="button" role="switch" aria-checked={on} aria-label={judul} disabled={disabled} onClick={() => onChange(!on)}
         className="inline-flex min-h-11 shrink-0 items-center rounded-full disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
       >
-        <span className={`relative h-8 w-14 rounded-full transition-colors duration-150 ${on ? "bg-light-primary dark:bg-dark-primary" : "bg-light-outline-shade dark:bg-dark-surface-container-high"}`}>
-          <span className={`absolute left-1 top-1 size-6 rounded-full bg-white shadow transition-transform duration-150 ${on ? "translate-x-6" : ""}`} />
+        <span className={`relative h-8 w-14 rounded-full transition-colors duration-150 ${on ? "bg-light-primary dark:bg-dark-primary" : "bg-light-outline dark:bg-dark-outline"}`}>
+          <span className={`absolute left-1 top-1 size-6 rounded-full bg-white shadow transition-transform duration-150 ${on ? "translate-x-6 dark:bg-dark-on-primary" : ""}`} />
         </span>
       </button>
     </div>

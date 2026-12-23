@@ -88,7 +88,7 @@
   --color-leaf: #7BC96F;
 
   --animate-tumbuh: tumbuh 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
-  --animate-goyang: goyang 3.6s ease-in-out infinite;
+  --animate-goyang: goyang 3.6s ease-in-out 1;
   --animate-terbit: terbit 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   --animate-muncul: muncul 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   --animate-pantul: pantul 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) both;
@@ -140,6 +140,23 @@ body {
   background: var(--color-dark-background);
   color: var(--color-dark-on-surface);
 }
+
+/* Bawaan browser (select, scrollbar) ikut tema; fokus keyboard tidak tertutup bar lengket atas/bawah. */
+html { color-scheme: light; scroll-padding: 72px 0 112px; }
+html.dark { color-scheme: dark; }
+html:has(dialog[open]) { overflow: hidden; }
+
+@layer base {
+  :focus-visible { outline: 3px solid var(--color-light-primary); outline-offset: 2px; }
+  .dark :focus-visible { outline-color: var(--color-dark-primary); }
+  a, button, summary, label, input, select, textarea { touch-action: manipulation; }
+  h1, h2, h3 { text-wrap: balance; }
+  ::placeholder { color: var(--color-light-on-surface-variant); opacity: 1; }
+  .dark ::placeholder { color: var(--color-dark-on-surface-variant); }
+}
+
+/* Jarak bawah + area aman (garis home iPhone, bilah gestur Android). */
+@utility pb-aman { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
 
 /* nowrap: Chrome bisa memotong satu kata ber-furigana di tengah (特|別教育) saat ganti baris. */
 ruby { ruby-align: center; white-space: nowrap; }

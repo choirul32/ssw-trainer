@@ -4,6 +4,8 @@ import { FormImpor } from "../form-impor";
 import { khususAdmin } from "../penjaga";
 import { imporSoal } from "./actions";
 
+export const metadata = { title: "Impor soal" };
+
 export default async function Impor() {
   await khususAdmin();
   return (

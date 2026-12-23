@@ -9,6 +9,8 @@ type Ringkas = { kartu: number; soal: number; target_kartu: number; target_soal:
 type Paket = { id: string; judul: string; questions: { count: number }[] };
 type Langkah = { tahap: 1 | 2 | 3; judul: string; info: string; href: string; persen?: number };
 
+export const metadata = { title: "Hari ini" };
+
 export default async function HariIni() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -88,9 +90,9 @@ export default async function HariIni() {
         className="flex animate-muncul flex-col gap-gutter-md rounded-xl bg-light-primary p-gutter-lg text-light-on-primary shadow-[0_4px_0_var(--color-light-primary-shade)] dark:bg-dark-primary dark:text-dark-on-primary dark:shadow-[0_4px_0_var(--color-dark-primary-shade)]"
       >
         <div className="flex flex-col gap-gutter-xs">
-          <span className="font-label text-label-sm uppercase tracking-wide opacity-80">Langkah berikutnya</span>
+          <span className="font-label text-label-sm uppercase tracking-wide">Langkah berikutnya</span>
           <h2 id="langkah-judul" className="font-headline text-headline-md">{langkah?.judul ?? "Semua langkah beres"}</h2>
-          <p className="text-body-md tabular-nums opacity-90">{langkah?.info ?? "Target harian tercapai dan paket sudah dikerjakan. Ulangi lewat Kartu atau Paket."}</p>
+          <p className="text-body-md tabular-nums">{langkah?.info ?? "Target harian tercapai dan paket sudah dikerjakan. Ulangi lewat Kartu atau Paket."}</p>
         </div>
         {langkah?.persen !== undefined && (
           <div className="h-2 overflow-hidden rounded-full bg-white/25 dark:bg-black/20" role="progressbar" aria-label="Kemajuan langkah ini" aria-valuenow={Math.round(langkah.persen)} aria-valuemin={0} aria-valuemax={100}>
@@ -99,7 +101,7 @@ export default async function HariIni() {
         )}
         <Link
           href={langkah?.href ?? "/app/kartu"}
-          className="inline-flex min-h-touch-min w-full items-center justify-center gap-gutter-sm rounded-md bg-light-on-primary px-gutter-lg py-gutter-md font-label text-label-lg text-light-primary shadow-[0_4px_0_rgba(0,0,0,.18)] transition-all duration-150 active:translate-y-[2px] active:shadow-[0_2px_0_rgba(0,0,0,.18)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white dark:bg-dark-on-primary dark:text-dark-on-primary-container"
+          className="inline-flex min-h-touch-min w-full items-center justify-center gap-gutter-sm rounded-md bg-light-on-primary px-gutter-lg py-gutter-md font-label text-label-lg text-light-primary shadow-[0_4px_0_rgba(0,0,0,.18)] transition duration-150 active:translate-y-[2px] active:shadow-[0_2px_0_rgba(0,0,0,.18)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white dark:focus-visible:outline-dark-on-primary dark:bg-dark-on-primary dark:text-dark-on-primary-container"
         >
           <Icon name="play_arrow" className="text-[20px]" /> {langkah ? "Lanjutkan" : "Buka kartu istilah"}
         </Link>

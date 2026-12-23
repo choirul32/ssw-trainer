@@ -8,6 +8,8 @@ import Pengaturan from "./pengaturan";
 import Pengingat from "./pengingat";
 import Target from "./target";
 
+export const metadata = { title: "Akun" };
+
 export default async function Akun() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();

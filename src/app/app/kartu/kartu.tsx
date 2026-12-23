@@ -16,7 +16,7 @@ const LABEL_OPSI: Record<Arah, string> = { kanji_arti: "Pilihan arti", arti_kanj
 
 function Rangka({ sisa, children }: { sisa: number; children: ReactNode }) {
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-md px-page-margin pb-gutter-lg">
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-md px-page-margin pb-gutter-lg">
       <header className="sticky top-0 z-20 -mx-page-margin flex min-h-14 items-center gap-gutter-xs border-b-2 border-light-outline-variant bg-light-background px-gutter-sm dark:border-dark-outline-variant dark:bg-dark-background">
         <Link href="/app" aria-label="Kembali ke beranda" className={`inline-flex size-11 shrink-0 items-center justify-center rounded-md text-[22px] ${muted} hover:bg-light-surface-container dark:hover:bg-dark-surface-container`}>
           <Icon name="arrow_back" />
@@ -25,7 +25,7 @@ function Rangka({ sisa, children }: { sisa: number; children: ReactNode }) {
         {sisa > 0 && <span className={`pr-gutter-sm font-label text-label-md tabular-nums ${muted}`}>{sisa} kartu lagi</span>}
       </header>
       {children}
-    </div>
+    </main>
   );
 }
 
@@ -132,12 +132,12 @@ export default function KartuView({ awal, error: errAwal, balik, arah, sektor, d
     return (
       <Rangka sisa={awal.length - i}>
         {pilihan}
-        <main className="flex flex-1 flex-col gap-gutter-md">
+        <div className="flex flex-1 flex-col gap-gutter-md">
           <KartuBalik key={k.term_id} k={k} terbuka={terbuka} onBalik={() => setTerbuka(true)} fokus={i > 0} />
           <GagalNote error={error} onUlang={ulang} />
           <KoneksiLambat aktif={pending} />
-        </main>
-        <footer className="sticky bottom-0 z-10 -mx-page-margin -mb-gutter-lg grid grid-cols-2 gap-gutter-sm border-t-2 border-light-outline-variant bg-light-background px-page-margin pt-gutter-md pb-gutter-lg dark:border-dark-outline-variant dark:bg-dark-background">
+        </div>
+        <footer className="sticky bottom-0 z-10 -mx-page-margin -mb-gutter-lg grid grid-cols-2 gap-gutter-sm border-t-2 border-light-outline-variant bg-light-background px-page-margin pt-gutter-md pb-aman dark:border-dark-outline-variant dark:bg-dark-background">
           <button type="button" onClick={() => nilai(false)} disabled={!terbuka || pending} className={btnSecondary}>
             {nilaiPending === false && <Spinner />}Belum hafal
           </button>
@@ -151,7 +151,7 @@ export default function KartuView({ awal, error: errAwal, balik, arah, sektor, d
   return (
     <Rangka sisa={awal.length - i}>
       {pilihan}
-      <main className="flex flex-1 flex-col gap-gutter-md">
+      <div className="flex flex-1 flex-col gap-gutter-md">
         <section aria-label="Istilah" className="flex min-h-40 flex-col items-center justify-center gap-gutter-xs rounded-lg border-2 border-light-outline-variant bg-light-paper p-gutter-lg dark:border-dark-outline-variant dark:bg-dark-paper">
           {k.baru && <span className={`font-label text-label-sm ${muted}`}>Kartu baru</span>}
           <Istilah k={k} samarkan={arah === "kanji_furigana" && !hasil} />
@@ -169,7 +169,7 @@ export default function KartuView({ awal, error: errAwal, balik, arah, sektor, d
         />
         <GagalNote error={error} onUlang={ulang} />
         <KoneksiLambat aktif={pending} />
-      </main>
+      </div>
       {hasil && (
         <UmpanBalik benar={hasil.benar}>
           {!hasil.benar && (

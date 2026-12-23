@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useTransition } from "react";
-import { btnSecondary, Icon, inputCls, muted, Spinner } from "@/components/ui";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { btnSecondary, Icon, inputCls, Spinner } from "@/components/ui";
 import { GagalNote } from "@/components/gagal-note";
 import { PESAN_OFFLINE } from "@/components/pending";
 import { laporSoal } from "@/app/app/actions";
@@ -22,17 +22,20 @@ export function LaporSoal({ questionId }: { questionId: string }) {
   const [terkirim, setTerkirim] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
+  // Tombol pembuka hilang saat form muncul: fokus pindah ke judul form.
+  const judul = useRef<HTMLLegendElement>(null);
+  useEffect(() => { if (buka) judul.current?.focus(); }, [buka]);
 
   if (terkirim)
     return (
-      <p role="status" className={`inline-flex items-center gap-gutter-xs text-body-md ${muted}`}>
+      <p role="status" className={`inline-flex items-center gap-gutter-xs text-body-md`}>
         <Icon name="check_circle" className="text-[18px] text-light-primary dark:text-dark-primary" /> Terima kasih, laporan terkirim ke admin.
       </p>
     );
 
   if (!buka)
     return (
-      <button type="button" onClick={() => setBuka(true)} className={`inline-flex min-h-touch-min items-center gap-gutter-xs self-start rounded-md px-gutter-sm font-label text-label-md ${muted}`}>
+      <button type="button" onClick={() => setBuka(true)} className={`inline-flex min-h-touch-min items-center gap-gutter-xs self-start rounded-md px-gutter-sm font-label text-label-md`}>
         <Icon name="flag" className="text-[18px]" /> Laporkan soal
       </button>
     );
@@ -51,7 +54,7 @@ export function LaporSoal({ questionId }: { questionId: string }) {
 
   return (
     <fieldset className="flex flex-col gap-gutter-sm rounded-md border-2 border-light-outline-variant p-gutter-md dark:border-dark-outline-variant">
-      <legend className="px-gutter-xs font-label text-label-md">Apa yang salah?</legend>
+      <legend ref={judul} tabIndex={-1} className="px-gutter-xs font-label text-label-md outline-hidden">Apa yang salah?</legend>
       <div className="flex flex-wrap gap-gutter-xs">
         {ALASAN.map(([v, label]) => (
           <button

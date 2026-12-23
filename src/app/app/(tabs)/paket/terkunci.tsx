@@ -19,7 +19,7 @@ export default function Terkunci({ judul, n, habis, harga, masa, wa }: {
       <button
         type="button"
         onClick={() => setBuka(true)}
-        className="flex flex-col gap-gutter-sm rounded-lg border-2 border-light-outline-variant bg-light-surface-container-low p-gutter-lg text-left opacity-85 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:border-dark-outline-variant dark:bg-dark-surface-container-low dark:focus-visible:outline-dark-primary"
+        className="flex flex-col gap-gutter-sm rounded-lg border-2 border-light-outline-variant bg-light-surface-container-low p-gutter-lg text-left focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:border-dark-outline-variant dark:bg-dark-surface-container-low dark:focus-visible:outline-dark-primary"
       >
         <span className="flex items-start justify-between gap-gutter-sm">
           <span className="font-title text-title-md">{judul}</span>

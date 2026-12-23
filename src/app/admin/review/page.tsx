@@ -4,6 +4,8 @@ import { khususAdmin } from "../penjaga";
 
 type Paket = { id: string; sektor: string; judul: string; published: boolean; total: number; draft: number; terbit: number };
 
+export const metadata = { title: "Review soal" };
+
 export default async function Review() {
   const supabase = await khususAdmin();
   const { data, error } = await supabase.rpc("admin_daftar_paket");

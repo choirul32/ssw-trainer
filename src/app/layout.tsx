@@ -7,7 +7,7 @@ const nunito = Nunito({ variable: "--font-nunito", subsets: ["latin"], weight: [
 const notoJp = Noto_Sans_JP({ variable: "--font-noto-jp", weight: ["500", "600"], preload: false });
 
 export const metadata: Metadata = {
-  title: "SSW Trainer",
+  title: { default: "SSW Trainer", template: "%s · SSW Trainer" },
   description: "Latihan soal ujian SSW bidang pertanian dan peternakan.",
   appleWebApp: { capable: true, title: "SSW Trainer", statusBarStyle: "default" },
   icons: { apple: "/icons/apple-touch-icon.png" },

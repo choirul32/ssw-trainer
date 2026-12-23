@@ -3,6 +3,8 @@ import Coba from "./coba";
 
 export const dynamic = "force-dynamic";
 
+export const metadata = { title: "Coba soal gratis" };
+
 export default async function CobaPage() {
   const supabase = await createClient();
   const { data } = await supabase.rpc("trial_questions");

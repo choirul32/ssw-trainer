@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Icon, Spinner } from "@/components/ui";
 import { Furigana } from "@/lib/furigana";
 
@@ -16,8 +17,16 @@ export function KertasSoal({ nomor, teks, gambar, terjemahan, tampilTerjemahan, 
   tampilTerjemahan: boolean;
   onToggleTerjemahan: () => void;
 }) {
+  // Soal berganti dan tombol yang tadi ditekan sudah hilang: fokus (dan layar) pindah ke soal baru.
+  const ref = useRef<HTMLElement>(null);
+  const nomorLama = useRef(nomor);
+  useEffect(() => {
+    if (nomorLama.current === nomor) return;
+    nomorLama.current = nomor;
+    if (!document.activeElement || document.activeElement === document.body) ref.current?.focus();
+  }, [nomor]);
   return (
-    <section aria-label={nomor ? `Soal ${nomor}` : "Pertanyaan"} className="flex flex-col gap-gutter-xs rounded-lg border-2 border-light-outline-variant bg-light-paper px-gutter-lg pt-gutter-sm pb-gutter-md dark:border-dark-outline-variant dark:bg-dark-paper">
+    <section ref={ref} tabIndex={-1} aria-label={nomor ? `Soal ${nomor}` : "Pertanyaan"} className="flex flex-col gap-gutter-xs rounded-lg border-2 border-light-outline-variant bg-light-paper outline-hidden px-gutter-lg pt-gutter-sm pb-gutter-md dark:border-dark-outline-variant dark:bg-dark-paper">
       <div className="flex min-h-touch-min items-center justify-between gap-gutter-sm">
         {nomor ? (
           <span lang="ja" className="inline-flex items-baseline gap-1 font-jp font-bold text-light-primary dark:text-dark-primary" aria-hidden="true">
@@ -74,7 +83,6 @@ export function DaftarOpsi({ opsi, hasil, pilih, disabled, menunggu = false, onP
   label?: string;
 }) {
   return (
-    <>
       <div className="flex flex-col gap-gutter-sm" role="group" aria-label={label}>
         {opsi.map((o, n) => {
           const benar = !!hasil && n === hasil.kunci;
@@ -87,7 +95,7 @@ export function DaftarOpsi({ opsi, hasil, pilih, disabled, menunggu = false, onP
               ? "animate-getar border-light-error bg-light-error-container text-light-on-error-container dark:border-dark-error dark:bg-dark-error-container dark:text-dark-on-error-container"
               : terpilih
                 ? "border-light-primary bg-light-primary-container dark:border-dark-primary dark:bg-dark-primary-container"
-                : "border-light-outline-variant border-b-light-outline-shade bg-light-surface-container-lowest transition-all duration-150 hover:bg-light-surface-container-low active:translate-y-[2px] active:border-b-2 dark:border-dark-outline-variant dark:border-b-dark-outline-shade dark:bg-dark-surface-container-lowest dark:hover:bg-dark-surface-container-low";
+                : "border-light-outline-variant border-b-light-outline-shade bg-light-surface-container-lowest transition duration-150 hover:bg-light-surface-container-low active:translate-y-[2px] active:border-b-2 dark:border-dark-outline-variant dark:border-b-dark-outline-shade dark:bg-dark-surface-container-lowest dark:hover:bg-dark-surface-container-low";
           const kotak = benar
             ? "bg-light-success text-light-on-success dark:bg-dark-success dark:text-dark-on-success"
             : salah
@@ -98,10 +106,12 @@ export function DaftarOpsi({ opsi, hasil, pilih, disabled, menunggu = false, onP
           return (
             <button
               key={n}
-              onClick={() => onPilih(n)}
-              disabled={disabled || !!hasil}
+              type="button"
+              // aria-disabled, bukan disabled: tombol yang baru ditekan tidak kehilangan fokus keyboard.
+              onClick={() => { if (!disabled && !hasil) onPilih(n); }}
+              aria-disabled={disabled || !!hasil || undefined}
               aria-pressed={terpilih || undefined}
-              className={`flex min-h-14 w-full items-center gap-gutter-md rounded-md border-2 border-b-4 px-gutter-md py-gutter-sm text-left ${warna} ${redupkan ? "opacity-55" : ""}`}
+              className={`flex min-h-14 w-full items-center gap-gutter-md rounded-md border-2 border-b-4 px-gutter-md py-gutter-sm text-left ${warna} ${redupkan ? "opacity-70" : ""}`}
             >
               <span aria-hidden="true" className={`flex size-8 shrink-0 items-center justify-center rounded-[10px] font-label text-label-md ${kotak}`}>{huruf(n)}</span>
               <span className="sr-only">{huruf(n)}.</span>
@@ -115,8 +125,6 @@ export function DaftarOpsi({ opsi, hasil, pilih, disabled, menunggu = false, onP
           );
         })}
       </div>
-      <p role="status" className="sr-only">{hasil ? (hasil.benar ? "Benar" : "Salah") : ""}</p>
-    </>
   );
 }
 

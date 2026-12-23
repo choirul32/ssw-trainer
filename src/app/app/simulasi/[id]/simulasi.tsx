@@ -126,17 +126,18 @@ export default function Simulasi({
 
   if (soal.length === 0)
     return (
-      <div className={shell}>
+      <main className={shell}>
         <SesiBar href={kembali} labelTutup="Kembali ke paket" n={0} total={0} label="Soal terjawab" />
+        <h1 className="font-headline text-headline-md">Simulasi · {judul}</h1>
         <p className={`text-body-md ${redup}`}>Paket ini belum punya soal.</p>
-      </div>
+      </main>
     );
 
   if (hasil) return <HasilView judul={judul} soal={soal} hasil={hasil} terjemahan={terjemahan} kembali={kembali} />;
 
   if (!attempt)
     return (
-      <div className={shell}>
+      <main className={shell}>
         <SesiBar href={kembali} labelTutup="Kembali ke paket" n={0} total={soal.length} label="Soal terjawab" />
         <section className={`${card} flex flex-col gap-gutter-md`}>
           <h1 className="font-headline text-headline-md">Simulasi · {judul}</h1>
@@ -151,7 +152,7 @@ export default function Simulasi({
         <button onClick={mulai} disabled={pending} className={btnPrimary}>
           {pending ? <Spinner /> : <Icon name="play_arrow" className="text-[20px]" />} Mulai simulasi
         </button>
-      </div>
+      </main>
     );
 
   const s = soal[i];
@@ -172,6 +173,9 @@ export default function Simulasi({
       </header>
 
       <main className="flex flex-1 flex-col gap-gutter-md">
+        <h1 className="sr-only">Simulasi · {judul}</h1>
+        <p role="status" className="sr-only">Soal {i + 1} dari {soal.length}</p>
+        <p role="status" className="sr-only">{sisa > 0 && sisa <= 300 ? "Sisa waktu 5 menit atau kurang." : ""}</p>
         <SoalView
           nomor={i + 1}
           teks={s.teks_ja}
@@ -191,7 +195,7 @@ export default function Simulasi({
         <KoneksiLambat aktif={pending || adaSimpan} />
       </main>
 
-      <footer className="sticky bottom-0 z-10 -mx-page-margin -mb-gutter-lg flex gap-gutter-sm border-t-2 border-light-outline-variant bg-light-background px-page-margin pt-gutter-md pb-gutter-lg dark:border-dark-outline-variant dark:bg-dark-background">
+      <footer className="sticky bottom-0 z-10 -mx-page-margin -mb-gutter-lg flex gap-gutter-sm border-t-2 border-light-outline-variant bg-light-background px-page-margin pt-gutter-md pb-aman dark:border-dark-outline-variant dark:bg-dark-background">
         <button type="button" onClick={() => ganti(i - 1)} disabled={i === 0} aria-label="Soal sebelumnya" className={`${btnSecondary} ${tombolGeser}`}><Icon name="arrow_back" className="text-[22px]" /></button>
         <button type="button" onClick={() => setLembar("selesai")} disabled={pending} className={btnSecondary}>{pending && <Spinner />}Selesai</button>
         <button type="button" onClick={() => ganti(i + 1)} disabled={i + 1 === soal.length} aria-label="Soal berikutnya" className={`${btnPrimary} ${tombolGeser}`}><Icon name="arrow_forward" className="text-[22px]" /></button>

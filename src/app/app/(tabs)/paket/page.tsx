@@ -9,6 +9,8 @@ type Paket = { id: string; judul: string; gratis: boolean; questions: { count: n
 
 const tglId = (iso: string) => new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" }).format(new Date(iso));
 
+export const metadata = { title: "Paket soal" };
+
 export default async function PaketPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -47,7 +49,7 @@ export default async function PaketPage() {
         </div>
         <ThemeToggle />
       </header>
-      <main className="flex flex-col gap-gutter-md">
+      <div className="flex flex-col gap-gutter-md">
         {paket.length === 0 && <p className={`text-body-md ${muted}`}>Belum ada paket.</p>}
         {paket.map((p) => {
           if (!p.gratis && !berbayarOk)
@@ -80,7 +82,7 @@ export default async function PaketPage() {
             </Link>
           );
         })}
-      </main>
+      </div>
     </>
   );
 }

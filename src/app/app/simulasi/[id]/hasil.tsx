@@ -14,7 +14,7 @@ export default function HasilView({ judul, soal, hasil, terjemahan, kembali }: {
   const persen = Math.round((skor / soal.length) * 100);
   const kosong = bahas.filter((b) => b.pilihan === null).length;
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-lg px-page-margin pb-gutter-lg">
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-lg px-page-margin pb-gutter-lg">
       <SesiBar href={kembali} labelTutup="Kembali ke paket" n={skor} total={soal.length} label="Jawaban benar" />
       <section className={`${card} relative flex flex-col items-center gap-gutter-sm text-center`}>
         <Konfeti />
@@ -33,6 +33,6 @@ export default function HasilView({ judul, soal, hasil, terjemahan, kembali }: {
       </section>
       {bahas.length > 0 && <Pembahasan soal={soal} bahas={bahas} terjemahan={terjemahan} />}
       <Link href={kembali} className={btnPrimary}>Kembali ke paket</Link>
-    </div>
+    </main>
   );
 }

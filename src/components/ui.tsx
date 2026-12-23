@@ -45,17 +45,17 @@ export const Icon = ({ name, className = "" }: { name: IconName; className?: str
 
 // Tombol utama: lip bawah 4px (design system "Elevation & Depth").
 export const btnPrimary =
-  "w-full min-h-touch-min px-gutter-lg py-gutter-md rounded-md bg-light-primary dark:bg-dark-primary border-2 border-b-4 border-light-primary-shade dark:border-dark-primary-shade text-light-on-primary dark:text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-all duration-150 hover:-translate-y-px hover:brightness-110 active:border-b-2 active:translate-y-[2px] disabled:opacity-60 disabled:hover:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary";
+  "w-full min-h-touch-min px-gutter-lg py-gutter-md rounded-md bg-light-primary dark:bg-dark-primary border-2 border-b-4 border-light-primary-shade dark:border-dark-primary-shade text-light-on-primary dark:text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition duration-150 hover:-translate-y-px hover:brightness-110 active:border-b-2 active:translate-y-[2px] disabled:opacity-60 disabled:hover:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary";
 
 export const btnSecondary =
-  "w-full min-h-touch-min px-gutter-lg py-gutter-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-2 border-b-4 border-light-outline-variant dark:border-dark-outline-variant border-b-light-outline-shade dark:border-b-dark-outline-shade text-light-on-surface dark:text-dark-on-surface font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-all duration-150 hover:-translate-y-px hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low active:border-b-2 active:translate-y-[2px] disabled:opacity-60 disabled:hover:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary";
+  "w-full min-h-touch-min px-gutter-lg py-gutter-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-2 border-b-4 border-light-outline-variant dark:border-dark-outline-variant border-b-light-outline-shade dark:border-b-dark-outline-shade text-light-on-surface dark:text-dark-on-surface font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition duration-150 hover:-translate-y-px hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low active:border-b-2 active:translate-y-[2px] disabled:opacity-60 disabled:hover:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary";
 
 export const card =
   "bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-2 border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg";
 
 // Kartu yang bisa diketuk (tautan): lip bawah seperti tombol sekunder.
 export const cardTap =
-  "flex rounded-lg border-2 border-b-4 border-light-outline-variant border-b-light-outline-shade bg-light-surface-container-lowest p-gutter-lg transition-all duration-150 hover:bg-light-surface-container-low active:translate-y-[2px] active:border-b-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:border-dark-outline-variant dark:border-b-dark-outline-shade dark:bg-dark-surface-container-lowest dark:hover:bg-dark-surface-container-low dark:focus-visible:outline-dark-primary";
+  "flex rounded-lg border-2 border-b-4 border-light-outline-variant border-b-light-outline-shade bg-light-surface-container-lowest p-gutter-lg transition duration-150 hover:bg-light-surface-container-low active:translate-y-[2px] active:border-b-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:border-dark-outline-variant dark:border-b-dark-outline-shade dark:bg-dark-surface-container-lowest dark:hover:bg-dark-surface-container-low dark:focus-visible:outline-dark-primary";
 
 export const muted = "text-light-on-surface-variant dark:text-dark-on-surface-variant";
 
@@ -79,13 +79,14 @@ export function Kembali({ href, children }: { href: string; children: ReactNode 
 }
 
 export const inputCls =
-  "w-full min-h-touch-min px-gutter-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-2 border-light-outline-variant dark:border-dark-outline-variant text-body-lg font-body transition-shadow focus:border-light-primary dark:focus:border-dark-primary focus:shadow-[0_0_0_4px_rgba(123,201,111,0.35)] outline-none";
+  "w-full min-h-touch-min px-gutter-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-2 border-light-outline dark:border-dark-outline text-body-lg font-body transition-shadow focus:border-light-primary dark:focus:border-dark-primary focus:shadow-[0_0_0_4px_rgba(123,201,111,0.35)] outline-hidden";
 
-export function Screen({ children, nav = false }: { children: ReactNode; nav?: boolean }) {
+// Tag = "div" untuk kerangka loading (bukan landmark).
+export function Screen({ children, nav = false, Tag = "main" }: { children: ReactNode; nav?: boolean; Tag?: "main" | "div" }) {
   return (
-    <div className={`mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-lg px-page-margin py-gutter-lg ${nav ? "pb-24" : ""}`}>
+    <Tag className={`mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-lg px-page-margin py-gutter-lg ${nav ? "pb-24" : ""}`}>
       {children}
-    </div>
+    </Tag>
   );
 }
 
@@ -177,7 +178,7 @@ export function Blok({ className = "" }: { className?: string }) {
 export function Kerangka({ children, nav = false }: { children: ReactNode; nav?: boolean }) {
   return (
     <div role="status" aria-busy="true" aria-label="Memuat" className="tunda">
-      <Screen nav={nav}>
+      <Screen nav={nav} Tag="div">
         {children}
         <KoneksiLambat aktif />
       </Screen>

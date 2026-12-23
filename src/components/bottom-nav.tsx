@@ -14,7 +14,7 @@ const TABS: { href: string; label: string; icon: IconName }[] = [
 export default function BottomNav() {
   const path = usePathname();
   return (
-    <nav aria-label="Navigasi utama" className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container-lowest">
+    <nav aria-label="Navigasi utama" className="fixed inset-x-0 bottom-0 z-20 border-t-2 pb-[env(safe-area-inset-bottom)] border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container-lowest">
       <div className="mx-auto grid max-w-md grid-cols-4">
         {TABS.map((t) => {
           const on = t.href === path;

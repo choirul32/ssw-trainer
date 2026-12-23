@@ -3,6 +3,8 @@ import { createClient } from "@/lib/supabase/server";
 import { ambilHasil } from "../actions";
 import Simulasi from "./simulasi";
 
+export const metadata = { title: "Simulasi" };
+
 export default async function SimulasiPage({
   params, searchParams,
 }: { params: Promise<{ id: string }>; searchParams: Promise<{ hasil?: string }> }) {

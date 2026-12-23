@@ -20,7 +20,7 @@ export default function ModeInfo() {
       <button
         type="button"
         onClick={() => setBuka(true)}
-        className="min-h-touch-min rounded-md px-gutter-sm font-label text-label-md text-light-primary hover:bg-light-surface-container dark:text-dark-primary dark:hover:bg-dark-surface-container"
+        className="min-h-touch-min rounded-md px-gutter-sm font-label text-label-md text-light-primary hover:bg-light-surface-container-low dark:text-dark-primary dark:hover:bg-dark-surface-container"
       >
         Bedanya apa?
       </button>
@@ -29,13 +29,13 @@ export default function ModeInfo() {
         <table className="w-full overflow-hidden rounded-lg border-2 border-separate border-spacing-0 border-light-outline-variant text-body-md dark:border-dark-outline-variant">
           <thead className="bg-light-surface-container-low dark:bg-dark-surface-container-low">
             <tr className="font-label text-label-sm">
-              <th className={sel}>Mode</th><th className={sel}>Kapan</th><th className={sel}>Jawaban</th>
+              <th scope="col" className={sel}>Mode</th><th scope="col" className={sel}>Kapan</th><th scope="col" className={sel}>Jawaban</th>
             </tr>
           </thead>
           <tbody>
             {MODE.map(([m, k, j]) => (
-              <tr key={m} className="[&>td]:border-t-2 [&>td]:border-light-outline-variant dark:[&>td]:border-dark-outline-variant">
-                <td className={`${sel} font-bold`}>{m}</td><td className={sel}>{k}</td><td className={sel}>{j}</td>
+              <tr key={m} className="[&>*]:border-t-2 [&>*]:border-light-outline-variant dark:[&>*]:border-dark-outline-variant">
+                <th scope="row" className={`${sel} font-bold`}>{m}</th><td className={sel}>{k}</td><td className={sel}>{j}</td>
               </tr>
             ))}
           </tbody>

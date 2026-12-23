@@ -10,6 +10,8 @@ type Laporan = { question_id: string; package_id: string; paket: string; urutan:
 const LABEL: Record<string, string> = { kunci: "Kunci salah", ketik: "Salah ketik", terjemahan: "Terjemahan", gambar: "Gambar", lain: "Lainnya" };
 const waktu = (d: string) => new Date(d).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" });
 
+export const metadata = { title: "Laporan soal" };
+
 export default async function DaftarLaporan() {
   const supabase = await khususAdmin();
   const { data, error } = await supabase.rpc("admin_daftar_laporan");

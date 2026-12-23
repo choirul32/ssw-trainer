@@ -81,7 +81,7 @@ export function SwRegister() {
   const showIos = iosHint && !sesi;
   if (!offline && !updateReady && !showInstall && !showIos) return null;
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-20 z-50 flex flex-col items-center gap-2 px-4" role="status" aria-live="polite">
+    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(80px+env(safe-area-inset-bottom))] z-50 flex flex-col items-center gap-2 px-4" role="status" aria-live="polite">
       {offline && <div className={bar}>Offline. Latihan butuh internet.</div>}
       {updateReady && (
         <div className={bar}>

@@ -3,6 +3,8 @@ import Kartu from "./kartu";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+export const metadata = { title: "Kartu istilah" };
+
 export default async function KartuPage({ searchParams }: { searchParams: Promise<{ sektor?: string; mode?: string; arah?: string }> }) {
   const sp = await searchParams;
   const sektor = sp.sektor && UUID.test(sp.sektor) ? sp.sektor : null;

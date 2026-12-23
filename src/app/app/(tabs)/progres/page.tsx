@@ -13,6 +13,8 @@ function Bilah({ label, nilai }: { label: string; nilai: number }) {
   );
 }
 
+export const metadata = { title: "Progres" };
+
 export default async function Progres() {
   const supabase = await createClient();
   // Hari WIB (ADR-07).
@@ -51,7 +53,7 @@ export default async function Progres() {
         <h1 className="font-headline text-headline-lg">Progres</h1>
         <ThemeToggle />
       </header>
-      <main className="flex flex-col gap-gutter-md">
+      <div className="flex flex-col gap-gutter-md">
         <section aria-labelledby="kesiapan" className={`${card} flex flex-col gap-gutter-md`}>
           <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
             <h2 id="kesiapan" className="font-title text-title-md">Kesiapan ujian</h2>
@@ -99,7 +101,7 @@ export default async function Progres() {
             </div>
           ))}
         </section>
-      </main>
+      </div>
     </>
   );
 }
