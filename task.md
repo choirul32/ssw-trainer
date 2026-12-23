@@ -72,6 +72,8 @@ Selesai dipindah ke arsip 2026-12-17: X.23 arah kartu, item 4-5, PWA/APK (item 1
     - [x] Bug: rute pengingat pasti gagal (web-push 4 tanpa default export) -> named import. Uji rute dengan DB + server push palsu lolos; kiriman ke HP sungguhan BELUM.
     - NEXT: lihat ulang layar siswa/admin dengan font baru di 360 px; font Jepang /coba 386 KB pada muat pertama (A11.05).
 
+- Izin user 2026-12-23: gambar boleh dibuat lewat Astrocade (MCP) bila memang butuh. Calon: maskot (pengganti ekspor PNG Stitch), ikon PWA, feature graphic Play Store. Cek dulu hak pakai hasilnya di luar Astrocade.
+
 Urutan boleh diubah; tanya user bila ragu.
 
 - Belum: review terjemahan AI, uji kartu di HP sungguhan (TTS Android/iOS, flip, pesan tanpa suara ja), diagram di simulasi/coba/harian (komponen sama, soal-view.tsx).
