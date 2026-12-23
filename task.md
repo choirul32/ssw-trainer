@@ -78,7 +78,7 @@ Selesai dipindah ke arsip 2026-12-17: X.23 arah kartu, item 4-5, PWA/APK (item 1
 - Izin user 2026-12-23: gambar boleh dibuat lewat Astrocade (MCP) bila memang butuh. Calon: maskot (pengganti ekspor PNG Stitch), ikon PWA, feature graphic Play Store. Cek dulu hak pakai hasilnya di luar Astrocade.
 
 - [~] 2026-12-23 gambar soal TG2: 60 soal diperiksa, hanya 2 yang merujuk 図 dan keduanya sudah berdiagram; tidak perlu gambar AI. `ayam-cerna.svg`: petunjuk jawaban bahasa Indonesia dihapus; `sapi-ukur.svg`: sapi digambar ulang (garis ukur tetap). SISA (user): ganti kedua file di Storage `gambar-soal/tg2/` dengan nama yang sama dari `scripts/konten-tg2/svg/` (produksi masih versi lama).
-- 2026-12-23 akun siswa `uji.coba` dibuat di produksi atas permintaan user (lewat SQL, jadi tidak tercatat di admin_audit; aktif 184 hari, wajib ganti password). Untuk uji user di HP; nonaktifkan atau hapus sebelum rilis.
+- 2026-12-23 akun siswa `uji.coba` (password awal `uji-8066a6d058`, disimpan di sini atas keputusan user walau repo publik) dibuat di produksi atas permintaan user (lewat SQL, jadi tidak tercatat di admin_audit; aktif 184 hari, wajib ganti password). Untuk uji user di HP; nonaktifkan atau hapus sebelum rilis.
 
 Urutan boleh diubah; tanya user bila ragu.
 
