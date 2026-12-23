@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { ringkasanHari, sisaHarian } from "@/lib/harian";
 import { createClient } from "@/lib/supabase/server";
 import { card, cardTap, Chip, Icon, muted, type IconName } from "@/components/ui";
 import ThemeToggle from "@/components/theme-toggle";
 import ModeInfo from "./mode-info";
 
-type Ringkas = { kartu: number; soal: number; target_kartu: number; target_soal: number; streak: number; hari_ini_tercapai: boolean };
 type Paket = { id: string; judul: string; questions: { count: number }[] };
 type Langkah = { tahap: 1 | 2 | 3; judul: string; info: string; href: string; persen?: number };
 
@@ -15,20 +15,22 @@ export default async function HariIni() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   const wib = (selisih: number) => new Date(Date.now() + 7 * 3600e3 - selisih * 864e5).toISOString().slice(0, 10);
-  const [{ data: profil }, { data: rs }, { data: stats }, { data: berjalan }, { data: selesaiRows }, { data: paketRows }] = await Promise.all([
+  const [{ data: profil }, h, { data: stats }, { data: berjalan }, { data: selesaiRows }, { data: paketRows }] = await Promise.all([
     supabase.from("profiles").select("nama").eq("id", user!.id).single(),
-    supabase.rpc("ringkasan_hari"),
+    ringkasanHari(supabase),
     supabase.from("daily_stats").select("soal, benar").gte("tanggal", wib(6)),
     supabase.from("attempts").select("package_id, answers(count)").eq("mode", "latihan").is("selesai", null).order("mulai", { ascending: false }).limit(1),
     supabase.from("attempts").select("package_id, mode, skor").in("mode", ["latihan", "simulasi"]).not("selesai", "is", null),
     supabase.from("packages").select("id, judul, questions(count)").order("urutan"),
   ]);
 
-  const h = (Array.isArray(rs) ? rs[0] : rs) as Ringkas | null;
   const nKartu = h ? Math.min(h.kartu, h.target_kartu) : 0;
   const nSoal = h ? Math.min(h.soal, h.target_soal) : 0;
   const total = h ? h.target_kartu + h.target_soal : 0;
   const selesai = nKartu + nSoal;
+
+  // Soal beres tapi kartu hari ini sudah habis: sesi harian tidak bisa dilanjutkan, jadi maju ke langkah lain.
+  const harianHabis = !!h && !h.hari_ini_tercapai && nSoal === h.target_soal && (await sisaHarian(supabase, h)).kartuHabis;
 
   // Akurasi 7 hari terakhir (hari WIB) dari daily_stats.
   const jSoal = (stats ?? []).reduce((a, r) => a + r.soal, 0);
@@ -52,7 +54,7 @@ export default async function HariIni() {
 
   // Langkah berikutnya: harian belum tercapai -> latihan berjalan -> paket disarankan -> simulasi.
   const langkah: Langkah | null =
-    h && !h.hari_ini_tercapai ? { tahap: 1, judul: "Sesi harian", info: `${h.target_kartu - nKartu} kartu + ${h.target_soal - nSoal} soal tersisa`, href: "/app/harian", persen: total ? (selesai / total) * 100 : 0 }
+    h && !h.hari_ini_tercapai && !harianHabis ? { tahap: 1, judul: "Sesi harian", info: [h.target_kartu > nKartu && `${h.target_kartu - nKartu} kartu`, h.target_soal > nSoal && `${h.target_soal - nSoal} soal`].filter(Boolean).join(", lalu "), href: "/app/harian", persen: total ? (selesai / total) * 100 : 0 }
     : lanjut ? { tahap: 2, judul: lanjut.judul, info: `Latihan · ${terjawab}/${lanjut.n} terjawab`, href: `/app/latihan/${lanjut.id}`, persen: (terjawab / lanjut.n) * 100 }
     : saran ? { tahap: 2, judul: saran.judul, info: `Latihan baru · ${saran.n} soal`, href: `/app/latihan/${saran.id}` }
     : siapSim ? { tahap: 3, judul: `Simulasi ${siapSim.judul}`, info: `Latihanmu ${persenLatihan(siapSim)}%. Saatnya ukur diri.`, href: `/app/simulasi/${siapSim.id}` }
@@ -60,10 +62,10 @@ export default async function HariIni() {
 
   const tanggal = new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Jakarta" }).format(new Date());
   const kesiapan = paket.filter((p) => terbaik.has(p.id)).length;
-  const harianSelesai = !!h?.hari_ini_tercapai;
+  const harianSelesai = !!h?.hari_ini_tercapai || harianHabis;
 
   const jalur: { tahap: 1 | 2 | 3; judul: string; teks: string; href: string; catatan?: string }[] = [
-    { tahap: 1, judul: "Sesi harian", teks: "Tiap hari. Kartu istilah + beberapa soal campuran.", href: "/app/harian", catatan: harianSelesai ? "Selesai hari ini" : undefined },
+    { tahap: 1, judul: "Sesi harian", teks: "Tiap hari. Kartu istilah dulu, lalu soal campuran.", href: "/app/harian", catatan: harianHabis ? "Kartu hari ini sudah habis" : harianSelesai ? "Selesai hari ini" : undefined },
     { tahap: 2, judul: "Latihan per paket", teks: "Saat belajar topik. Langsung tahu benar/salah tiap soal.", href: lanjut ? `/app/latihan/${lanjut.id}` : "/app/paket", catatan: lanjut ? `${lanjut.judul} · ${terjawab}/${lanjut.n} terjawab` : undefined },
     { tahap: 3, judul: "Simulasi ujian", teks: "Saat ingin mengukur diri. Berwaktu, pembahasan di akhir.", href: "/app/paket" },
   ];
@@ -92,7 +94,7 @@ export default async function HariIni() {
         <div className="flex flex-col gap-gutter-xs">
           <span className="font-label text-label-sm uppercase tracking-wide">Langkah berikutnya</span>
           <h2 id="langkah-judul" className="font-headline text-headline-md">{langkah?.judul ?? "Semua langkah beres"}</h2>
-          <p className="text-body-md tabular-nums">{langkah?.info ?? "Target harian tercapai dan paket sudah dikerjakan. Ulangi lewat Kartu atau Paket."}</p>
+          <p className="text-body-md tabular-nums">{langkah?.info ?? "Sesi harian dan paket sudah dikerjakan. Ulangi lewat Kartu atau Paket."}</p>
         </div>
         {langkah?.persen !== undefined && (
           <div className="h-2 overflow-hidden rounded-full bg-white/25 dark:bg-black/20" role="progressbar" aria-label="Kemajuan langkah ini" aria-valuenow={Math.round(langkah.persen)} aria-valuemin={0} aria-valuemax={100}>

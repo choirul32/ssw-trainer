@@ -5,7 +5,7 @@ import { Lembar } from "@/components/sesi";
 import { btnPrimary, muted } from "@/components/ui";
 
 const MODE = [
-  ["Harian", "Tiap hari, ±10 menit", "Langsung"],
+  ["Harian", "Tiap hari, kartu lalu soal", "Langsung"],
   ["Latihan", "Belajar satu paket", "Langsung + penjelasan"],
   ["Simulasi", "Ukur kesiapan", "Di akhir, berwaktu"],
   ["Kartu", "Hafalan bebas", "Balik kartu"],

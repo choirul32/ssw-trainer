@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { btnPrimary, btnSecondary, card, Icon, Konfeti, Spinner } from "@/components/ui";
+import AkhirHarian from "@/components/akhir-harian";
 import { GagalNote } from "@/components/gagal-note";
 import { KoneksiLambat, PESAN_OFFLINE } from "@/components/pending";
 import { LaporSoal } from "@/components/lapor-soal";
@@ -126,7 +127,7 @@ export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/pa
         ) : !harian && (
           <p className={`${card} text-body-md ${redup}`}>Ulangi latihan sampai 80% ke atas, lalu coba simulasinya.</p>
         )}
-        <Link href={kembali} className={siapSimulasi ? btnSecondary : btnPrimary}>{tutupLabel}</Link>
+        {harian ? <AkhirHarian /> : <Link href={kembali} className={siapSimulasi ? btnSecondary : btnPrimary}>{tutupLabel}</Link>}
       </main>
     );
   }
