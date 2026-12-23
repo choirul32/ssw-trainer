@@ -4,15 +4,16 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { GagalNote } from "@/components/gagal-note";
 import { KoneksiLambat, PESAN_OFFLINE } from "@/components/pending";
-import { btnPrimary, btnSecondary, card, Icon } from "@/components/ui";
+import { SesiBar, UmpanBalik } from "@/components/sesi";
+import { btnPrimary, btnSecondary, card, Chip, Icon, Konfeti, muted as redup } from "@/components/ui";
 import SoalView, { type Terjemahan } from "@/components/soal-view";
+import { HARGA, ISI_PAKET, MASA_AKTIF, waAdmin } from "@/lib/harga";
 import type { Hasil } from "../app/latihan/actions";
 import { jawabCoba } from "./actions";
 
 type Soal = { id: string; teks_ja: string; opsi: string[]; gambar_url: string | null };
-const redup = "text-light-on-surface-variant dark:text-dark-on-surface-variant";
 
-export default function Coba({ soal, terjemahan, wa }: { soal: Soal[]; terjemahan: Record<string, Terjemahan>; wa: string }) {
+export default function Coba({ soal, terjemahan }: { soal: Soal[]; terjemahan: Record<string, Terjemahan> }) {
   const [i, setI] = useState(0);
   const [hasil, setHasil] = useState<Hasil | null>(null);
   const [pilih, setPilih] = useState<number | null>(null);
@@ -23,38 +24,38 @@ export default function Coba({ soal, terjemahan, wa }: { soal: Soal[]; terjemaha
   const [pending, start] = useTransition();
   const [ulang, setUlang] = useState<(() => void) | null>(null);
 
-  const shell = "mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-lg px-page-margin py-gutter-lg";
-  const back = (
-    <Link href="/" aria-label="Kembali ke beranda" className="inline-flex min-h-touch-min min-w-touch-min items-center justify-center rounded-md border-2 border-b-4 border-light-outline-variant border-b-light-outline-shade bg-light-surface-container-lowest dark:border-dark-outline-variant dark:border-b-dark-outline-shade dark:bg-dark-surface-container-lowest">
-      <Icon name="arrow_back" className="text-[20px]" />
-    </Link>
-  );
+  const shell = "mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-lg px-page-margin pb-gutter-lg";
 
   if (soal.length === 0)
     return (
       <div className={shell}>
-        <div>{back}</div>
+        <SesiBar href="/" labelTutup="Keluar dari coba" n={0} total={0} label="Kemajuan coba" />
         <p className={`text-body-md ${redup}`}>Soal coba gratis belum tersedia.</p>
       </div>
     );
 
   if (selesai) {
-    const pesan = encodeURIComponent(`Halo admin, saya sudah mencoba ${soal.length} soal gratis (skor ${benar}/${soal.length}). Saya ingin ikut belajar penuh.`);
+    const wa = waAdmin(`Halo admin, saya sudah mencoba ${soal.length} soal gratis (skor ${benar}/${soal.length}). Saya ingin ikut belajar penuh.`);
     return (
-      <div className={`${shell} justify-center`}>
-        <section className={`${card} flex flex-col items-center gap-gutter-md text-center`}>
-          <Icon name="emoji_events" className="text-[40px] text-warning-amber" />
-          <p className="font-label text-label-md">Coba gratis selesai</p>
-          <p className="font-headline text-headline-lg tabular-nums">{benar} / {soal.length}</p>
-          <p className={`text-body-md ${redup}`}>Untuk paket lengkap, simulasi, dan kartu hafalan, hubungi admin.</p>
+      <main className={`${shell} justify-center pt-gutter-lg`}>
+        <section className="relative flex flex-col items-center gap-gutter-xs text-center">
+          <Konfeti />
+          <h1 className={`font-label text-label-sm uppercase tracking-wider ${redup}`}>Coba gratis selesai</h1>
+          <p className="font-headline text-[56px] leading-[60px] tabular-nums">
+            {benar}<span className={`text-[28px] ${redup}`}>/{soal.length}</span>
+          </p>
+          <p className={`text-body-md ${redup}`}>jawaban benar</p>
         </section>
-        {wa && (
-          <a href={`https://wa.me/${wa}?text=${pesan}`} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
-            Hubungi admin via WhatsApp
-          </a>
-        )}
+        <section className={`${card} flex flex-col gap-gutter-md`}>
+          <h2 className="font-title text-title-md">Mau lanjut latihan semua paket?</h2>
+          <ul className={`flex list-disc flex-col gap-gutter-xs pl-5 text-body-md ${redup}`}>
+            {ISI_PAKET.map((x) => <li key={x}>{x}</li>)}
+            <li>{HARGA}, aktif {MASA_AKTIF}</li>
+          </ul>
+          {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className={btnPrimary}>Daftar lewat WhatsApp</a>}
+        </section>
         <Link href="/login" className={btnSecondary}>Sudah punya akun? Masuk</Link>
-      </div>
+      </main>
     );
   }
 
@@ -89,24 +90,12 @@ export default function Coba({ soal, terjemahan, wa }: { soal: Soal[]; terjemaha
   };
 
   const s = soal[i];
-  const persen = Math.round(((i + (hasil ? 1 : 0)) / soal.length) * 100);
   return (
-    <div className={`${shell} justify-between`}>
-      <header className="flex flex-col gap-gutter-md">
-        <div className="flex items-center justify-between gap-gutter-sm">
-          {back}
-          <div className="flex flex-col items-center">
-            <span className="font-title text-title-md tabular-nums">Soal {i + 1}/{soal.length}</span>
-            <span className={`font-label text-label-sm ${redup}`}>Coba gratis</span>
-          </div>
-          <span className="min-w-touch-min" />
-        </div>
-        <div className="h-3.5 w-full overflow-hidden rounded-full bg-light-surface-container dark:bg-dark-surface-container" role="progressbar" aria-label="Kemajuan soal" aria-valuenow={i + (hasil ? 1 : 0)} aria-valuemin={0} aria-valuemax={soal.length}>
-          <div className="h-full rounded-full bg-light-primary transition-all duration-200 dark:bg-dark-primary" style={{ width: `${persen}%` }} />
-        </div>
-      </header>
+    <div className={shell}>
+      <SesiBar href="/" labelTutup="Keluar dari coba" n={i + (hasil ? 1 : 0)} total={soal.length} label="Kemajuan coba" />
 
       <main className="flex flex-1 flex-col gap-gutter-md">
+        <div><Chip>Mode coba · jawaban tidak disimpan</Chip></div>
         <SoalView
           nomor={i + 1}
           teks={s.teks_ja}
@@ -123,26 +112,17 @@ export default function Coba({ soal, terjemahan, wa }: { soal: Soal[]; terjemaha
         />
         <GagalNote error={error} onUlang={ulang} />
         <KoneksiLambat aktif={pending} />
-        {hasil?.penjelasan && (
-          <aside aria-label="Penjelasan singkat" className="flex flex-col gap-gutter-xs rounded-md border-2 border-light-outline-variant bg-light-surface-container-low p-gutter-md dark:border-dark-outline-variant dark:bg-dark-surface-container-low">
-            <span className="inline-flex items-center gap-gutter-xs font-label text-label-sm">
-              <Icon name="info" className="text-[16px] text-light-primary dark:text-dark-primary" /> Catatan ringkas
-            </span>
-            <p className={`text-body-md ${redup}`}>{hasil.penjelasan}</p>
-          </aside>
-        )}
       </main>
 
-      <footer className="pt-gutter-sm">
-        {hasil ? (
+      {hasil && (
+        <UmpanBalik benar={hasil.benar}>
+          {hasil.penjelasan && <p className="text-body-md">{hasil.penjelasan}</p>}
           <button onClick={lanjut} className={btnPrimary}>
-            <span>{i + 1 < soal.length ? "Soal berikutnya" : "Lihat skor"}</span>
+            <span>{i + 1 < soal.length ? "Lanjut" : "Lihat skor"}</span>
             <Icon name="arrow_forward" className="text-[20px]" />
           </button>
-        ) : (
-          <button disabled className={btnSecondary}>Pilih satu jawaban</button>
-        )}
-      </footer>
+        </UmpanBalik>
+      )}
     </div>
   );
 }

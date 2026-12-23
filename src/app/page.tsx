@@ -1,15 +1,7 @@
 import Link from "next/link";
 import { btnPrimary, btnSecondary, Icon, Tunas } from "@/components/ui";
 import { createClient } from "@/lib/supabase/server";
-import { HARGA, MASA_AKTIF } from "@/lib/harga";
-
-// Isi paket (keputusan 2026-12-22). Harga & masa aktif di lib/harga.ts.
-const ISI_PAKET = [
-  "5 paket soal peternakan (畜産業), Paket 1 gratis",
-  "Simulasi ujian dengan timer + pembahasan tiap soal",
-  "Kartu istilah 240 kata, furigana + terjemahan Indonesia",
-  "Pengingat harian dan progres belajar",
-];
+import { HARGA, ISI_PAKET, MASA_AKTIF } from "@/lib/harga";
 
 export default async function Home() {
   const wa = process.env.NEXT_PUBLIC_ADMIN_WA ?? "";
