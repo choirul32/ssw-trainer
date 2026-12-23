@@ -25,7 +25,7 @@ Status: stack DISETUJUI user 2026-12-15 (Next.js + Supabase + Vercel). Hosting v
 - Konten langsung (tanpa alur impor): JSON di `supabase/content/` dimuat lewat RPC admin `admin_muat_konten` (0019), skrip di `scripts/konten-*/`
 - `card_states` (user_id, term_id, kotak 0-5, jatuh_tempo, benar_total, salah_total)
 - `card_reviews` (user_id, term_id, benar, dijawab_pada) — bahan analitik
-- `daily_stats` (user_id, tanggal WIB, kartu, soal, benar, target_tercapai) — diisi saat jawaban masuk; dasar streak dan kalender
+- `daily_stats` (user_id, tanggal WIB, kartu, soal, benar, target_tercapai) — diisi saat jawaban masuk; dasar streak dan kalender. Simulasi: jawaban boleh diganti sampai selesai, `answers` disembunyikan selama berjalan, `benar` baru ditambah saat ditutup (0028)
 
 ## Keputusan penting (ADR singkat)
 - **ADR-01 Furigana** (diputuskan 2026-12-15): simpan sebagai `漢字[かんじ]` di `teks_ja` dan `opsi`; klien merender ke `<ruby>` lewat `src/lib/furigana.tsx`. Tidak ada HTML mentah dari data (aman dari injeksi). Hanya kanji yang diberi kurung; kana tidak.

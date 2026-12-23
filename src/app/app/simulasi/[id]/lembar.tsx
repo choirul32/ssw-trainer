@@ -34,8 +34,8 @@ export function LembarNomor({ buka, onTutup, total, sekarang, kosong, onPilih }:
 }
 
 // Konfirmasi selesai: sebut nomor yang masih kosong.
-export function LembarSelesai({ buka, onTutup, kosong, sisaMenit, proses, onKosong, onSelesai, children }: {
-  buka: boolean; onTutup: () => void; kosong: number[]; sisaMenit: number; proses: boolean; onKosong: () => void; onSelesai: () => void; children: ReactNode;
+export function LembarSelesai({ buka, onTutup, kosong, sisa, proses, onKosong, onSelesai, children }: {
+  buka: boolean; onTutup: () => void; kosong: number[]; sisa: string; proses: boolean; onKosong: () => void; onSelesai: () => void; children: ReactNode;
 }) {
   const ada = kosong.length > 0;
   return (
@@ -44,7 +44,7 @@ export function LembarSelesai({ buka, onTutup, kosong, sisaMenit, proses, onKoso
         {ada ? (
           <><b className="text-light-on-surface dark:text-dark-on-surface">{kosong.length} soal belum dijawab</b> ({kosong.join(", ")}) dan dihitung salah.</>
         ) : "Semua soal sudah dijawab."}{" "}
-        Sisa waktu {sisaMenit} menit.
+        Sisa waktu {sisa}.
       </p>
       {children}
       <button type="button" onClick={ada ? onKosong : onTutup} className={btnSecondary}>{ada ? "Kembali ke soal kosong" : "Periksa lagi"}</button>

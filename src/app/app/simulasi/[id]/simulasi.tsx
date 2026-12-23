@@ -202,7 +202,7 @@ export default function Simulasi({
         onPilih={(n) => { ganti(n - 1); setLembar(null); }}
       />
       <LembarSelesai
-        buka={lembar === "selesai"} onTutup={tutupLembar} kosong={kosong} sisaMenit={Math.ceil(sisa / 60)} proses={pending || adaSimpan}
+        buka={lembar === "selesai"} onTutup={tutupLembar} kosong={kosong} sisa={mmss(sisa)} proses={pending || adaSimpan}
         onKosong={() => setLembar("nomor")} onSelesai={() => start(tutup)}
       >
         <GagalNote error={error} onUlang={ulang} />
