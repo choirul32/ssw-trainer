@@ -31,7 +31,7 @@ export default async function DaftarLaporan() {
             <span className="font-title text-title-md">{l.paket} · Soal {l.urutan}</span>
             <span className={`font-label text-label-sm ${muted}`}>{waktu(l.terbaru)}</span>
           </div>
-          <p lang="ja" className="font-jp text-[17px] leading-8 text-light-ink-jp dark:text-dark-ink-jp"><Furigana text={l.teks_ja} /></p>
+          <p lang="ja" className="font-jp font-medium text-[17px] leading-8 text-light-ink-jp dark:text-dark-ink-jp"><Furigana text={l.teks_ja} /></p>
           <div className="flex flex-wrap gap-gutter-xs">
             <Chip tone="warn">{l.jumlah} laporan</Chip>
             {l.alasan.map((a) => <Chip key={a}>{LABEL[a] ?? a}</Chip>)}

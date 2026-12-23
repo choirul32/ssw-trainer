@@ -61,7 +61,7 @@ export default function Pembahasan({ soal, bahas, terjemahan }: { soal: Soal[]; 
               <Icon name="arrow_forward" className="rotate-90 text-[20px] transition-transform group-open:-rotate-90 motion-reduce:transition-none" />
             </summary>
             <div className="flex flex-col gap-gutter-sm px-gutter-md pb-gutter-md">
-              <p lang="ja" className="font-jp text-[18px] leading-9"><Furigana text={s.teks_ja} /></p>
+              <p lang="ja" className="font-jp font-medium text-[18px] leading-9"><Furigana text={s.teks_ja} /></p>
               {terjemahan[s.id] && <p lang="id" className={`text-body-md ${muted}`}>{terjemahan[s.id].teks}</p>}
               {b.pilihan !== null && !b.benar && <Baris benar={false} label="Jawabanmu" teks={s.opsi[b.pilihan]} />}
               <Baris benar label={b.benar ? "Jawabanmu benar" : "Kunci"} teks={s.opsi[b.kunci]} />

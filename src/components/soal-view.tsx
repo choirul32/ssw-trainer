@@ -116,7 +116,7 @@ export function DaftarOpsi({ opsi, hasil, pilih, disabled, menunggu = false, onP
               <span aria-hidden="true" className={`flex size-8 shrink-0 items-center justify-center rounded-[10px] font-label text-label-md ${kotak}`}>{huruf(n)}</span>
               <span className="sr-only">{huruf(n)}.</span>
               {lang === "ja"
-                ? <span lang="ja" className="flex-1 font-jp text-[17px] leading-8"><Furigana text={o} /></span>
+                ? <span lang="ja" className="flex-1 font-jp font-medium text-[17px] leading-8"><Furigana text={o} /></span>
                 : <span lang="id" className="flex-1 text-body-lg">{o}</span>}
               {menunggu && n === pilih && <Spinner />}
               {benar && <span className="inline-flex shrink-0 items-center gap-gutter-xs font-label text-label-sm"><Icon name="check_circle" className="text-[18px]" /> Benar</span>}

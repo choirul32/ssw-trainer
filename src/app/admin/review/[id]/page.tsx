@@ -21,7 +21,7 @@ function KartuSoal({ s }: { s: Soal }) {
         <Chip tone={terbit ? "ok" : "warn"}>{terbit ? "Terbit" : "Draft"}</Chip>
       </div>
       <div className="flex flex-col items-start gap-gutter-xs">
-        <p lang="ja" className="font-jp text-[18px] leading-9 text-light-ink-jp dark:text-dark-ink-jp"><Furigana text={s.teks_ja} /></p>
+        <p lang="ja" className="font-jp font-medium text-[18px] leading-9 text-light-ink-jp dark:text-dark-ink-jp"><Furigana text={s.teks_ja} /></p>
         {s.terj_teks ? <p className={muted}>{s.terj_teks}</p> : <Chip tone="warn">Belum ada terjemahan</Chip>}
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -34,7 +34,7 @@ function KartuSoal({ s }: { s: Soal }) {
           >
             <span className="font-label text-label-md leading-8">{huruf(i)}.</span>
             <span className="flex min-w-0 flex-1 flex-col">
-              <span lang="ja" className="font-jp text-[17px] leading-8"><Furigana text={o} /></span>
+              <span lang="ja" className="font-jp font-medium text-[17px] leading-8"><Furigana text={o} /></span>
               {s.terj_opsi?.[i] && <span className={i === s.kunci ? "" : muted}>{s.terj_opsi[i]}</span>}
             </span>
             {i === s.kunci && <span className="inline-flex items-center gap-gutter-xs font-label text-label-sm leading-8"><Icon name="check_circle" className="text-[18px]" /> Kunci</span>}
