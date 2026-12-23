@@ -10,6 +10,7 @@ import { jawab } from "../../latihan/actions";
 import { type HasilSimulasi, mulaiSimulasi, selesaiSimulasi } from "../actions";
 import HasilView from "./hasil";
 import { LembarNomor, LembarSelesai } from "./lembar";
+import { TombolRagu, useRagu } from "./ragu";
 
 type Soal = { id: string; teks_ja: string; opsi: string[]; gambar_url: string | null };
 type Lanjut = { id: string; sisa: number; dijawab: Record<string, number> };
@@ -26,7 +27,7 @@ export default function Simulasi({
   const [i, setI] = useState(0);
   const [hasil, setHasil] = useState<HasilSimulasi | null>(hasilAwal);
   const [lembar, setLembar] = useState<"nomor" | "selesai" | null>(null);
-  const [tampilTerj, setTampilTerj] = useState(false);
+  const [ragu, gantiRagu] = useRagu(attempt);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const [ulang, setUlang] = useState<(() => void) | null>(null);
@@ -117,11 +118,6 @@ export default function Simulasi({
     });
   };
 
-  const ganti = (j: number) => {
-    setI(j);
-    setTampilTerj(false);
-  };
-
   const shell = "mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-lg px-page-margin pb-gutter-lg";
 
   if (soal.length === 0)
@@ -144,6 +140,8 @@ export default function Simulasi({
           <p className={`text-body-md ${redup}`}>{soal.length} soal, {durasiMenit} menit. Nilai dan pembahasan keluar di akhir.</p>
           <ul className={`flex list-disc flex-col gap-gutter-xs pl-5 text-body-md ${redup}`}>
             <li>Jawaban bisa diganti sampai kamu tekan Selesai.</li>
+            <li>Belum yakin? Tandai ragu-ragu, lalu periksa lagi sebelum selesai.</li>
+            <li>Terjemahan baru muncul di pembahasan, seperti ujian aslinya.</li>
             <li>Waktu tetap berjalan walau halaman ditutup.</li>
           </ul>
         </section>
@@ -159,6 +157,7 @@ export default function Simulasi({
   const simpan = menyimpan[s.id];
   const adaSimpan = Object.keys(menyimpan).length > 0;
   const kosong = soal.flatMap((q, n) => (dijawab[q.id] === undefined ? [n + 1] : []));
+  const nomorRagu = soal.flatMap((q, n) => (ragu.includes(q.id) ? [n + 1] : []));
   const tombolGeser = "!w-14 shrink-0 !px-0";
   return (
     <div className={shell}>
@@ -181,9 +180,7 @@ export default function Simulasi({
           teks={s.teks_ja}
           gambar={s.gambar_url}
           opsi={s.opsi}
-          terjemahan={terjemahan[s.id]}
-          tampilTerjemahan={tampilTerj}
-          onToggleTerjemahan={() => setTampilTerj((v) => !v)}
+          aksi={<TombolRagu aktif={ragu.includes(s.id)} onGanti={() => gantiRagu(s.id)} />}
           hasil={null}
           pilih={simpan ?? dijawab[s.id] ?? null}
           disabled={pending || sisa === 0 || simpan !== undefined}
@@ -196,18 +193,18 @@ export default function Simulasi({
       </main>
 
       <footer className="sticky bottom-0 z-10 -mx-page-margin -mb-gutter-lg flex gap-gutter-sm border-t-2 border-light-outline-variant bg-light-background px-page-margin pt-gutter-md pb-aman dark:border-dark-outline-variant dark:bg-dark-background">
-        <button type="button" onClick={() => ganti(i - 1)} disabled={i === 0} aria-label="Soal sebelumnya" className={`${btnSecondary} ${tombolGeser}`}><Icon name="arrow_back" className="text-[22px]" /></button>
+        <button type="button" onClick={() => setI(i - 1)} disabled={i === 0} aria-label="Soal sebelumnya" className={`${btnSecondary} ${tombolGeser}`}><Icon name="arrow_back" className="text-[22px]" /></button>
         <button type="button" onClick={() => setLembar("selesai")} disabled={pending} className={btnSecondary}>{pending && <Spinner />}Selesai</button>
-        <button type="button" onClick={() => ganti(i + 1)} disabled={i + 1 === soal.length} aria-label="Soal berikutnya" className={`${btnPrimary} ${tombolGeser}`}><Icon name="arrow_forward" className="text-[22px]" /></button>
+        <button type="button" onClick={() => setI(i + 1)} disabled={i + 1 === soal.length} aria-label="Soal berikutnya" className={`${btnPrimary} ${tombolGeser}`}><Icon name="arrow_forward" className="text-[22px]" /></button>
       </footer>
 
       <LembarNomor
-        buka={lembar === "nomor"} onTutup={tutupLembar} total={soal.length} sekarang={i + 1} kosong={kosong}
-        onPilih={(n) => { ganti(n - 1); setLembar(null); }}
+        buka={lembar === "nomor"} onTutup={tutupLembar} total={soal.length} sekarang={i + 1} kosong={kosong} ragu={nomorRagu}
+        onPilih={(n) => { setI(n - 1); setLembar(null); }}
       />
       <LembarSelesai
-        buka={lembar === "selesai"} onTutup={tutupLembar} kosong={kosong} sisa={mmss(sisa)} proses={pending || adaSimpan}
-        onKosong={() => setLembar("nomor")} onSelesai={() => start(tutup)}
+        buka={lembar === "selesai"} onTutup={tutupLembar} kosong={kosong} ragu={nomorRagu} sisa={mmss(sisa)} proses={pending || adaSimpan}
+        onPeriksa={() => setLembar("nomor")} onSelesai={() => start(tutup)}
       >
         <GagalNote error={error} onUlang={ulang} />
       </LembarSelesai>

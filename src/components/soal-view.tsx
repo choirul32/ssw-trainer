@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Icon, Spinner } from "@/components/ui";
 import { Furigana, TeksCampur } from "@/lib/furigana";
 
@@ -9,14 +9,16 @@ const redup = "text-light-on-surface-variant dark:text-dark-on-surface-variant";
 const huruf = (n: number) => String.fromCharCode(65 + n);
 
 // Kertas soal ala buku latihan: label 問n, teks bergaris, terjemahan lipat.
-export function KertasSoal({ nomor, teks, gambar, urutan, terjemahan, tampilTerjemahan, onToggleTerjemahan }: {
+// aksi = tombol di pojok kanan bila tanpa terjemahan (simulasi: tanda ragu-ragu).
+export function KertasSoal({ nomor, teks, gambar, urutan, terjemahan, tampilTerjemahan = false, onToggleTerjemahan, aksi }: {
   nomor?: number;
   teks: string;
   gambar?: string | null;
   urutan?: number[];
   terjemahan?: Terjemahan | null;
-  tampilTerjemahan: boolean;
-  onToggleTerjemahan: () => void;
+  tampilTerjemahan?: boolean;
+  onToggleTerjemahan?: () => void;
+  aksi?: ReactNode;
 }) {
   // Soal berganti dan tombol yang tadi ditekan sudah hilang: fokus (dan layar) pindah ke soal baru.
   const ref = useRef<HTMLElement>(null);
@@ -44,6 +46,7 @@ export function KertasSoal({ nomor, teks, gambar, urutan, terjemahan, tampilTerj
             <Icon name="translate" className="text-[18px]" /> {tampilTerjemahan ? "Tutup terjemahan" : "Terjemahan"}
           </button>
         )}
+        {aksi}
       </div>
       <p lang="ja" className="garis-buku font-jp text-jp-question text-light-ink-jp dark:text-dark-ink-jp">
         <Furigana text={teks} />
@@ -135,7 +138,7 @@ export function DaftarOpsi({ opsi, urutan, hasil, pilih, disabled, menunggu = fa
 
 // Tampilan satu soal (tanpa state server): dipakai Latihan, Harian, Simulasi, Coba.
 export default function SoalView({
-  nomor, teks, gambar, opsi, urutan, terjemahan, tampilTerjemahan, onToggleTerjemahan, hasil, pilih, disabled, menunggu = false, onPilih,
+  nomor, teks, gambar, opsi, urutan, terjemahan, tampilTerjemahan, onToggleTerjemahan, aksi, hasil, pilih, disabled, menunggu = false, onPilih,
 }: {
   nomor?: number;
   teks: string;
@@ -143,8 +146,9 @@ export default function SoalView({
   opsi: string[];
   urutan?: number[];
   terjemahan?: Terjemahan | null;
-  tampilTerjemahan: boolean;
-  onToggleTerjemahan: () => void;
+  tampilTerjemahan?: boolean;
+  onToggleTerjemahan?: () => void;
+  aksi?: ReactNode;
   hasil: HasilView | null;
   pilih: number | null;
   disabled: boolean;
@@ -153,7 +157,7 @@ export default function SoalView({
 }) {
   return (
     <>
-      <KertasSoal nomor={nomor} teks={teks} gambar={gambar} urutan={urutan} terjemahan={terjemahan} tampilTerjemahan={tampilTerjemahan} onToggleTerjemahan={onToggleTerjemahan} />
+      <KertasSoal nomor={nomor} teks={teks} gambar={gambar} urutan={urutan} terjemahan={terjemahan} tampilTerjemahan={tampilTerjemahan} onToggleTerjemahan={onToggleTerjemahan} aksi={aksi} />
 
       <DaftarOpsi opsi={opsi} urutan={urutan} hasil={hasil} pilih={pilih} disabled={disabled} menunggu={menunggu} onPilih={onPilih} />
     </>
