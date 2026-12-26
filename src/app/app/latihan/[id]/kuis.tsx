@@ -20,24 +20,22 @@ const awalDari = (soal: Soal[], dijawab: string[] = []) => {
   return k < 0 ? Math.max(soal.length - 1, 0) : k;
 };
 
-export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/paket", judul, soal: soalAsli, terjemahan, pernahSalah }: { packageId: string | null; attemptId?: string; dijawab?: string[]; kembali?: string; judul: string; soal: Soal[]; terjemahan: Record<string, Terjemahan>; pernahSalah?: string[] }) {
-  const [attempt, setAttempt] = useState<string | null>(attemptId ?? null);
-  // Paket: diacak per attempt saat Mulai. Harian: urutan dari server.
+export default function Kuis({ packageId, kembali, judul, soal: soalAsli, terjemahan, pernahSalah }: { packageId: string; kembali: string; judul: string; soal: Soal[]; terjemahan: Record<string, Terjemahan>; pernahSalah?: string[] }) {
+  const [attempt, setAttempt] = useState<string | null>(null);
+  // Diacak per attempt saat Mulai.
   const [soal, setSoal] = useState(soalAsli);
-  const [mulaiDari, setMulaiDari] = useState(() => awalDari(soal, dijawab));
+  const [mulaiDari, setMulaiDari] = useState(0);
   const [akhir, setAkhir] = useState<{ skor: number; salah: Bahas[] | null } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const [ulang, setUlang] = useState<(() => void) | null>(null);
-
-  const harian = kembali === "/app";
 
   const mulai = () =>
     start(async () => {
       setError(null);
       setUlang(null);
       try {
-        const r = await mulaiLatihan(packageId!);
+        const r = await mulaiLatihan(packageId);
         if (r.id) {
           const urut = urutkanSoal(soalAsli, r.id, r.dijawab);
           setSoal(urut);
@@ -51,13 +49,13 @@ export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/pa
     });
 
   const selesaikan = async () => {
-    const r = await selesaiLatihan(attempt!, !harian);
+    const r = await selesaiLatihan(attempt!);
     if (r.skor === undefined) return r.error ?? "Gagal.";
     setAkhir({ skor: r.skor, salah: r.salah ?? null });
   };
 
   const shell = "mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-lg px-page-margin pb-gutter-lg";
-  const tutupLabel = harian ? "Kembali ke beranda" : "Kembali ke paket";
+  const tutupLabel = "Kembali ke paket";
 
   if (soal.length === 0)
     return (
@@ -69,7 +67,7 @@ export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/pa
     );
 
   if (akhir)
-    return <HasilLatihan packageId={packageId} harian={harian} kembali={kembali} tutupLabel={tutupLabel} judul={judul} skor={akhir.skor} salah={akhir.salah} soal={soal} terjemahan={terjemahan} />;
+    return <HasilLatihan packageId={packageId} kembali={kembali} tutupLabel={tutupLabel} judul={judul} skor={akhir.skor} salah={akhir.salah} soal={soal} terjemahan={terjemahan} />;
 
   if (!attempt)
     return (

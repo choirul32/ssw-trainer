@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import AkhirHarian from "@/components/akhir-harian";
 import { ButirBahas, type Bahas } from "@/components/butir-bahas";
 import type { Soal } from "@/components/soal-sesi";
 import type { Terjemahan } from "@/components/soal-view";
@@ -10,10 +9,9 @@ import { btnPrimary, btnSecondary, card, Icon, Konfeti, muted } from "@/componen
 import { fokusMasuk } from "@/lib/fokus";
 import Ulangan from "./ulangan";
 
-// Layar akhir latihan. salah = null: sesi harian (tanpa daftar) atau daftar gagal dimuat.
-export default function HasilLatihan({ packageId, harian, kembali, tutupLabel, judul, skor, salah, soal, terjemahan }: {
-  packageId: string | null;
-  harian: boolean;
+// Layar akhir latihan. salah = null: daftar gagal dimuat.
+export default function HasilLatihan({ packageId, kembali, tutupLabel, judul, skor, salah, soal, terjemahan }: {
+  packageId: string;
   kembali: string;
   tutupLabel: string;
   judul: string;
@@ -44,7 +42,7 @@ export default function HasilLatihan({ packageId, harian, kembali, tutupLabel, j
     );
 
   const persen = Math.round((skor / soal.length) * 100);
-  const siapSimulasi = !harian && packageId && persen >= 80;
+  const siapSimulasi = persen >= 80;
   const utamaUlang = butir.length > 0 && !siapSimulasi;
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-gutter-lg px-page-margin py-gutter-lg">
@@ -69,10 +67,10 @@ export default function HasilLatihan({ packageId, harian, kembali, tutupLabel, j
           <p className={`text-body-md ${muted}`}>Latihanmu sudah 80% ke atas. Sekarang ukur dengan waktu, nilainya keluar di akhir.</p>
           <Link href={`/app/simulasi/${packageId}`} className={btnPrimary}>Mulai simulasi</Link>
         </section>
-      ) : !harian && (
+      ) : (
         <p className={`${card} text-body-md ${muted}`}>Ulangi latihan sampai 80% ke atas, lalu coba simulasinya.</p>
       )}
-      {!harian && !salah && <p className={`text-center text-body-md ${muted}`}>Daftar soal yang salah belum bisa dimuat. Skormu sudah tersimpan.</p>}
+      {!salah && <p className={`text-center text-body-md ${muted}`}>Daftar soal yang salah belum bisa dimuat. Skormu sudah tersimpan.</p>}
       {butir.length > 0 && (
         <section aria-labelledby="soal-salah" className="flex flex-col gap-gutter-sm">
           <h2 id="soal-salah" className="font-title text-title-md">Soal yang salah</h2>
@@ -82,7 +80,7 @@ export default function HasilLatihan({ packageId, harian, kembali, tutupLabel, j
           </button>
         </section>
       )}
-      {harian ? <AkhirHarian /> : <Link href={kembali} className={siapSimulasi || utamaUlang ? btnSecondary : btnPrimary}>{tutupLabel}</Link>}
+      <Link href={kembali} className={siapSimulasi || utamaUlang ? btnSecondary : btnPrimary}>{tutupLabel}</Link>
     </main>
   );
 }

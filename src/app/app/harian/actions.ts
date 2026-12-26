@@ -1,10 +1,12 @@
 "use server";
 
-import { ringkasanHari, sisaHarian, type SisaHarian } from "@/lib/harian";
 import { createClient } from "@/lib/supabase/server";
+import { muatBabak, tutupBabak, type AkhirBabak, type Muatan } from "./muat";
 
-export async function ambilSisa(): Promise<SisaHarian | null> {
-  const supabase = await createClient();
-  const h = await ringkasanHari(supabase);
-  return h && sisaHarian(supabase, h);
+export async function ambilBabak(): Promise<Muatan> {
+  return muatBabak(await createClient());
+}
+
+export async function akhiriBabak(attemptId: string | null): Promise<AkhirBabak | null> {
+  return tutupBabak(await createClient(), attemptId);
 }
