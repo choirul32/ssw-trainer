@@ -1,6 +1,8 @@
 import { createClient } from "@/lib/supabase/server";
-import { card, Chip, Icon, muted } from "@/components/ui";
+import DeretHari from "@/components/deret-hari";
 import ThemeToggle from "@/components/theme-toggle";
+import { card, Chip, muted } from "@/components/ui";
+import { deret7Hari, rekorStreak, ringkasanHari, statistik7Hari } from "@/lib/harian";
 
 const SIAP = 80; // persen simulasi terbaik agar satu paket dihitung siap
 
@@ -17,24 +19,18 @@ export const metadata = { title: "Progres" };
 
 export default async function Progres() {
   const supabase = await createClient();
-  // Hari WIB (ADR-07).
-  const wib = (selisih: number) => new Date(Date.now() + 7 * 3600e3 - selisih * 864e5).toISOString().slice(0, 10);
   // RLS membatasi ke data milik sendiri.
-  const [{ data: riwayat }, { data: rs }, { data: paketRows }, { data: stats }] = await Promise.all([
+  const [{ data: riwayat }, h, { data: paketRows }, stats, rekor] = await Promise.all([
     supabase.from("attempts").select("package_id, mode, skor").in("mode", ["latihan", "simulasi"]).not("selesai", "is", null).not("skor", "is", null),
-    supabase.rpc("ringkasan_hari"),
+    ringkasanHari(supabase),
     supabase.from("packages").select("id, judul, questions(count)").order("urutan"),
-    supabase.from("daily_stats").select("tanggal, kartu, soal, kartu_habis").gte("tanggal", wib(6)),
+    statistik7Hari(supabase),
+    rekorStreak(supabase),
   ]);
-
-  const h = (Array.isArray(rs) ? rs[0] : rs) as { streak: number; target_kartu: number; target_soal: number } | null;
   const streak = h?.streak ?? 0;
-  const hari = Array.from({ length: 7 }, (_, i) => {
-    const tgl = wib(6 - i);
-    const r = stats?.find((x) => x.tanggal === tgl);
-    const nama = (weekday: "short" | "long") => new Date(tgl + "T00:00:00Z").toLocaleDateString("id-ID", { weekday, timeZone: "UTC" });
-    return { tgl, pendek: nama("short"), panjang: nama("long"), ok: !!h && ((r?.kartu ?? 0) >= h.target_kartu || !!r?.kartu_habis) && (r?.soal ?? 0) >= h.target_soal, hariIni: i === 6 };
-  });
+  const jSoal = stats.reduce((a, r) => a + r.soal, 0);
+  const akurasi = jSoal ? `${Math.round((stats.reduce((a, r) => a + r.benar, 0) / jSoal) * 100)}%` : "–";
+  const hariIni = h ? `${Math.min(h.kartu, h.target_kartu) + Math.min(h.soal, h.target_soal)}/${h.target_kartu + h.target_soal}` : "–";
 
   // Skor terbaik per paket. n = 0: soal disembunyikan RLS (terkunci) atau paket kosong, persen tidak bisa dihitung.
   const paket = (paketRows ?? []).map((p) => {
@@ -54,6 +50,15 @@ export default async function Progres() {
         <ThemeToggle />
       </header>
       <div className="flex flex-col gap-gutter-md">
+        <dl className="grid grid-cols-3 gap-gutter-sm">
+          {([["Hari ini", hariIni], ["Akurasi 7 hari", akurasi], ["Paket dilatih", `${paket.filter((p) => p.latihan !== null).length}/${paket.filter((p) => p.n > 0).length}`]] as const).map(([l, v]) => (
+            <div key={l} className={`${card} flex flex-col justify-between gap-gutter-xs !p-gutter-md`}>
+              <dt className={`font-label text-label-sm ${muted}`}>{l}</dt>
+              <dd className="font-title text-title-md tabular-nums">{v}</dd>
+            </div>
+          ))}
+        </dl>
+
         <section aria-labelledby="kesiapan" className={`${card} flex flex-col gap-gutter-md`}>
           <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
             <h2 id="kesiapan" className="font-title text-title-md">Kesiapan ujian</h2>
@@ -66,23 +71,9 @@ export default async function Progres() {
         <section aria-labelledby="tujuh-hari" className={`${card} flex flex-col gap-gutter-md`}>
           <div className="flex items-baseline justify-between gap-gutter-sm">
             <h2 id="tujuh-hari" className="font-title text-title-md">7 hari terakhir</h2>
-            <span className={`font-label text-label-sm tabular-nums ${muted}`}>{streak > 0 ? `${streak} hari beruntun` : "Target harian"}</span>
+            <span className={`font-label text-label-sm tabular-nums ${muted}`}>{[streak > 0 && `${streak} hari beruntun`, rekor > 0 && `rekor ${rekor}`].filter(Boolean).join(" · ") || "Target harian"}</span>
           </div>
-          <ol className="grid grid-cols-7 gap-gutter-xs">
-            {hari.map((d) => (
-              <li key={d.tgl} className="flex flex-col items-center gap-gutter-xs">
-                <span
-                  role="img" aria-label={`${d.panjang}${d.hariIni ? " (hari ini)" : ""}: target ${d.ok ? "tercapai" : "belum tercapai"}`}
-                  className={`flex size-8 items-center justify-center rounded-full border-2 ${d.ok
-                    ? "border-light-primary bg-light-primary text-light-on-primary dark:border-dark-primary dark:bg-dark-primary dark:text-dark-on-primary"
-                    : d.hariIni ? "border-light-primary dark:border-dark-primary" : "border-light-outline-variant dark:border-dark-outline-variant"}`}
-                >
-                  {d.ok && <Icon name="check" className="text-[18px]" />}
-                </span>
-                <span aria-hidden="true" className={`font-label text-label-sm ${d.hariIni ? "" : muted}`}>{d.pendek}</span>
-              </li>
-            ))}
-          </ol>
+          <DeretHari hari={deret7Hari(stats, h)} />
         </section>
 
         <section aria-labelledby="per-paket" className={`${card} flex flex-col gap-gutter-md`}>

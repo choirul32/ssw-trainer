@@ -97,6 +97,7 @@
   --animate-denyut-pelan: kedip 1.4s ease-in-out infinite;
   --animate-konfeti: konfeti 1.6s cubic-bezier(0.2, 0.6, 0.4, 1) both;
   --animate-isi: isi 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-cap: cap 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) 0.9s both;
   --animate-naik: naik 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 
   --radius-sm: 8px;
@@ -184,6 +185,19 @@ rt { font-size: 11px; line-height: 14px; font-weight: 500; }
 .spin-aman { animation: putar 0.7s linear infinite; }
 @keyframes naik { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 @keyframes isi { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Adegan peternakan: nilai lama -> baru lewat variabel --dari/--ke. */
+@keyframes cap { from { transform: scale(0); } to { transform: none; } }
+@keyframes ternak-tumbuh { from { transform: scale(var(--dari)); } to { transform: scale(1); } }
+@keyframes ternak-geser { from { transform: translateY(var(--dari)); } to { transform: translateY(var(--ke)); } }
+@keyframes ternak-subur { from { opacity: var(--dari); } to { opacity: var(--ke); } }
+@keyframes sapi-angguk { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-5deg); } }
+@keyframes sapi-kibas { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
+.ternak-tumbuh { transform-origin: 0 0; animation: ternak-tumbuh 1.1s cubic-bezier(0.2, 0.9, 0.3, 1.15) 0.25s both; }
+.ternak-geser { animation: ternak-geser 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.ternak-subur { animation: ternak-subur 1.4s ease-out both; }
+.sapi-kepala { transform-origin: 0 0; animation: sapi-angguk 3s ease-in-out 2; }
+.sapi-ekor { transform-origin: 60px -72px; animation: sapi-kibas 1.5s ease-in-out 4; }
 
 .tunas-daun { transform-box: fill-box; transform-origin: 50% 100%; }
 

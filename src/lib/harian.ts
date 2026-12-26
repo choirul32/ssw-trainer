@@ -47,3 +47,26 @@ export async function soalPernahSalah(db: Db, ids: string[]): Promise<string[]> 
   for (const w of data ?? []) if (!terakhir.has(w.question_id)) terakhir.set(w.question_id, w.benar);
   return [...terakhir].filter(([, benar]) => !benar).map(([id]) => id);
 }
+
+export type StatHari = { tanggal: string; kartu: number; soal: number; benar: number; kartu_habis: boolean };
+export type Hari = { tgl: string; pendek: string; panjang: string; ok: boolean };
+
+// Hari WIB (ADR-07), sekian hari sebelum hari ini.
+export const wib = (selisih = 0) => new Date(Date.now() + 7 * 3600e3 - selisih * 864e5).toISOString().slice(0, 10);
+
+export async function statistik7Hari(db: Db): Promise<StatHari[]> {
+  const { data } = await db.from("daily_stats").select("tanggal, kartu, soal, benar, kartu_habis").gte("tanggal", wib(6));
+  return (data ?? []) as StatHari[];
+}
+
+export function deret7Hari(stats: StatHari[], h: Ringkas | null): Hari[] {
+  return Array.from({ length: 7 }, (_, i) => {
+    const tgl = wib(6 - i);
+    const r = stats.find((x) => x.tanggal === tgl);
+    const nama = (weekday: "short" | "long") => new Date(tgl + "T00:00:00Z").toLocaleDateString("id-ID", { weekday, timeZone: "UTC" });
+    return { tgl, pendek: nama("short"), panjang: nama("long"), ok: !!h && ((r?.kartu ?? 0) >= h.target_kartu || !!r?.kartu_habis) && (r?.soal ?? 0) >= h.target_soal };
+  });
+}
+
+// Kartu yang habis hari ini dihitung sebagai target kartu tercapai (0030).
+export const denganKartuHabis = (h: Ringkas, habis: boolean): Ringkas => (habis ? { ...h, kartu: Math.max(h.kartu, h.target_kartu) } : h);

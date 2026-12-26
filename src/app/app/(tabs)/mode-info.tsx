@@ -25,7 +25,7 @@ export default function ModeInfo() {
         Bedanya apa?
       </button>
       <Lembar buka={buka} onTutup={() => setBuka(false)} judul="Empat cara belajar">
-        <p className={`text-body-md ${muted}`}>Ikuti urutannya. Kalau bingung mulai dari mana, tekan <b>Lanjutkan</b> di beranda.</p>
+        <p className={`text-body-md ${muted}`}>Ikuti urutannya. Kalau bingung mulai dari mana, tekan tombol hijau di beranda.</p>
         <table className="w-full overflow-hidden rounded-lg border-2 border-separate border-spacing-0 border-light-outline-variant text-body-md dark:border-dark-outline-variant">
           <thead className="bg-light-surface-container-low dark:bg-dark-surface-container-low">
             <tr className="font-label text-label-sm">

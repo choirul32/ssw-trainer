@@ -196,9 +196,9 @@ export function KerangkaDaftar({ nav = true }: { nav?: boolean }) {
 export function KerangkaBeranda() {
   return (
     <Kerangka nav>
-      <Blok className="h-8 w-1/2" />
-      <Blok className="h-40 w-full" />
-      <div className="grid grid-cols-3 gap-gutter-md"><Blok className="h-20" /><Blok className="h-20" /><Blok className="h-20" /></div>
+      <Blok className="-mx-page-margin -mt-gutter-lg h-[clamp(290px,46dvh,380px)] !rounded-none" />
+      <Blok className="h-12 w-2/3" />
+      <Blok className="h-14 w-full" />
       <Blok className="h-14 w-full" />
       <Blok className="h-14 w-full" />
     </Kerangka>
