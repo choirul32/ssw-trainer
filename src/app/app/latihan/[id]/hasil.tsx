@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useState } from "react";
 import AkhirHarian from "@/components/akhir-harian";
 import { ButirBahas, type Bahas } from "@/components/butir-bahas";
+import type { Soal } from "@/components/soal-sesi";
 import type { Terjemahan } from "@/components/soal-view";
 import { btnPrimary, btnSecondary, card, Icon, Konfeti, muted } from "@/components/ui";
 import { fokusMasuk } from "@/lib/fokus";
-import type { Soal } from "./kuis";
 import Ulangan from "./ulangan";
 
 // Layar akhir latihan. salah = null: sesi harian (tanpa daftar) atau daftar gagal dimuat.

@@ -1,31 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition } from "react";
-import { GagalNote } from "@/components/gagal-note";
-import { KoneksiLambat, PESAN_OFFLINE } from "@/components/pending";
-import { SesiBar, UmpanBalik } from "@/components/sesi";
-import { btnPrimary, btnSecondary, card, Chip, Icon, Konfeti, muted as redup } from "@/components/ui";
-import SoalView, { type Terjemahan } from "@/components/soal-view";
-import { urutanOpsi } from "@/lib/acak";
-import { TeksCampur } from "@/lib/furigana";
+import { useState } from "react";
+import { SesiBar } from "@/components/sesi";
+import { btnPrimary, btnSecondary, card, Chip, Konfeti, muted as redup } from "@/components/ui";
+import SoalSesi, { type Soal } from "@/components/soal-sesi";
+import type { Terjemahan } from "@/components/soal-view";
 import { HARGA, ISI_PAKET, MASA_AKTIF, waAdmin } from "@/lib/harga";
-import type { Hasil } from "../app/latihan/actions";
 import { jawabCoba } from "./actions";
-
-type Soal = { id: string; teks_ja: string; opsi: string[]; gambar_url: string | null };
 
 export default function Coba({ soal, terjemahan, benih: benihAwal }: { soal: Soal[]; terjemahan: Record<string, Terjemahan>; benih: string }) {
   const [benih] = useState(benihAwal); // tetap walau halaman dirender ulang server di tengah sesi
-  const [i, setI] = useState(0);
-  const [hasil, setHasil] = useState<Hasil | null>(null);
-  const [pilih, setPilih] = useState<number | null>(null);
   const [benar, setBenar] = useState(0);
   const [selesai, setSelesai] = useState(false);
-  const [tampilTerj, setTampilTerj] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [pending, start] = useTransition();
-  const [ulang, setUlang] = useState<(() => void) | null>(null);
 
   const shell = "mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-lg px-page-margin pb-gutter-lg";
 
@@ -63,72 +50,18 @@ export default function Coba({ soal, terjemahan, benih: benihAwal }: { soal: Soa
     );
   }
 
-  const pilihJawaban = (n: number) =>
-    start(async () => {
-      if (hasil) return;
-      setError(null);
-      setUlang(null);
-      setPilih(n);
-      try {
-        const r = await jawabCoba(soal[i].id, n);
-        if (r.hasil) {
-          setHasil(r.hasil);
-          if (r.hasil.benar) setBenar((v) => v + 1);
-        } else {
-          setPilih(null);
-          setError(r.error ?? "Gagal.");
-        }
-      } catch {
-        setPilih(null);
-        setError(PESAN_OFFLINE);
-        setUlang(() => () => pilihJawaban(n));
-      }
-    });
-
-  const lanjut = () => {
-    if (i + 1 >= soal.length) return setSelesai(true);
-    setI(i + 1);
-    setHasil(null);
-    setPilih(null);
-    setTampilTerj(false);
-  };
-
-  const s = soal[i];
   return (
-    <div className={shell}>
-      <SesiBar href="/" labelTutup="Keluar dari coba" n={i + (hasil ? 1 : 0)} total={soal.length} label="Kemajuan coba" />
-
-      <main className="flex flex-1 flex-col gap-gutter-md">
-        <h1 className="sr-only">Coba soal gratis</h1>
-        <div><Chip>Mode coba · jawaban tidak disimpan</Chip></div>
-        <SoalView
-          nomor={i + 1}
-          teks={s.teks_ja}
-          gambar={s.gambar_url}
-          opsi={s.opsi}
-          urutan={urutanOpsi(s.opsi, `${benih}:${s.id}`)}
-          terjemahan={terjemahan[s.id]}
-          tampilTerjemahan={tampilTerj}
-          onToggleTerjemahan={() => setTampilTerj((v) => !v)}
-          hasil={hasil}
-          pilih={pilih}
-          disabled={pending}
-          menunggu={pending}
-          onPilih={pilihJawaban}
-        />
-        <GagalNote error={error} onUlang={ulang} />
-        <KoneksiLambat aktif={pending} />
-      </main>
-
-      {hasil && (
-        <UmpanBalik benar={hasil.benar}>
-          {hasil.penjelasan && <p className="text-body-md"><TeksCampur text={hasil.penjelasan} /></p>}
-          <button onClick={lanjut} className={btnPrimary}>
-            <span>{i + 1 < soal.length ? "Lanjut" : "Lihat skor"}</span>
-            <Icon name="arrow_forward" className="text-[20px]" />
-          </button>
-        </UmpanBalik>
-      )}
-    </div>
+    <SoalSesi
+      soal={soal}
+      terjemahan={terjemahan}
+      judul="Coba soal gratis"
+      benih={benih}
+      jawab={jawabCoba}
+      onJawab={(ok) => ok && setBenar((v) => v + 1)}
+      onSelesai={() => setSelesai(true)}
+      labelAkhir="Lihat skor"
+      tutup={{ label: "Keluar dari coba", href: "/" }}
+      atas={<div><Chip>Mode coba · jawaban tidak disimpan</Chip></div>}
+    />
   );
 }

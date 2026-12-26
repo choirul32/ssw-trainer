@@ -1,20 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import { useState, useTransition } from "react";
-import { btnPrimary, btnSecondary, card, Icon, Spinner } from "@/components/ui";
+import { btnPrimary, card, Icon, Spinner } from "@/components/ui";
 import type { Bahas } from "@/components/butir-bahas";
 import { GagalNote } from "@/components/gagal-note";
 import { KoneksiLambat, PESAN_OFFLINE } from "@/components/pending";
-import { LaporSoal } from "@/components/lapor-soal";
-import { Lembar, SesiBar, UmpanBalik } from "@/components/sesi";
-import SoalView, { type Terjemahan } from "@/components/soal-view";
-import { urutanOpsi, urutkanSoal } from "@/lib/acak";
-import { TeksCampur } from "@/lib/furigana";
-import { jawab, mulaiLatihan, selesaiLatihan, type Hasil } from "../actions";
+import { SesiBar } from "@/components/sesi";
+import SoalSesi, { type Soal } from "@/components/soal-sesi";
+import type { Terjemahan } from "@/components/soal-view";
+import { urutkanSoal } from "@/lib/acak";
+import { jawab, mulaiLatihan, selesaiLatihan } from "../actions";
 import HasilLatihan from "./hasil";
-
-export type Soal = { id: string; teks_ja: string; opsi: string[]; gambar_url: string | null };
 
 const redup = "text-light-on-surface-variant dark:text-dark-on-surface-variant";
 
@@ -28,11 +24,8 @@ export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/pa
   const [attempt, setAttempt] = useState<string | null>(attemptId ?? null);
   // Paket: diacak per attempt saat Mulai. Harian: urutan dari server.
   const [soal, setSoal] = useState(soalAsli);
-  const [i, setI] = useState(() => awalDari(soal, dijawab));
-  const [hasil, setHasil] = useState<Hasil | null>(null);
-  const [pilih, setPilih] = useState<number | null>(null);
+  const [mulaiDari, setMulaiDari] = useState(() => awalDari(soal, dijawab));
   const [akhir, setAkhir] = useState<{ skor: number; salah: Bahas[] | null } | null>(null);
-  const [tampilTerj, setTampilTerj] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const [ulang, setUlang] = useState<(() => void) | null>(null);
@@ -48,7 +41,7 @@ export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/pa
         if (r.id) {
           const urut = urutkanSoal(soalAsli, r.id, r.dijawab);
           setSoal(urut);
-          setI(awalDari(urut, r.dijawab));
+          setMulaiDari(awalDari(urut, r.dijawab));
           setAttempt(r.id);
         } else setError(r.error ?? "Gagal.");
       } catch {
@@ -57,48 +50,12 @@ export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/pa
       }
     });
 
-  const pilihJawaban = (n: number) =>
-    start(async () => {
-      if (!attempt || hasil) return;
-      setError(null);
-      setUlang(null);
-      setPilih(n);
-      try {
-        const r = await jawab(attempt, soal[i].id, n);
-        if (r.hasil) setHasil(r.hasil);
-        else {
-          setPilih(null);
-          setError(r.error ?? "Gagal.");
-        }
-      } catch {
-        setPilih(null);
-        setError(PESAN_OFFLINE);
-        setUlang(() => () => pilihJawaban(n));
-      }
-    });
+  const selesaikan = async () => {
+    const r = await selesaiLatihan(attempt!, !harian);
+    if (r.skor === undefined) return r.error ?? "Gagal.";
+    setAkhir({ skor: r.skor, salah: r.salah ?? null });
+  };
 
-  const lanjut = () =>
-    start(async () => {
-      if (i + 1 < soal.length) {
-        setI(i + 1);
-        setHasil(null);
-        setPilih(null);
-        setTampilTerj(false);
-        return;
-      }
-      setError(null);
-      setUlang(null);
-      try {
-        const r = await selesaiLatihan(attempt!, !harian);
-        if (r.skor !== undefined) setAkhir({ skor: r.skor, salah: r.salah ?? null });
-        else setError(r.error ?? "Gagal.");
-      } catch {
-        setError(PESAN_OFFLINE);
-        setUlang(() => lanjut);
-      }
-    });
-
-  const [berhenti, setBerhenti] = useState(false);
   const shell = "mx-auto flex min-h-dvh w-full max-w-md flex-col gap-gutter-lg px-page-margin pb-gutter-lg";
   const tutupLabel = harian ? "Kembali ke beranda" : "Kembali ke paket";
 
@@ -130,53 +87,21 @@ export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/pa
       </main>
     );
 
-  const s = soal[i];
-  const terjawab = i + (hasil ? 1 : 0);
   return (
-    <div className={shell}>
-      <SesiBar href={kembali} labelTutup="Berhenti" onTutup={() => setBerhenti(true)} n={terjawab} total={soal.length} label={`Kemajuan ${judul}`} />
-
-      <main className="flex flex-1 flex-col gap-gutter-md">
-        <h1 className="sr-only">{judul}</h1>
-        <SoalView
-          nomor={i + 1}
-          teks={s.teks_ja}
-          gambar={s.gambar_url}
-          opsi={s.opsi}
-          urutan={urutanOpsi(s.opsi, `${attempt}:${s.id}`)}
-          terjemahan={terjemahan[s.id]}
-          tampilTerjemahan={tampilTerj}
-          onToggleTerjemahan={() => setTampilTerj((v) => !v)}
-          hasil={hasil}
-          pilih={pilih}
-          disabled={pending}
-          menunggu={pending}
-          onPilih={pilihJawaban}
-        />
-        {!hasil && <GagalNote error={error} onUlang={ulang} />}
-        <KoneksiLambat aktif={pending} />
-      </main>
-
-      {hasil && (
-        <UmpanBalik benar={hasil.benar}>
-          {hasil.penjelasan && <p className="text-body-md"><TeksCampur text={hasil.penjelasan} /></p>}
-          <LaporSoal key={s.id} questionId={s.id} />
-          <GagalNote error={error} onUlang={ulang} />
-          <button onClick={lanjut} disabled={pending} className={btnPrimary}>
-            {pending && <Spinner />}
-            <span>{i + 1 < soal.length ? "Lanjut" : "Selesai"}</span>
-            <Icon name="arrow_forward" className="text-[20px]" />
-          </button>
-        </UmpanBalik>
-      )}
-
-      <Lembar buka={berhenti} onTutup={() => setBerhenti(false)} judul="Berhenti dulu?">
-        <p className={`text-body-md ${redup}`}>
-          {terjawab > 0 ? `${terjawab} jawaban sudah tersimpan. Nanti lanjut dari soal ${terjawab + 1 > soal.length ? soal.length : terjawab + 1}.` : "Belum ada jawaban di sesi ini."}
-        </p>
-        <button type="button" onClick={() => setBerhenti(false)} className={btnPrimary}>Terus mengerjakan</button>
-        <Link href={kembali} className={btnSecondary}>Berhenti</Link>
-      </Lembar>
-    </div>
+    <SoalSesi
+      soal={soal}
+      terjemahan={terjemahan}
+      judul={judul}
+      benih={attempt}
+      mulai={mulaiDari}
+      jawab={(id, n) => jawab(attempt, id, n)}
+      onSelesai={selesaikan}
+      lapor
+      tutup={{
+        label: "Berhenti",
+        href: kembali,
+        pesan: (n) => (n > 0 ? `${n} jawaban sudah tersimpan. Nanti lanjut dari soal ${Math.min(n + 1, soal.length)}.` : "Belum ada jawaban di sesi ini."),
+      }}
+    />
   );
 }
