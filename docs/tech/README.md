@@ -36,7 +36,7 @@ Status: stack DISETUJUI user 2026-12-15 (Next.js + Supabase + Vercel). Hosting v
 - **ADR-06 Jadwal flashcard (usulan)**: kotak bertingkat (Leitner). Jarak hari per kotak 0→5: 0, 1, 3, 7, 12, 19. Benar = naik satu kotak, salah = kembali ke kotak 1. Angka disimpan sebagai konfigurasi supaya bisa diubah tanpa deploy. FSRS dipertimbangkan di rilis 2 setelah ada data `card_reviews`.
 - **ADR-07 Batas hari = 00:00 WIB (Asia/Jakarta)** untuk target, streak, dan `daily_stats`. Siswa yang sudah di Jepang: [KEPUTUSAN DIBUTUHKAN, rilis 2].
 - **ADR-08 Pengecoh flashcard**: 3 pilihan salah diambil dari kartu dengan kategori yang sama, supaya tidak terlalu mudah ditebak.
-- **ADR-09 Streak**: dihitung dari `daily_stats`; satu hari tanpa target dalam jendela 7 hari dimaafkan, hari kedua memutus. Target hari tercapai = (kartu >= target atau `kartu_habis`) dan soal >= target; `kartu_habis` dicatat trigger saat tidak ada lagi kartu yang bisa dibuka hari itu (0030, 2026-12-23).
+- **ADR-09 Streak**: dihitung dari `daily_stats`; satu hari tanpa target dalam jendela 7 hari dimaafkan, hari kedua memutus. Target hari tercapai = (kartu >= target atau `kartu_habis`) dan soal >= target; `kartu_habis` dicatat trigger saat tidak ada lagi kartu yang bisa dibuka hari itu (0030, 2026-12-23). `rekor_streak()` = streak terpanjang dengan aturan sama; `capaian_hari()` = istilah yang pertama kali benar + soal yang dulu salah lalu benar hari ini (0031).
 
 ## Estimasi biaya bulanan (< 500 siswa)
 Supabase free/Pro, Vercel Hobby/Pro, hosting video, domain, akun Google Play Developer (sekali bayar). Angka pasti: cek harga resmi saat memilih [A04.07].

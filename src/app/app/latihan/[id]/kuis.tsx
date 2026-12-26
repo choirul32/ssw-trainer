@@ -20,7 +20,7 @@ const awalDari = (soal: Soal[], dijawab: string[] = []) => {
   return k < 0 ? Math.max(soal.length - 1, 0) : k;
 };
 
-export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/paket", judul, soal: soalAsli, terjemahan }: { packageId: string | null; attemptId?: string; dijawab?: string[]; kembali?: string; judul: string; soal: Soal[]; terjemahan: Record<string, Terjemahan> }) {
+export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/paket", judul, soal: soalAsli, terjemahan, pernahSalah }: { packageId: string | null; attemptId?: string; dijawab?: string[]; kembali?: string; judul: string; soal: Soal[]; terjemahan: Record<string, Terjemahan>; pernahSalah?: string[] }) {
   const [attempt, setAttempt] = useState<string | null>(attemptId ?? null);
   // Paket: diacak per attempt saat Mulai. Harian: urutan dari server.
   const [soal, setSoal] = useState(soalAsli);
@@ -93,6 +93,7 @@ export default function Kuis({ packageId, attemptId, dijawab, kembali = "/app/pa
       terjemahan={terjemahan}
       judul={judul}
       benih={attempt}
+      pernahSalah={pernahSalah}
       mulai={mulaiDari}
       jawab={(id, n) => jawab(attempt, id, n)}
       onSelesai={selesaikan}

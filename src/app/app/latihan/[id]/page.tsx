@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { soalPernahSalah } from "@/lib/harian";
 import { createClient } from "@/lib/supabase/server";
 import Kuis from "./kuis";
 
@@ -23,5 +24,6 @@ export default async function LatihanPage({ params }: { params: Promise<{ id: st
   const terjemahan = Object.fromEntries(
     (terj ?? []).map((t) => [t.question_id, { teks: t.teks, opsi: t.opsi as string[] | null }]),
   );
-  return <Kuis packageId={paket.id} kembali={`/app/paket/${paket.id}`} judul={paket.judul} soal={daftar} terjemahan={terjemahan} />;
+  const pernahSalah = await soalPernahSalah(supabase, daftar.map((q) => q.id));
+  return <Kuis packageId={paket.id} kembali={`/app/paket/${paket.id}`} judul={paket.judul} soal={daftar} terjemahan={terjemahan} pernahSalah={pernahSalah} />;
 }
