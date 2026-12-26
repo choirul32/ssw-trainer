@@ -34,7 +34,7 @@ Prototype: `docs/design/prototype/v1/index.html` (buka lewat server lokal, mis. 
 
 Prototype: `docs/design/prototype/v2/index.html` (berkas tunggal, bisa langsung dibuka). Keputusan: `task.md` item 21. Yang tidak disebut di sini tetap mengikuti v1.
 
-- **Sawah**: tahap padi = `((streak - 1) mod 7) + 1`, streak 0 = bibit. Setelah panen, petak ditanami lagi dan satu jemuran padi bertambah tiap 7 hari (maks 4). Lumbung mulai hari ke-30, kincir air mulai hari ke-100. Air + matahari = babak selesai / jumlah babak. Adegan yang sama dipakai di beranda, jeda babak, dan akhir sesi.
+- **Peternakan** (tema padi diganti atas permintaan user): umur sapi = `((streak - 1) mod 7) + 1`, streak 0 = anak sapi baru. Anting telinga (耳標) menampilkan angka streak. Setelah hari ke-7 sapi dewasa pindah ke kawanan di padang belakang (tampil maks 5) dan anak sapi baru datang. Kandang mulai hari ke-30, silo pakan mulai hari ke-100. Bak pakan, rumput, dan matahari = babak selesai / jumlah babak. Adegan yang sama dipakai di beranda, jeda babak, dan akhir sesi.
 - **Bilah sesi**: satu ruas per babak. Matahari di kanan bertambah sinar tiap jawaban benar; mulai 3 beruntun angkanya tampil dan bilah berwarna matahari. Kombo berlanjut antar babak, kartu tidak dihitung.
 - **Kartu**: geser baru menilai setelah kartu dibalik (ambang 90 px); panah kiri/kanan di keyboard. "Belum" berwarna matahari, bukan merah.
 - **Getar**: benar 12 ms, kombo 12-40-12, salah 28-45-28. Tidak ada di Safari iPhone.
