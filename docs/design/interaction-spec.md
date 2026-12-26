@@ -29,3 +29,15 @@ Prototype: `docs/design/prototype/v1/index.html` (buka lewat server lokal, mis. 
 - "Ulangi yang salah" di akhir latihan dan "skor terbaik" simulasi: data sudah ada (answers/attempts), perlu query/RPC kecil.
 - Contoh pemakaian di balik kartu: tabel `terms` belum punya kolom contoh (lihat item 14).
 - Admin: rapikan saja di sistem yang sama, tanpa prototype.
+
+# Redesign v2 "tidak membosankan" (2026-12-27)
+
+Prototype: `docs/design/prototype/v2/index.html` (berkas tunggal, bisa langsung dibuka). Keputusan: `task.md` item 21. Yang tidak disebut di sini tetap mengikuti v1.
+
+- **Sawah**: tahap padi = `((streak - 1) mod 7) + 1`, streak 0 = bibit. Setelah panen, petak ditanami lagi dan satu jemuran padi bertambah tiap 7 hari (maks 4). Lumbung mulai hari ke-30, kincir air mulai hari ke-100. Air + matahari = babak selesai / jumlah babak. Adegan yang sama dipakai di beranda, jeda babak, dan akhir sesi.
+- **Bilah sesi**: satu ruas per babak. Matahari di kanan bertambah sinar tiap jawaban benar; mulai 3 beruntun angkanya tampil dan bilah berwarna matahari. Kombo berlanjut antar babak, kartu tidak dihitung.
+- **Kartu**: geser baru menilai setelah kartu dibalik (ambang 90 px); panah kiri/kanan di keyboard. "Belum" berwarna matahari, bukan merah.
+- **Getar**: benar 12 ms, kombo 12-40-12, salah 28-45-28. Tidak ada di Safari iPhone.
+- **Kalimat reaksi**, urutan prioritas: soal yang dulu salah, tonggak kombo (3/5/10), bangkit setelah salah, lalu variasi biasa. Dua kali salah beruntun = kalimat yang menenangkan.
+- **Tidak digambar di prototype, tetap ada di aplikasi**: tombol Terjemahan, Laporkan, lembar "Berhenti dulu?", gambar soal, pesan gagal/offline.
+- **Butuh data baru**: rekor streak, istilah yang baru hafal hari ini, soal yang dulu salah lalu benar, tanda "Pernah salah" per soal.

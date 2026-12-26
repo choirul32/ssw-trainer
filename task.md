@@ -87,6 +87,16 @@ Selesai dipindah ke arsip 2026-12-17: X.23 arah kartu, item 4-5, PWA/APK (item 1
     - NEXT (user): coba alur di HP dengan akun uji.coba.
     - Skill: tidak perlu pasang baru; `accessibility` untuk cek akhir.
 
+21. [ ] REDESIGN V2 "TIDAK MEMBOSANKAN" (grill 2026-12-27). Mengganti mood item 18 ("tenang & fokus") menjadi hangat dan hidup; kertas soal tetap tenang.
+    - Cakupan: beranda, sesi harian, kartu, pilihan ganda (latihan + harian + coba), layar hasil. Simulasi tetap serius (tanpa kombo/reaksi).
+    - Beranda: sawah SVG yang tumbuh + satu tombol utama + deret 7 hari + jalur belajar ringkas (3 angka pindah ke Progres). Tinggi padi = streak (bibit, hijau, menguning, panen hari ke-7, tonggak 30 dan 100); air + cahaya = progres hari ini; suasana pagi/sore/malam. Streak putus = musim tanam baru dari bibit, rekor terbaik tetap tampil, tanpa tanaman mati.
+    - Sesi harian: 3 babak (±7 kartu + 3 soal); target yang diubah siswa = ±10 item per babak. Jeda babak: Tunas, hasil babak, Lanjut / Istirahat dulu.
+    - Kartu: ketuk balik, geser kanan = Hafal, kiri = Belum; tombol tetap ada.
+    - Pilihan ganda: kombo mulai 3 benar beruntun (salah = hitungan ulang, tanpa hukuman), kalimat reaksi bervariasi, getar halus (saklar di Akun). Tanpa efek suara. Panel: benar = ringkas, penjelasan bisa dibuka; salah = penjelasan langsung terbuka; selalu ketuk Lanjut.
+    - Maskot Tunas hanya di beranda, jeda babak, akhir sesi. Akhir sesi: streak bertambah + istilah/soal yang dikuasai hari ini. Tanpa poin, level, atau lencana.
+    - Teknis: tanpa library baru, SVG/CSS ringan, hormati reduced-motion, WCAG AA. Kemungkinan 1 migrasi kecil (rekor streak, daftar dikuasai hari ini); aturan target, streak, penilaian tetap.
+    - Urut: [x] (1) 2026-12-27 prototype `docs/design/prototype/v2/index.html` (beranda, kartu, soal, jeda, akhir; panel atur streak/waktu/gelap; uji 360 px satu sesi penuh, keyboard, tanpa galat), catatan di `docs/design/interaction-spec.md` bagian v2, [ ] (2) user setujui di HP, [ ] (3) terapkan satu layar per sesi, [ ] (4) audit `accessibility`.
+
 - Izin user 2026-12-23: gambar boleh dibuat lewat Astrocade (MCP) bila memang butuh. Calon: maskot (pengganti ekspor PNG Stitch), ikon PWA, feature graphic Play Store. Cek dulu hak pakai hasilnya di luar Astrocade.
 
 - [~] 2026-12-23 gambar soal TG2: 60 soal diperiksa, hanya 2 yang merujuk 図 dan keduanya sudah berdiagram; tidak perlu gambar AI. `ayam-cerna.svg`: petunjuk jawaban bahasa Indonesia dihapus; `sapi-ukur.svg`: sapi digambar ulang (garis ukur tetap). SISA (user): ganti kedua file di Storage `gambar-soal/tg2/` dengan nama yang sama dari `scripts/konten-tg2/svg/` (produksi masih versi lama).
