@@ -87,7 +87,7 @@ Selesai dipindah ke arsip 2026-12-17: X.23 arah kartu, item 4-5, PWA/APK (item 1
     - NEXT (user): coba alur di HP dengan akun uji.coba.
     - Skill: tidak perlu pasang baru; `accessibility` untuk cek akhir.
 
-21. [ ] REDESIGN V2 "TIDAK MEMBOSANKAN" (grill 2026-12-27). Mengganti mood item 18 ("tenang & fokus") menjadi hangat dan hidup; kertas soal tetap tenang.
+21. [x] REDESIGN V2 "TIDAK MEMBOSANKAN" (grill 2026-12-27). Mengganti mood item 18 ("tenang & fokus") menjadi hangat dan hidup; kertas soal tetap tenang.
     - Cakupan: beranda, sesi harian, kartu, pilihan ganda (latihan + harian + coba), layar hasil. Simulasi tetap serius (tanpa kombo/reaksi).
     - TEMA DIGANTI 2026-12-27 atas permintaan user: bukan padi, tetapi peternakan (soal TG2 = peternakan). Berlaku untuk semua kata sawah/padi/Tunas di item ini.
     - Beranda: peternakan SVG, anak sapi yang tumbuh + satu tombol utama + deret 7 hari + jalur belajar ringkas (3 angka pindah ke Progres). Umur sapi = streak (dewasa di hari ke-7 lalu masuk kawanan, anak sapi baru datang; kandang hari 30, silo hari 100); isi bak pakan + rumput hijau = progres hari ini; suasana pagi/sore/malam. Streak putus = anak sapi baru, rekor terbaik tetap tampil, tanpa hewan sakit/mati.
@@ -96,15 +96,16 @@ Selesai dipindah ke arsip 2026-12-17: X.23 arah kartu, item 4-5, PWA/APK (item 1
     - Pilihan ganda: kombo mulai 3 benar beruntun (salah = hitungan ulang, tanpa hukuman), kalimat reaksi bervariasi, getar halus (saklar di Akun). Tanpa efek suara. Panel: benar = ringkas, penjelasan bisa dibuka; salah = penjelasan langsung terbuka; selalu ketuk Lanjut.
     - Maskot = sapi, hanya di beranda, jeda babak, akhir sesi. Tunas di landing/login ikut diganti sapi (disetujui user 2026-12-27). Akhir sesi: streak bertambah + istilah/soal yang dikuasai hari ini. Tanpa poin, level, atau lencana.
     - Teknis: tanpa library baru, SVG/CSS ringan, hormati reduced-motion, WCAG AA. Kemungkinan 1 migrasi kecil (rekor streak, daftar dikuasai hari ini); aturan target, streak, penilaian tetap.
-    - Urut: [x] (1) 2026-12-27 prototype `docs/design/prototype/v2/index.html` (beranda, kartu, soal, jeda, akhir; panel atur streak/waktu/gelap; uji 360 px satu sesi penuh, keyboard, tanpa galat), catatan di `docs/design/interaction-spec.md` bagian v2, [x] (2) 2026-12-27 prototype tema peternakan DISETUJUI user, [ ] (3) terapkan, satu langkah per sesi (di bawah), [ ] (4) audit `accessibility`.
+    - Urut: [x] (1) 2026-12-27 prototype `docs/design/prototype/v2/index.html` (beranda, kartu, soal, jeda, akhir; panel atur streak/waktu/gelap; uji 360 px satu sesi penuh, keyboard, tanpa galat), catatan di `docs/design/interaction-spec.md` bagian v2, [x] (2) 2026-12-27 prototype tema peternakan DISETUJUI user, [x] (3) 2026-12-27 diterapkan (di bawah), [x] (4) 2026-12-27 audit: axe WCAG 2.2 AA 0 pelanggaran di 14 layar terang/gelap, alur kartu lewat keyboard.
     - Langkah (3), acuan `docs/design/interaction-spec.md` bagian v2 + prototype v2:
-        - [ ] (a) NEXT pilihan ganda: kombo + matahari di `SesiBar`, kalimat reaksi, getar + saklar di Akun, panel ringkas bila benar (`sesi.tsx`, `kuis.tsx`, `coba.tsx`). Tanpa migrasi. Simulasi tidak berubah. Label "Pernah salah" menyusul di (b).
-        - [ ] (b) data server: rekor streak, istilah baru hafal hari ini, soal dulu salah lalu benar, tanda "Pernah salah" per soal. Cek dulu mana yang cukup lewat query; migrasi + tes SQL bila perlu.
-        - [ ] (c) komponen adegan `Peternakan` (sapi, bak pakan, kawanan, kandang, silo; pagi/sore/malam) + beranda baru; 3 angka pindah ke Progres.
-        - [ ] (d) kartu: geser kanan/kiri + tombol + panah keyboard.
-        - [ ] (e) sesi harian 3 babak (kartu + soal) + jeda babak; bisa berhenti dan dilanjutkan.
-        - [ ] (f) akhir sesi harian: streak bertambah + yang dikuasai hari ini.
-        - [ ] (g) maskot sapi menggantikan Tunas di landing + login; cek juga ikon PWA.
+        - [x] (a) kombo + reaksi + getar: `src/lib/kombo.ts`, `getar.ts`; pengerjaan soal kini satu komponen `src/components/soal-sesi.tsx` (latihan, ulangan, harian, coba). Simulasi tidak berubah.
+        - [x] (b) migrasi 0031 DITERAPKAN ke produksi: `rekor_streak()`, `capaian_hari()` (tes capaian_harian.sql). "Pernah salah" = jawaban terakhir salah, cukup query (`soalPernahSalah`).
+        - [x] (c) `src/components/peternakan.tsx` + `sapi.tsx` + `src/lib/ternak.ts`; beranda baru; 3 angka + rekor pindah ke Progres.
+        - [x] (d) `kartu-balik.tsx` (geser) + `kartu-sesi.tsx` (tombol, panah), dipakai halaman Kartu dan harian.
+        - [x] (e) `src/lib/babak.ts` (posisi dihitung dari jumlah kartu/soal hari ini, tanpa simpan status) + `harian/muat.ts`, `sesi.tsx`, `jeda.tsx`.
+        - [x] (f) `harian/akhir.tsx`.
+        - [x] (g) maskot sapi di landing + login; ikon PWA diganti kepala sapi (sumber `public/icons/ikon.svg`).
+    - Uji 2026-12-27: Chrome 360 px dengan Supabase tiruan, 39 cek alur lolos, tanpa error konsol. BELUM: akun sungguhan, HP sungguhan (geser, getar), TalkBack/VoiceOver. SISA: `public/screenshots/` (manifest PWA) masih tampilan lama; ikon di HP yang sudah memasang app bisa terlambat berganti.
 
 - Izin user 2026-12-23: gambar boleh dibuat lewat Astrocade (MCP) bila memang butuh. Calon: maskot (pengganti ekspor PNG Stitch), ikon PWA, feature graphic Play Store. Cek dulu hak pakai hasilnya di luar Astrocade.
 
@@ -132,4 +133,4 @@ Urutan boleh diubah; tanya user bila ragu.
 - `.mcp.json` di-commit (2026-12-16, hanya URL Supabase MCP, tanpa secret).
 - Lintas sesi: tandai item di `checklist.md` (DONE/WIP) saat selesai, bukan di sini.
 
-- PWA 2026-12-16: manifest.ts, ikon (public/icons, sementara tunas hijau, ganti dgn maskot asli), sw.js (cache aset statis saja, halaman/API tidak), offline.html, meta iOS, middleware tidak lagi mengalihkan file PWA. tsc+eslint lolos. SISA: uji installable di HP/Lighthouse setelah deploy, tombol "Pasang app" (beforeinstallprompt), bottom-nav/safe-area cek, lalu Bubblewrap (A13).
+- PWA 2026-12-16: manifest.ts, ikon (public/icons, kepala sapi sejak 2026-12-27), sw.js (cache aset statis saja, halaman/API tidak), offline.html, meta iOS, middleware tidak lagi mengalihkan file PWA. tsc+eslint lolos. SISA: uji installable di HP/Lighthouse setelah deploy, tombol "Pasang app" (beforeinstallprompt), bottom-nav/safe-area cek, lalu Bubblewrap (A13).

@@ -4,6 +4,15 @@ const HITAM = "#2C2A2E";
 const PUTIH = "#FFFDF7";
 const KAKI = [[-38, "#E6E0D3"], [34, "#E6E0D3"], [-52, PUTIH], [46, PUTIH]] as const;
 
+// Maskot berdiri sendiri (landing, login): anak sapi.
+export function MaskotSapi({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="-128 -136 216 140" aria-hidden="true" focusable="false" className={className}>
+      <Sapi tahap={2} girang />
+    </svg>
+  );
+}
+
 export function Sapi({ tahap, nomor, girang = false, jauh = false }: { tahap: number; nomor?: number; girang?: boolean; jauh?: boolean }) {
   const lebar = String(nomor ?? "").length > 2;
   return (

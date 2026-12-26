@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { btnPrimary, btnSecondary, Icon, Tunas } from "@/components/ui";
+import { MaskotSapi } from "@/components/sapi";
+import { btnPrimary, btnSecondary, Icon } from "@/components/ui";
 import { createClient } from "@/lib/supabase/server";
 import { HARGA, ISI_PAKET, MASA_AKTIF } from "@/lib/harga";
 
@@ -12,7 +13,7 @@ export default async function Home() {
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
       <div className="flex flex-1 flex-col justify-center gap-gutter-xl px-page-margin py-gutter-xl">
         <div className="flex flex-col gap-gutter-md">
-          <Tunas className="text-[72px]" />
+          <MaskotSapi className="w-36" />
           <h1 className="font-headline text-headline-lg">Latihan soal ujian SSW</h1>
           <p className="text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Soal bahasa Jepang dengan furigana dan terjemahan Indonesia. Coba dulu, tanpa daftar.

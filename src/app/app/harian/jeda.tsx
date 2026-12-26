@@ -41,7 +41,7 @@ export default function Jeda({ babak, posisi, berikut, streak, hasil, onLanjut }
       <div className="relative -mt-5 flex flex-col gap-gutter-lg rounded-t-[24px] bg-light-background px-page-margin pt-gutter-xl pb-aman dark:bg-dark-background">
         <div className="flex flex-col gap-gutter-xs">
           <h1 ref={fokusMasuk} tabIndex={-1} className="font-headline text-[28px] font-extrabold leading-9 outline-hidden">Babak {posisi.ke} selesai</h1>
-          <p className="text-body-lg">{kalimatHasil(babak, hasil)}.</p>
+          <p className="text-body-lg">{posisi.selesai > 0 && "Barusan: "}{kalimatHasil(babak, hasil)}.</p>
           <p className={`text-body-lg ${muted}`}>
             {berikut.dari - selesai === 1 ? "Sedikit lagi bak pakannya penuh." : "Bak pakannya makin terisi."} Berikutnya {isiBabak(berikut)}.
           </p>

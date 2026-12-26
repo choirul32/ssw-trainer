@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useActionState, useState } from "react";
-import { btnPrimary, btnSecondary, card, ErrorNote, inputCls, Icon, muted, Spinner, Tunas } from "@/components/ui";
+import { MaskotSapi } from "@/components/sapi";
+import { btnPrimary, btnSecondary, card, ErrorNote, inputCls, Icon, muted, Spinner } from "@/components/ui";
 import { waAdmin } from "@/lib/harga";
 import { login } from "./actions";
 
@@ -14,9 +15,7 @@ export function LoginForm({ sesiBerakhir }: { sesiBerakhir: boolean }) {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-gutter-xl px-page-margin py-gutter-xl">
       <header className="flex flex-col items-center gap-gutter-sm text-center">
-        <span className="flex size-16 items-center justify-center rounded-xl bg-light-primary-container dark:bg-dark-primary-container">
-          <Tunas goyang={false} className="text-[44px]" />
-        </span>
+        <MaskotSapi className="w-28" />
         <h1 className="font-headline text-headline-lg">Masuk</h1>
         <p className={`text-body-md ${muted}`}>Pakai username dan password dari admin.</p>
       </header>

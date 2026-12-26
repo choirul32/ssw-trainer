@@ -1,6 +1,6 @@
 // Service worker: cache aset statis saja. Halaman & API (login, sesi tunggal, soal) TIDAK di-cache
 // supaya sesi dan jawaban selalu dari server. Offline: tampilkan /offline.html.
-const CACHE = "ssw-static-v3";
+const CACHE = "ssw-static-v4";
 const MAX_ENTRIES = 120;
 const PRECACHE = ["/offline.html", "/icons/icon-192.png"];
 

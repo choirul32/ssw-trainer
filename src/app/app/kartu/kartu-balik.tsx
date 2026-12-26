@@ -38,7 +38,10 @@ export function KartuBalik({ k, terbuka, onBalik, onNilai, dinilai, fokus, tumpu
     const dx = e.clientX - asal.current.x;
     asal.current = null;
     setGeser(null);
-    if (e.type === "pointerup" && terseret.current && terbuka && Math.abs(dx) > AMBANG) onNilai(dx > 0);
+    const menilai = terseret.current && terbuka && Math.abs(dx) > AMBANG;
+    // Klik dari tarikan ini datang tepat setelah pointerup; sesudahnya klik keyboard/pembaca layar harus berlaku lagi.
+    setTimeout(() => { terseret.current = false; });
+    if (e.type === "pointerup" && menilai) onNilai(dx > 0);
   };
 
   const dx = geser ?? 0;

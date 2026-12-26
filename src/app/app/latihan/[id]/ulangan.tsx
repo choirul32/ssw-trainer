@@ -14,7 +14,7 @@ export default function Ulangan({ butir, terjemahan, onTutup }: {
 }) {
   const [benih] = useState(() => String(Math.random())); // urutan opsi baru tiap ulangan
   const [benar, setBenar] = useState<string[]>([]);
-  useEffect(() => window.scrollTo(0, 0), []);
+  useEffect(() => { window.scrollTo(0, 0); }, []); // kurung wajib: di Chrome baru scrollTo mengembalikan Promise
 
   return (
     <SoalSesi

@@ -99,35 +99,6 @@ export function ErrorNote({ children }: { children: ReactNode }) {
   );
 }
 
-// Tunas padi: ikon merek. Daun bergoyang pelan; wajah di gundukan tanah.
-export function Tunas({ className = "", goyang = true }: { className?: string; goyang?: boolean }) {
-  return (
-    <svg viewBox="0 0 96 96" width="1em" height="1em" aria-hidden="true" focusable="false" className={className}>
-      <path d="M18 90c4-12 16-17 30-17s26 5 30 17z" fill="#8A5A3C" />
-      <circle cx="40" cy="82" r="2.6" fill="#2B1A10" />
-      <circle cx="56" cy="82" r="2.6" fill="#2B1A10" />
-      <path d="M43 86c3 3 7 3 10 0" stroke="#2B1A10" strokeWidth="2" strokeLinecap="round" fill="none" />
-      <g className={`tunas-daun ${goyang ? "animate-goyang" : ""}`}>
-        <path d="M48 74V46" stroke="#2F7A4A" strokeWidth="6" strokeLinecap="round" />
-        <path d="M48 52C28 52 16 40 16 24c18 0 32 8 32 28z" fill="#7BC96F" />
-        <path d="M48 44C48 26 60 14 80 14c0 18-12 30-32 30z" fill="#4FA85A" />
-      </g>
-    </svg>
-  );
-}
-
-// Latar sawah bertingkat dengan matahari terbit (hanya hiasan).
-export function Sawah({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" className={className}>
-      <circle cx="318" cy="52" r="26" fill="#F5B82E" className="animate-terbit" />
-      <path d="M0 96c60-18 120-18 200-4s140 6 200-8v76H0z" fill="#C9E7BE" />
-      <path d="M0 116c70-16 130-14 210 0s130 4 190-8v52H0z" fill="#9BD28D" />
-      <path d="M0 138c80-12 140-10 220 2s120 2 180-6v26H0z" fill="#6DBB66" />
-    </svg>
-  );
-}
-
 // Konfeti perayaan (hanya hiasan): 14 kepingan jatuh sekali, transform/opacity saja.
 const KONFETI = ["#F5B82E", "#7BC96F", "#2F7A4A", "#F28B82", "#74C0FC"];
 export function Konfeti() {
