@@ -94,9 +94,17 @@ Selesai dipindah ke arsip 2026-12-17: X.23 arah kartu, item 4-5, PWA/APK (item 1
     - Sesi harian: 3 babak (±7 kartu + 3 soal); target yang diubah siswa = ±10 item per babak. Jeda babak: sapi + bak pakan, hasil babak, Lanjut / Istirahat dulu.
     - Kartu: ketuk balik, geser kanan = Hafal, kiri = Belum; tombol tetap ada.
     - Pilihan ganda: kombo mulai 3 benar beruntun (salah = hitungan ulang, tanpa hukuman), kalimat reaksi bervariasi, getar halus (saklar di Akun). Tanpa efek suara. Panel: benar = ringkas, penjelasan bisa dibuka; salah = penjelasan langsung terbuka; selalu ketuk Lanjut.
-    - Maskot = sapi, hanya di beranda, jeda babak, akhir sesi. Tunas di landing/login belum diganti (tanya user). Akhir sesi: streak bertambah + istilah/soal yang dikuasai hari ini. Tanpa poin, level, atau lencana.
+    - Maskot = sapi, hanya di beranda, jeda babak, akhir sesi. Tunas di landing/login ikut diganti sapi (disetujui user 2026-12-27). Akhir sesi: streak bertambah + istilah/soal yang dikuasai hari ini. Tanpa poin, level, atau lencana.
     - Teknis: tanpa library baru, SVG/CSS ringan, hormati reduced-motion, WCAG AA. Kemungkinan 1 migrasi kecil (rekor streak, daftar dikuasai hari ini); aturan target, streak, penilaian tetap.
-    - Urut: [x] (1) 2026-12-27 prototype `docs/design/prototype/v2/index.html` (beranda, kartu, soal, jeda, akhir; panel atur streak/waktu/gelap; uji 360 px satu sesi penuh, keyboard, tanpa galat), catatan di `docs/design/interaction-spec.md` bagian v2, [ ] (2) user setujui di HP, [ ] (3) terapkan satu layar per sesi, [ ] (4) audit `accessibility`.
+    - Urut: [x] (1) 2026-12-27 prototype `docs/design/prototype/v2/index.html` (beranda, kartu, soal, jeda, akhir; panel atur streak/waktu/gelap; uji 360 px satu sesi penuh, keyboard, tanpa galat), catatan di `docs/design/interaction-spec.md` bagian v2, [x] (2) 2026-12-27 prototype tema peternakan DISETUJUI user, [ ] (3) terapkan, satu langkah per sesi (di bawah), [ ] (4) audit `accessibility`.
+    - Langkah (3), acuan `docs/design/interaction-spec.md` bagian v2 + prototype v2:
+        - [ ] (a) NEXT pilihan ganda: kombo + matahari di `SesiBar`, kalimat reaksi, getar + saklar di Akun, panel ringkas bila benar (`sesi.tsx`, `kuis.tsx`, `coba.tsx`). Tanpa migrasi. Simulasi tidak berubah. Label "Pernah salah" menyusul di (b).
+        - [ ] (b) data server: rekor streak, istilah baru hafal hari ini, soal dulu salah lalu benar, tanda "Pernah salah" per soal. Cek dulu mana yang cukup lewat query; migrasi + tes SQL bila perlu.
+        - [ ] (c) komponen adegan `Peternakan` (sapi, bak pakan, kawanan, kandang, silo; pagi/sore/malam) + beranda baru; 3 angka pindah ke Progres.
+        - [ ] (d) kartu: geser kanan/kiri + tombol + panah keyboard.
+        - [ ] (e) sesi harian 3 babak (kartu + soal) + jeda babak; bisa berhenti dan dilanjutkan.
+        - [ ] (f) akhir sesi harian: streak bertambah + yang dikuasai hari ini.
+        - [ ] (g) maskot sapi menggantikan Tunas di landing + login; cek juga ikon PWA.
 
 - Izin user 2026-12-23: gambar boleh dibuat lewat Astrocade (MCP) bila memang butuh. Calon: maskot (pengganti ekspor PNG Stitch), ikon PWA, feature graphic Play Store. Cek dulu hak pakai hasilnya di luar Astrocade.
 
